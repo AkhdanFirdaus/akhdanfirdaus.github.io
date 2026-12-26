@@ -16,11 +16,14 @@ export const id = {
 		languageSwitcher: 'Ganti bahasa',
 		readingThemeToggleLight: 'Ubah bagian baca ke mode gelap',
 		readingThemeToggleDark: 'Ubah bagian baca ke mode terang',
-		readingThemeLabel: 'Tema baca'
+		readingThemeLabel: 'Tema baca',
+		openGuide: 'Buka Panduan Portofolio (Ctrl+K)'
 	},
 	nav: {
 		work: 'Karya',
 		lab: 'Lab',
+		explore: 'Jelajah',
+		guide: 'Panduan',
 		about: 'Tentang',
 		journal: 'Jurnal',
 		cv: 'CV',

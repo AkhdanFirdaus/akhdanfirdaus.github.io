@@ -3,7 +3,7 @@
 	import { getDictionary, localizePath, switchLocalePath, type Locale } from '$lib/shared/i18n';
 	import { readingTheme } from '$lib/shared/theme/readingTheme.svelte';
 
-	let { lang }: { lang: Locale } = $props();
+	let { lang, onOpenGuide }: { lang: Locale; onOpenGuide?: () => void } = $props();
 
 	let dict = $derived(getDictionary(lang));
 	let mobileOpen = $state(false);
@@ -18,6 +18,7 @@
 	let navLinks = $derived([
 		{ label: dict.nav.work, href: localizePath(lang, 'work') },
 		{ label: dict.nav.lab, href: localizePath(lang, 'lab') },
+		{ label: dict.nav.explore, href: localizePath(lang, 'explore') },
 		{ label: dict.nav.about, href: localizePath(lang, 'about') },
 		{ label: dict.nav.journal, href: localizePath(lang, 'journal') }
 	]);
@@ -69,7 +70,35 @@
 		</nav>
 
 		<!-- Right Controls -->
-		<div class="flex items-center gap-2">
+		<div class="flex items-center gap-1.5 sm:gap-2">
+			<!-- Portfolio Guide Button -->
+			<button
+				type="button"
+				data-open-guide
+				onclick={() => onOpenGuide?.()}
+				aria-label={dict.a11y.openGuide}
+				title={dict.a11y.openGuide}
+				class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border-on-dark)] bg-[var(--bg-forest-deep)] text-[var(--ink-on-dark)] transition-colors hover:border-[var(--border-on-dark-strong)] hover:text-[var(--accent-mint)] lg:w-auto lg:gap-1.5 lg:px-2.5"
+			>
+				<svg
+					class="h-3.5 w-3.5 shrink-0"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					aria-hidden="true"
+				>
+					<circle cx="11" cy="11" r="7" />
+					<path d="m21 21-4.35-4.35" />
+				</svg>
+				<span class="hidden text-xs font-medium lg:inline">{dict.nav.guide}</span>
+				<kbd
+					class="hidden rounded border border-[var(--border-on-dark)] bg-white/5 px-1 py-0.5 font-mono text-[0.625rem] leading-none text-[var(--ink-on-dark-muted)] lg:inline"
+				>
+					⌘K
+				</kbd>
+			</button>
+
 			<!-- EN | ID Language Switcher -->
 			<div
 				class="inline-flex items-center rounded-full border border-[var(--border-on-dark)] bg-[var(--bg-forest-deep)] p-0.5 font-mono text-[0.7rem]"
@@ -200,6 +229,21 @@
 						{link.label}
 					</a>
 				{/each}
+				<button
+					type="button"
+					onclick={() => {
+						closeMobile();
+						onOpenGuide?.();
+					}}
+					class="flex w-full cursor-pointer items-center justify-between rounded-[var(--radius-sm)] px-3 py-2.5 text-left text-sm font-medium text-[var(--ink-on-dark)] transition-colors hover:bg-white/5"
+				>
+					<span>{dict.nav.guide}</span>
+					<kbd
+						class="rounded border border-[var(--border-on-dark)] bg-white/5 px-1.5 py-0.5 font-mono text-[0.68rem] text-[var(--ink-on-dark-muted)]"
+					>
+						Ctrl+K
+					</kbd>
+				</button>
 				<a
 					href={`/${lang}#contact`}
 					onclick={closeMobile}

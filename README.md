@@ -2,7 +2,7 @@
 
 Dokumentasi proyek untuk pengembangan ulang website personal branding Akhdan Musyaffa Firdaus. Dokumen ini menjadi titik masuk untuk memahami konteks, arah yang dipilih, hasil pembahasan, rekomendasi teknis, dan tahapan implementasi.
 
-**Status proyek:** **Fase 1 (Launch Readiness)** telah live di [https://akhdanfirdaus.github.io](https://akhdanfirdaus.github.io) (repo Astro Cactus lama diarsipkan di [AkhdanFirdaus/old-akhdanfirdaus.github.io](https://github.com/AkhdanFirdaus/old-akhdanfirdaus.github.io)), dan **Fase 2 (Migrasi Journal ke Markdown/mdsvex)** telah selesai. Tahap berikutnya adalah **Fase 3 (Flagship Evolusi)**.
+**Status proyek:** **Fase 1 (Launch Readiness)** telah live di [https://akhdanfirdaus.github.io](https://akhdanfirdaus.github.io) (repo Astro Cactus lama diarsipkan di [AkhdanFirdaus/old-akhdanfirdaus.github.io](https://github.com/AkhdanFirdaus/old-akhdanfirdaus.github.io)), **Fase 2 (Migrasi Journal ke Markdown/mdsvex)** telah selesai, dan **Fase 3 (Flagship Evolusi: `/[lang]/explore` 5-Zone 3D Connected World + Static-First Portfolio Guide `⌘K`)** telah selesai diimplementasikan.
 
 **Arah pilihan:** Systems in Motion × Interactive Engineering Lab.
 
@@ -93,6 +93,7 @@ Root `/` melakukan deteksi bahasa browser (`navigator.language`) dan mengarahkan
 Home (/[lang]): Hero / Living System / Trust & Impact / Selected Work
                 / Lab Preview / Expertise & Approach / About / Journal / Contact
 
+/[lang]/explore            5-Zone Interactive Isometric 3D World (+ fallback 2D SVG)
 /[lang]/work               Daftar project dan case study terkurasi
 /[lang]/work/[slug]        Detail studi kasus (anonim + diagram konseptual)
 /[lang]/lab                Interactive Engineering Lab (3 skenario di MVP)
@@ -103,7 +104,7 @@ Home (/[lang]): Hero / Living System / Trust & Impact / Selected Work
 /[lang]/#contact           Kontak profesional (Gmail publik, LinkedIn, GitHub)
 ```
 
-Jalur `/explore` berbentuk spatial/3D world dan AI Portfolio Guide ditunda ke fase pasca-MVP. Navigasi utama mencakup Work, Lab, About, Journal, Let's talk, Language Switcher (`EN | ID`), serta **Reading Theme Toggle** (mode terang/gelap khusus section baca: Work, About, Journal).
+Jalur `/[lang]/explore` menghadirkan 5-Zone Interactive Isometric 3D World (beserta fallback peta 2D SVG interaktif untuk mobile/reduced-motion) dan Static-First Portfolio Guide (`⌘K`) menyediakan Guided Audience Chooser serta Grounded Local Q&A berbasis corpus publik. Navigasi utama mencakup Explore, Work, Lab, About, Journal, Guide (`⌘K`), Let's talk, Language Switcher (`EN | ID`), serta **Reading Theme Toggle** (mode terang/gelap khusus section baca: Work, About, Journal).
 
 ### Arah visual
 
@@ -163,6 +164,6 @@ Urutan rujukan saat ada perbedaan data adalah konfirmasi langsung Akhdan yang te
 | --- | --- | --- |
 | **Fase 1** *(selesai)* | Launch Readiness & Production Hardening | Custom 404 (`+error.svelte`), Favicon (SVG + PNG) & static OG Image (1200×630), self-hosted fonts (`@fontsource`), ESLint + Prettier di CI, full Playwright E2E + bundle audit, arsip repo lama di `AkhdanFirdaus/old-akhdanfirdaus.github.io`, serta deploy live ke `https://akhdanfirdaus.github.io`. |
 | **Fase 2** *(selesai)* | Content & Authoring Upgrade | Migrasi Journal ke Markdown/`mdsvex` (`src/lib/journal/entries/<slug>/{en,id}.md`) dengan `MdsvexArticleRepository`, validasi frontmatter, dan styling `.journal-prose`. Migrasi artikel lama Astro Cactus sengaja dilewati agar *Nodes & Narratives* tetap fokus pada tulisan engineering & cybersecurity baru. |
-| **Fase 3** *(berikutnya)* | Flagship Evolusi | Route `/explore` (3D spatial world), AI Portfolio Guide / guided chooser, dan eksplorasi visual 3D lanjutan. |
+| **Fase 3** *(selesai)* | Flagship Evolusi | Route `/[lang]/explore` (5-Zone Interactive Isometric 3D World dengan Threlte 8 + GSAP camera focus, mini-aksi visual per zona, keyboard `1`–`5`, dan fallback peta 2D SVG interaktif untuk mobile/reduced-motion) serta Static-First Portfolio Guide (`⌘K` & tombol Guide di Header: Guided Audience Chooser + Grounded Local Q&A berbasis corpus publik `profile`, `work`, `lab`, `journal` tanpa backend/API key). |
 
 Target Core Web Vitals: LCP ≤ 2,5 detik, INP ≤ 200 ms, CLS ≤ 0,1 pada persentil ke-75.

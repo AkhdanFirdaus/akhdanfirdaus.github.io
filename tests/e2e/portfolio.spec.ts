@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const CORE_ROUTES = ['', '/work', '/lab', '/about', '/cv', '/journal'] as const;
+const CORE_ROUTES = ['', '/work', '/lab', '/explore', '/about', '/cv', '/journal'] as const;
 
 const SCENARIO_EXPECTATIONS = [
 	{
@@ -214,6 +214,7 @@ test.describe('Portfolio E2E Verification', () => {
 			'/en/work',
 			'/en/work/real-time-iot-monitoring',
 			'/en/lab',
+			'/en/explore',
 			'/en/about',
 			'/en/cv',
 			'/en/journal'
@@ -491,6 +492,136 @@ test.describe('Portfolio E2E Verification', () => {
 			googleFontRequests,
 			`Unexpected Google Fonts requests: ${googleFontRequests.join(', ')}`
 		).toEqual([]);
+	});
+
+	test('Connected World (/en/explore & /id/explore) supports 5 zones, mini-actions, keyboard shortcuts, and reduced-motion 2D fallback', async ({
+		page
+	}) => {
+		const zoneIds = ['iot', 'delivery', 'security', 'community', 'journal'] as const;
+
+		for (const lang of ['en', 'id'] as const) {
+			await page.goto(`/${lang}/explore`);
+			const world = page.locator('.connected-world');
+			await expect(world).toBeVisible();
+
+			// Click all 5 zone buttons and trigger mini-action
+			for (const zoneId of zoneIds) {
+				const btn = page.locator(`[data-zone-btn="${zoneId}"]`);
+				await expect(btn).toBeVisible();
+				await btn.click();
+				await expect(btn).toHaveAttribute('aria-pressed', 'true');
+				await expect(world).toHaveAttribute('data-active-zone', zoneId);
+
+				const actionBtn = page.locator('[data-zone-action-btn]');
+				await expect(actionBtn).toBeVisible();
+				await actionBtn.click();
+
+				const status = page.locator('[data-zone-action-status]');
+				await expect(status).toHaveClass(/action-status-live/);
+				await expect(status).toContainText(lang === 'id' ? 'Eksekusi #1' : 'Run #1');
+			}
+
+			// Keyboard shortcuts: Digit2 -> delivery, ArrowRight -> security
+			await page.keyboard.press('Digit2');
+			await expect(world).toHaveAttribute('data-active-zone', 'delivery');
+			await page.keyboard.press('ArrowRight');
+			await expect(world).toHaveAttribute('data-active-zone', 'security');
+		}
+
+		// prefers-reduced-motion: reduce loads interactive 2D SVG fallback cleanly with no WebGL canvas
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.goto('/en/explore');
+		await page.waitForLoadState('networkidle');
+		const world = page.locator('.connected-world');
+		await expect(world).toBeVisible();
+		await expect(world.locator('[data-world-mode]')).toHaveAttribute('data-world-mode', '2d');
+		await expect(world.locator('.canvas-layer')).toHaveCount(0);
+		await expect(world.locator('.fallback-layer svg')).toBeVisible();
+	});
+
+	test('Portfolio Guide opens via Header & Ctrl+K, switches audience pills, answers grounded queries with citations, and falls back honestly', async ({
+		page
+	}) => {
+		await page.goto('/en');
+
+		const openBtn = page.locator('header [data-open-guide]');
+		await expect(openBtn).toBeVisible();
+		await openBtn.click();
+
+		const dialog = page.getByRole('dialog');
+		await expect(dialog).toBeVisible();
+
+		// Switch Audience Chooser pills
+		for (const audience of ['client', 'recruiter', 'engineer'] as const) {
+			const pill = dialog.locator(`[data-guide-audience="${audience}"]`);
+			await expect(pill).toBeVisible();
+			await pill.click();
+			await expect(pill).toHaveAttribute('aria-pressed', 'true');
+		}
+
+		const input = dialog.locator('[data-guide-input]');
+		await expect(input).toBeVisible();
+
+		// Grounded query: downtime / IoT
+		await input.fill('downtime IoT');
+		const answer = dialog.locator('[data-guide-answer]');
+		await expect(answer).toBeVisible();
+		await expect(answer).toHaveAttribute('data-guide-matched', 'true');
+		const citationLinks = answer.locator('a[href]');
+		expect(await citationLinks.count()).toBeGreaterThan(0);
+
+		// Honest fallback for out-of-scope query
+		await input.fill('favorite banana pancake recipe');
+		await expect(answer).toHaveAttribute('data-guide-matched', 'false');
+
+		// Escape closes dialog
+		await page.keyboard.press('Escape');
+		await expect(dialog).toBeHidden();
+
+		// Control+k reopens dialog
+		await page.keyboard.press('Control+k');
+		await expect(dialog).toBeVisible();
+		await page.keyboard.press('Escape');
+		await expect(dialog).toBeHidden();
+	});
+
+	test('Capture Phase 3 desktop (1440x900) verification screenshots', async ({
+		page
+	}, testInfo) => {
+		test.skip(
+			testInfo.project.name !== 'chromium',
+			'Desktop screenshots captured on chromium only'
+		);
+
+		const artifactDir =
+			'/home/bteklabs/.gemini/antigravity/brain/792392b2-d7cc-4eb7-994d-bac08c74fa47';
+		await page.setViewportSize({ width: 1440, height: 900 });
+
+		// 1. /en/explore (5-Zone Connected World)
+		await page.goto('/en/explore');
+		await page.waitForLoadState('networkidle');
+		await page.waitForTimeout(800);
+		await page.screenshot({
+			path: `${artifactDir}/explore-connected-world.png`,
+			fullPage: false
+		});
+
+		// 2. Portfolio Guide modal open on /en showing grounded Q&A answer + citations
+		await page.goto('/en');
+		await page.waitForLoadState('networkidle');
+		await page.locator('header [data-open-guide]').click();
+		const dialog = page.getByRole('dialog');
+		await expect(dialog).toBeVisible();
+		await dialog.locator('[data-guide-input]').fill('downtime IoT');
+		await expect(dialog.locator('[data-guide-answer]')).toHaveAttribute(
+			'data-guide-matched',
+			'true'
+		);
+		await page.waitForTimeout(300);
+		await page.screenshot({
+			path: `${artifactDir}/portfolio-guide-modal.png`,
+			fullPage: false
+		});
 	});
 
 	test('Capture 3 desktop (1440x900) verification screenshots', async ({ page }, testInfo) => {

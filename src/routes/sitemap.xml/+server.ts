@@ -7,7 +7,7 @@ export const prerender = true;
 const SITE_URL = 'https://akhdanfirdaus.github.io';
 
 export function GET() {
-	const staticRoutes = ['', 'work', 'lab', 'about', 'cv', 'journal'];
+	const staticRoutes = ['', 'work', 'lab', 'explore', 'about', 'cv', 'journal'];
 	const caseSlugs = getAllCaseSlugs();
 	const journalSlugs = getAllArticleSlugs();
 

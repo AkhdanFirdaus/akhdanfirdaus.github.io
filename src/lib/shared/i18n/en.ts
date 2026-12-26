@@ -14,11 +14,14 @@ export const en = {
 		languageSwitcher: 'Switch language',
 		readingThemeToggleLight: 'Switch reading sections to dark mode',
 		readingThemeToggleDark: 'Switch reading sections to light mode',
-		readingThemeLabel: 'Reading theme'
+		readingThemeLabel: 'Reading theme',
+		openGuide: 'Open Portfolio Guide (Ctrl+K)'
 	},
 	nav: {
 		work: 'Work',
 		lab: 'Lab',
+		explore: 'Explore',
+		guide: 'Guide',
 		about: 'About',
 		journal: 'Journal',
 		cv: 'CV',

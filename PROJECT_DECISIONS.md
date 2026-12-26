@@ -277,6 +277,18 @@ Setelah website baru berhasil live di `https://akhdanfirdaus.github.io` dan repo
 - **Migrasi lapisan konten `$lib/journal`:** Mengganti array TypeScript statis dengan file Markdown (`mdsvex`) di `src/lib/journal/entries/<slug>/{en,id}.md`.
 - **Arsitektur & validasi:** Menggunakan `MdsvexArticleRepository` berbasis `import.meta.glob`, validasi frontmatter, serta styling tipografi `.journal-prose` untuk konten artikel.
 
+### Tahap 14 — Flagship Evolusi: `/explore` 3D Connected World & Static-First Portfolio Guide (26 Desember 2026)
+
+**Permintaan dan konteks**
+
+Sebagai tahap akhir evolusi pasca-MVP, website diperkaya dengan pengalaman eksplorasi spasial 3D dan asisten navigasi/tanya-jawab statis yang tetap menjaga prinsip static-first tanpa ketergantungan backend atau API key.
+
+**Keputusan final yang dikonfirmasi**
+
+- **`/[lang]/explore` (5-Zone Interactive Isometric 3D World):** Scene dunia isometrik 5 zona dengan Threlte 8 + GSAP camera focus, mini-aksi visual per zona, navigasi keyboard `1`–`5`, serta fallback peta 2D SVG interaktif untuk perangkat mobile dan mode *reduced-motion*.
+- **Static-First Portfolio Guide (`⌘K` & tombol Guide di Header):** Menggabungkan Guided Audience Chooser (Client/Partner, Recruiter, Engineer) dan Grounded Local Q&A berbasis corpus publik (`profile`, `work`, `lab`, `journal`) dengan kutipan sumber langsung dan fallback jujur, berjalan 100% static tanpa backend maupun API key.
+- **Navigasi Header:** Diperbarui dengan tautan `Explore` dan tombol `Guide (⌘K)`.
+
 ## 2. Ringkasan keputusan dan status
 
 ### Data dan preferensi yang dikonfirmasi Akhdan
