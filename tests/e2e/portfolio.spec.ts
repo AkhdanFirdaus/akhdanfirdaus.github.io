@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const CORE_ROUTES = ['', '/work', '/lab', '/explore', '/about', '/cv', '/journal'] as const;
+const CORE_ROUTES = ['', '/work', '/lab', '/about', '/cv', '/journal'] as const;
 
 const SCENARIO_EXPECTATIONS = [
 	{
@@ -214,7 +214,6 @@ test.describe('Portfolio E2E Verification', () => {
 			'/en/work',
 			'/en/work/real-time-iot-monitoring',
 			'/en/lab',
-			'/en/explore',
 			'/en/about',
 			'/en/cv',
 			'/en/journal'
@@ -494,49 +493,83 @@ test.describe('Portfolio E2E Verification', () => {
 		).toEqual([]);
 	});
 
-	test('Connected World (/en/explore & /id/explore) supports 5 zones, mini-actions, keyboard shortcuts, and reduced-motion 2D fallback', async ({
+	test('Unified Interactive Lab (/en/lab & /id/lab) syncs 3D/2D topology with pipeline simulator, keyboard shortcuts, and reduced-motion fallback', async ({
 		page
 	}) => {
-		const zoneIds = ['iot', 'delivery', 'security', 'community', 'journal'] as const;
+		// Homepage stays lightweight without the Lab topology stage
+		await page.goto('/en');
+		await page.waitForLoadState('networkidle');
+		await expect(page.locator('[data-lab-topology]')).toHaveCount(0);
 
 		for (const lang of ['en', 'id'] as const) {
-			await page.goto(`/${lang}/explore`);
-			const world = page.locator('.connected-world');
-			await expect(world).toBeVisible();
+			await page.goto(`/${lang}/lab`);
+			const topology = page.locator('[data-lab-topology]');
+			await expect(topology).toBeVisible();
 
-			// Click all 5 zone buttons and trigger mini-action
-			for (const zoneId of zoneIds) {
-				const btn = page.locator(`[data-zone-btn="${zoneId}"]`);
-				await expect(btn).toBeVisible();
-				await btn.click();
-				await expect(btn).toHaveAttribute('aria-pressed', 'true');
-				await expect(world).toHaveAttribute('data-active-zone', zoneId);
+			// Two-way sync: Topology node -> Scenario tab
+			const iotNode = topology.locator('[data-topology-node="iot"]');
+			await expect(iotNode).toBeVisible();
+			await iotNode.click();
+			await expect(iotNode).toHaveAttribute('aria-pressed', 'true');
+			await expect(topology).toHaveAttribute('data-topology-scenario', 'iot');
+			await expect(page.locator('button[data-scenario-tab="iot"]')).toHaveAttribute(
+				'aria-selected',
+				'true'
+			);
 
-				const actionBtn = page.locator('[data-zone-action-btn]');
-				await expect(actionBtn).toBeVisible();
-				await actionBtn.click();
+			// Two-way sync: Scenario tab -> Topology stage
+			const competitionTab = page.locator('button[data-scenario-tab="competition"]');
+			await competitionTab.click();
+			await expect(competitionTab).toHaveAttribute('aria-selected', 'true');
+			await expect(topology).toHaveAttribute('data-topology-scenario', 'competition');
+			await expect(topology.locator('[data-topology-node="competition"]')).toHaveAttribute(
+				'aria-pressed',
+				'true'
+			);
 
-				const status = page.locator('[data-zone-action-status]');
-				await expect(status).toHaveClass(/action-status-live/);
-				await expect(status).toContainText(lang === 'id' ? 'Eksekusi #1' : 'Run #1');
-			}
-
-			// Keyboard shortcuts: Digit2 -> delivery, ArrowRight -> security
-			await page.keyboard.press('Digit2');
-			await expect(world).toHaveAttribute('data-active-zone', 'delivery');
+			// Keyboard shortcuts: Digit1 -> release, ArrowRight -> iot
+			await page.keyboard.press('Digit1');
+			await expect(topology).toHaveAttribute('data-topology-scenario', 'release');
+			await expect(page.locator('button[data-scenario-tab="release"]')).toHaveAttribute(
+				'aria-selected',
+				'true'
+			);
 			await page.keyboard.press('ArrowRight');
-			await expect(world).toHaveAttribute('data-active-zone', 'security');
+			await expect(topology).toHaveAttribute('data-topology-scenario', 'iot');
+			await expect(page.locator('button[data-scenario-tab="iot"]')).toHaveAttribute(
+				'aria-selected',
+				'true'
+			);
+
+			// Live simulation status sync (passed & blocked) on iot scenario
+			const passLabel = page
+				.locator('label:has(input[type="radio"][value="valid-payload"])')
+				.first();
+			await passLabel.click();
+			await page
+				.getByRole('button', { name: /^(Run simulation|Rerun|Jalankan simulasi|Ulangi)$/ })
+				.click();
+			await expect(topology).toHaveAttribute('data-topology-status', 'passed', { timeout: 10000 });
+
+			const blockedLabel = page
+				.locator('label:has(input[type="radio"][value="invalid-payload"])')
+				.first();
+			await blockedLabel.click();
+			await page
+				.getByRole('button', { name: /^(Run simulation|Rerun|Jalankan simulasi|Ulangi)$/ })
+				.click();
+			await expect(topology).toHaveAttribute('data-topology-status', 'blocked', { timeout: 10000 });
 		}
 
-		// prefers-reduced-motion: reduce loads interactive 2D SVG fallback cleanly with no WebGL canvas
+		// prefers-reduced-motion: reduce renders 2D SVG topology fallback cleanly without WebGL canvas
 		await page.emulateMedia({ reducedMotion: 'reduce' });
-		await page.goto('/en/explore');
+		await page.goto('/en/lab');
 		await page.waitForLoadState('networkidle');
-		const world = page.locator('.connected-world');
-		await expect(world).toBeVisible();
-		await expect(world.locator('[data-world-mode]')).toHaveAttribute('data-world-mode', '2d');
-		await expect(world.locator('.canvas-layer')).toHaveCount(0);
-		await expect(world.locator('.fallback-layer svg')).toBeVisible();
+		const reducedTopology = page.locator('[data-lab-topology]');
+		await expect(reducedTopology).toBeVisible();
+		await expect(reducedTopology).toHaveAttribute('data-topology-mode', '2d');
+		await expect(reducedTopology.locator('canvas')).toHaveCount(0);
+		await expect(reducedTopology.locator('svg').first()).toBeVisible();
 	});
 
 	test('Portfolio Guide opens via Header & Ctrl+K, switches audience pills, answers grounded queries with citations, and falls back honestly', async ({
@@ -585,7 +618,7 @@ test.describe('Portfolio E2E Verification', () => {
 		await expect(dialog).toBeHidden();
 	});
 
-	test('Capture Phase 3 desktop (1440x900) verification screenshots', async ({
+	test('Capture Unified Interactive Lab desktop (1440x900) screenshot', async ({
 		page
 	}, testInfo) => {
 		test.skip(
@@ -594,32 +627,20 @@ test.describe('Portfolio E2E Verification', () => {
 		);
 
 		const artifactDir =
-			'/home/bteklabs/.gemini/antigravity/brain/792392b2-d7cc-4eb7-994d-bac08c74fa47';
+			'/home/bteklabs/.gemini/antigravity/brain/8d424dfb-342b-43ba-a064-ec0f17e4bd1e';
 		await page.setViewportSize({ width: 1440, height: 900 });
 
-		// 1. /en/explore (5-Zone Connected World)
-		await page.goto('/en/explore');
+		await page.goto('/en/lab');
 		await page.waitForLoadState('networkidle');
-		await page.waitForTimeout(800);
-		await page.screenshot({
-			path: `${artifactDir}/explore-connected-world.png`,
-			fullPage: false
-		});
-
-		// 2. Portfolio Guide modal open on /en showing grounded Q&A answer + citations
-		await page.goto('/en');
-		await page.waitForLoadState('networkidle');
-		await page.locator('header [data-open-guide]').click();
-		const dialog = page.getByRole('dialog');
-		await expect(dialog).toBeVisible();
-		await dialog.locator('[data-guide-input]').fill('downtime IoT');
-		await expect(dialog.locator('[data-guide-answer]')).toHaveAttribute(
-			'data-guide-matched',
-			'true'
+		await page.getByRole('button', { name: /^(Run simulation|Rerun)$/ }).click();
+		await expect(page.locator('[data-lab-topology]')).toHaveAttribute(
+			'data-topology-status',
+			'passed',
+			{ timeout: 10000 }
 		);
-		await page.waitForTimeout(300);
+		await page.waitForTimeout(600);
 		await page.screenshot({
-			path: `${artifactDir}/portfolio-guide-modal.png`,
+			path: `${artifactDir}/unified-interactive-lab.png`,
 			fullPage: false
 		});
 	});

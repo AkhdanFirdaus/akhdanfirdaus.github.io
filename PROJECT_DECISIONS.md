@@ -289,6 +289,18 @@ Sebagai tahap akhir evolusi pasca-MVP, website diperkaya dengan pengalaman ekspl
 - **Static-First Portfolio Guide (`⌘K` & tombol Guide di Header):** Menggabungkan Guided Audience Chooser (Client/Partner, Recruiter, Engineer) dan Grounded Local Q&A berbasis corpus publik (`profile`, `work`, `lab`, `journal`) dengan kutipan sumber langsung dan fallback jujur, berjalan 100% static tanpa backend maupun API key.
 - **Navigasi Header:** Diperbarui dengan tautan `Explore` dan tombol `Guide (⌘K)`.
 
+### Tahap 15 — Konsolidasi Unified Interactive Lab (26 Desember 2026)
+
+**Permintaan dan konteks**
+
+Audit pasca-Fase 3 menemukan tumpang tindih peran dan konten antara `/[lang]/explore` dan `/[lang]/lab` (keduanya sama-sama menyajikan simulasi sintetis Dark Forest untuk domain proyek yang sama).
+
+**Keputusan final yang dikonfirmasi**
+
+- **Konsolidasi ke Unified Interactive Lab (`/[lang]/lab`):** Menghapus route `/[lang]/explore` dan folder `$lib/explore/`, lalu mengintegrasikan visualisasi 3D isometrik (Threlte 8 + GSAP + fallback 2D SVG) langsung ke dalam `/[lang]/lab` (`$lib/lab/ui/scene/`) dengan sinkronisasi 2-arah terhadap status simulasi (`idle` / `running` / `passed` / `blocked`) melalui *Security & Validation Gate*.
+- **Performa Homepage:** Homepage (`compact={true}`) tetap dibatasi maksimal 1 WebGL Canvas (Hero *Living Architecture* saja) demi performa LCP & mobile.
+- **Navigasi Header:** Kembali bersih 4 menu utama (`Work · Lab · About · Journal`) + tombol `Guide (⌘K)`.
+
 ## 2. Ringkasan keputusan dan status
 
 ### Data dan preferensi yang dikonfirmasi Akhdan

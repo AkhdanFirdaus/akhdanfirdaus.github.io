@@ -15,6 +15,7 @@
 		resolveScenarioId
 	} from '$lib/lab';
 	import Pipeline from './Pipeline.svelte';
+	import LabTopologyStage from './LabTopologyStage.svelte';
 	import ScenarioSelector from './ScenarioSelector.svelte';
 	import SimulationResult from './SimulationResult.svelte';
 
@@ -148,6 +149,16 @@
 	</div>
 
 	<div class="mt-6 space-y-6">
+		{#if !compact}
+			<LabTopologyStage
+				{lang}
+				scenarioId={simState.scenarioId}
+				status={simState.status}
+				activeStageIndex={simState.currentStageIndex}
+				onSelectScenario={handleSelectScenario}
+			/>
+		{/if}
+
 		<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
 			<fieldset class="space-y-2.5">
 				<legend class="font-mono-label text-[var(--ink-on-dark-muted)]">

@@ -22,7 +22,6 @@ export const id = {
 	nav: {
 		work: 'Karya',
 		lab: 'Lab',
-		explore: 'Jelajah',
 		guide: 'Panduan',
 		about: 'Tentang',
 		journal: 'Jurnal',
@@ -89,7 +88,7 @@ export const id = {
 		eyebrow: 'Lab Rekayasa Interaktif',
 		title: 'Lihat bagaimana sistem tetap andal di bawah tekanan',
 		subtitle:
-			'Telusuri pipeline rekayasa deterministik untuk melihat cara saya memakai validasi, gerbang keamanan, dan pemeriksaan alur kerja untuk menahan kegagalan sebelum sampai ke pengguna.',
+			'Jelajahi topologi sistem 3D interaktif dan telusuri pipeline rekayasa deterministik untuk melihat cara validasi, gerbang keamanan, dan pemeriksaan alur kerja menahan kegagalan sebelum sampai ke pengguna.',
 		syntheticBadge: 'Demo ilustratif / sintetis',
 		previewCta: 'Buka Lab Rekayasa penuh',
 		conditionLabel: 'Kondisi input',

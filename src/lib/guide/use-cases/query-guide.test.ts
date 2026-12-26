@@ -89,9 +89,9 @@ describe('portfolio guide engine', () => {
 			dpos.citations.some((c) => c.href.includes('dpos') || c.href.includes('#research'))
 		).toBe(true);
 
-		const explore = queryPortfolioGuide('en', '3D explore connected world');
-		expect(explore.matched).toBe(true);
-		expect(explore.citations.some((c) => c.href === '/en/explore')).toBe(true);
+		const lab3d = queryPortfolioGuide('en', '3D interactive spatial topology simulator');
+		expect(lab3d.matched).toBe(true);
+		expect(lab3d.citations.some((c) => c.href === '/en/lab')).toBe(true);
 	});
 
 	it('matches Indonesian queries via bilingual synonyms', () => {

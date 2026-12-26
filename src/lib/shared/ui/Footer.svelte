@@ -75,11 +75,6 @@
 						</a>
 					</li>
 					<li>
-						<a href={localizePath(lang, 'explore')} class="hover:text-[var(--ink-on-dark)]">
-							{dict.nav.explore}
-						</a>
-					</li>
-					<li>
 						<a href={localizePath(lang, 'about')} class="hover:text-[var(--ink-on-dark)]">
 							{dict.nav.about}
 						</a>

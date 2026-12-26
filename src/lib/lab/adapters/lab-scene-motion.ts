@@ -1,26 +1,26 @@
 import gsap from 'gsap';
 
-export const WORLD_MOTION_DURATION = {
-	camera: 0.92,
-	nodeLift: 0.62,
-	material: 0.48,
-	pulseRing: 0.95,
-	packet: 0.88
+export const LAB_SCENE_DURATION = {
+	camera: 0.88,
+	nodeLift: 0.56,
+	material: 0.42,
+	pulseRing: 0.9,
+	signal: 0.52
 } as const;
 
-export const WORLD_MOTION_EASE = {
+export const LAB_SCENE_EASE = {
 	camera: 'power3.out',
 	node: 'power2.out',
 	pulse: 'power2.out',
-	packet: 'power2.inOut'
+	signal: 'power2.inOut'
 } as const;
 
-export interface WorldMotionScope {
+export interface LabMotionScope {
 	add(fn: () => void): void;
 	revert(): void;
 }
 
-export function createWorldMotionScope(): WorldMotionScope {
+export function createLabMotionScope(): LabMotionScope {
 	const ctx = gsap.context(() => {});
 	return {
 		add(fn: () => void) {
@@ -32,7 +32,7 @@ export function createWorldMotionScope(): WorldMotionScope {
 	};
 }
 
-export function tweenWorldTarget(
+export function tweenLabTarget(
 	target: gsap.TweenTarget,
 	vars: gsap.TweenVars,
 	onInvalidate: () => void
@@ -47,7 +47,7 @@ export function tweenWorldTarget(
 	});
 }
 
-export function tweenWorldFromTo(
+export function tweenLabFromTo(
 	target: gsap.TweenTarget,
 	fromVars: gsap.TweenVars,
 	toVars: gsap.TweenVars,

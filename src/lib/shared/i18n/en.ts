@@ -20,7 +20,6 @@ export const en = {
 	nav: {
 		work: 'Work',
 		lab: 'Lab',
-		explore: 'Explore',
 		guide: 'Guide',
 		about: 'About',
 		journal: 'Journal',
@@ -87,7 +86,7 @@ export const en = {
 		eyebrow: 'Interactive Engineering Lab',
 		title: 'Inspect how systems stay reliable under pressure',
 		subtitle:
-			'Step through deterministic engineering pipelines to see how I use validation, security gates, and workflow checks to catch failures before they reach users.',
+			'Explore the interactive 3D system topology and step through deterministic engineering pipelines to see how validation, security gates, and workflow checks catch failures before they reach users.',
 		syntheticBadge: 'Illustrative / synthetic demo',
 		previewCta: 'Open full Engineering Lab',
 		conditionLabel: 'Input condition',

@@ -31,7 +31,6 @@ function buildLabels(lang: Locale) {
 			caseCategory: 'Studi Kasus',
 			labCategory: 'Engineering Lab',
 			journalCategory: 'Jurnal',
-			exploreCategory: 'Eksplorasi 3D',
 			cvCategory: 'Curriculum Vitae',
 			impactTitle: 'Metrik Dampak Terverifikasi BTEKLabs',
 			overviewTitle: 'Ringkasan Profil & Kepemimpinan',
@@ -39,9 +38,9 @@ function buildLabels(lang: Locale) {
 			researchTitle: 'Riset Akademik & DPoS ITB',
 			skillsTitle: 'Keahlian Teknis & Arsitektur',
 			contactTitle: 'Kontak & Ketersediaan',
-			exploreTitle: 'Connected World — Eksplorasi 3D',
-			exploreSnippet:
-				'Tampilan spasial interaktif 3D yang menghubungkan domain profil, studi kasus, simulasi lab, dan jurnal teknis.',
+			labOverviewTitle: 'Engineering Lab — Topologi 3D & Simulator',
+			labOverviewSnippet:
+				'Topologi sistem 3D interaktif yang tersinkronisasi dua arah dengan simulator pipeline rekayasa untuk rilis, IoT, dan otomasi.',
 			cvTitle: 'Curriculum Vitae (Siap Cetak)',
 			cvSnippet:
 				'Ringkasan pengalaman, pendidikan, pencapaian, keahlian, dan riset dalam format siap cetak.'
@@ -53,7 +52,6 @@ function buildLabels(lang: Locale) {
 		caseCategory: 'Case Study',
 		labCategory: 'Engineering Lab',
 		journalCategory: 'Journal',
-		exploreCategory: '3D Explorer',
 		cvCategory: 'Curriculum Vitae',
 		impactTitle: 'Verified BTEKLabs Impact Metrics',
 		overviewTitle: 'Profile Overview & Leadership',
@@ -61,9 +59,9 @@ function buildLabels(lang: Locale) {
 		researchTitle: 'Academic Research & ITB DPoS',
 		skillsTitle: 'Technical Skills & Architecture',
 		contactTitle: 'Contact & Availability',
-		exploreTitle: 'Connected World — 3D Explorer',
-		exploreSnippet:
-			'Interactive 3D spatial map connecting profile domains, case studies, lab simulations, and technical journal notes.',
+		labOverviewTitle: 'Engineering Lab — 3D Topology & Simulator',
+		labOverviewSnippet:
+			'Interactive 3D system topology synced two-way with deterministic engineering pipeline simulations for release, IoT, and automation.',
 		cvTitle: 'Curriculum Vitae (Printable)',
 		cvSnippet:
 			'Structured summary of experience, education, achievements, skills, and research in a print-ready view.'
@@ -274,19 +272,19 @@ export function buildPublicCorpus(lang: Locale): GuideDocument[] {
 		});
 	}
 
-	// 10. Static entry: Connected World 3D Explorer
+	// 10. Static entry: Unified Interactive Engineering Lab (3D Topology + Simulator)
 	docs.push({
-		id: 'page-explore',
-		title: labels.exploreTitle,
-		category: labels.exploreCategory,
-		href: `/${lang}/explore`,
-		snippet: labels.exploreSnippet,
+		id: 'page-lab',
+		title: labels.labOverviewTitle,
+		category: labels.labCategory,
+		href: `/${lang}/lab`,
+		snippet: labels.labOverviewSnippet,
 		body: [
-			labels.exploreTitle,
-			labels.exploreSnippet,
-			'3d explore connected world interactive spatial map graph architecture portfolio'
+			labels.labOverviewTitle,
+			labels.labOverviewSnippet,
+			'3d interactive spatial topology simulator engineering lab pipeline security validation gate'
 		].join(' '),
-		tags: ['explore', '3d', 'connected-world', 'interactive', 'spatial', 'map']
+		tags: ['lab', '3d', 'topology', 'interactive', 'spatial', 'simulator', 'simulation']
 	});
 
 	// 11. Static entry: Printable CV

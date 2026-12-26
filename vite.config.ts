@@ -32,8 +32,6 @@ export default defineConfig({
 					'/id/work',
 					'/en/lab',
 					'/id/lab',
-					'/en/explore',
-					'/id/explore',
 					'/en/about',
 					'/id/about',
 					'/en/cv',

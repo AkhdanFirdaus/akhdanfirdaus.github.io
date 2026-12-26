@@ -1,31 +1,31 @@
 <script lang="ts">
 	import { Canvas } from '@threlte/core';
 	import { ACESFilmicToneMapping, WebGLRenderer } from 'three';
-	import { getAdaptiveDpr } from '../../adapters/world-motion';
-	import type { ZoneId } from '../../entities/world-zone';
-	import WorldScene from './WorldScene.svelte';
+	import { getAdaptiveDpr } from '../../adapters/lab-scene-motion';
+	import type { LabScenarioId, SimulationStatus } from '../../entities/simulation';
+	import LabTopologyScene from './LabTopologyScene.svelte';
 
-	export interface WorldPointerOffset {
+	export interface LabPointerOffset {
 		readonly x: number;
 		readonly y: number;
 	}
 
 	interface Props {
-		activeZoneId: ZoneId;
-		pulseZoneId: ZoneId | null;
-		pulseToken: number;
-		pointerOffset: WorldPointerOffset;
-		onSelectZone?: (zoneId: ZoneId) => void;
+		scenarioId: LabScenarioId;
+		status: SimulationStatus;
+		activeStageIndex: number;
+		pointerOffset: LabPointerOffset;
+		onSelectScenario?: (id: LabScenarioId) => void;
 		onContextLost?: () => void;
 		onReady?: () => void;
 	}
 
 	let {
-		activeZoneId,
-		pulseZoneId,
-		pulseToken,
+		scenarioId,
+		status,
+		activeStageIndex,
 		pointerOffset,
-		onSelectZone,
+		onSelectScenario,
 		onContextLost,
 		onReady
 	}: Props = $props();
@@ -43,7 +43,7 @@
 	}
 </script>
 
-<div class="world-canvas-root" aria-hidden="true">
+<div class="lab-topology-canvas-root" aria-hidden="true">
 	<Canvas
 		renderMode="on-demand"
 		{dpr}
@@ -51,12 +51,12 @@
 		toneMapping={ACESFilmicToneMapping}
 		{createRenderer}
 	>
-		<WorldScene
-			{activeZoneId}
-			{pulseZoneId}
-			{pulseToken}
+		<LabTopologyScene
+			{scenarioId}
+			{status}
+			{activeStageIndex}
 			{pointerOffset}
-			{onSelectZone}
+			{onSelectScenario}
 			{onContextLost}
 			{onReady}
 		/>
@@ -64,12 +64,12 @@
 </div>
 
 <style>
-	.world-canvas-root {
+	.lab-topology-canvas-root {
 		width: 100%;
 		height: 100%;
 	}
 
-	.world-canvas-root :global(canvas) {
+	.lab-topology-canvas-root :global(canvas) {
 		display: block;
 		width: 100% !important;
 		height: 100% !important;

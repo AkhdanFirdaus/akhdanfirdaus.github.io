@@ -112,8 +112,20 @@ const SYNONYM_GROUPS: readonly (readonly string[])[] = [
 		'metrik'
 	],
 	['cv', 'resume', 'pdf', 'printable', 'cetak', 'curriculum', 'vitae'],
-	['lab', 'simulation', 'simulasi', 'interactive', 'interaktif', 'sandbox'],
-	['explore', 'eksplorasi', '3d', 'spatial', 'spasial', 'connected', 'world'],
+	[
+		'lab',
+		'simulation',
+		'simulasi',
+		'interactive',
+		'interaktif',
+		'sandbox',
+		'3d',
+		'spatial',
+		'spasial',
+		'topology',
+		'topologi',
+		'simulator'
+	],
 	['journal', 'jurnal', 'article', 'artikel', 'writing', 'tulisan'],
 	['education', 'pendidikan', 'university', 'universitas', 'degree', 'gelar', 'itb'],
 	['skills', 'keahlian', 'stack', 'tech', 'teknologi', 'architecture', 'arsitektur']
@@ -285,19 +297,19 @@ export function getAudiencePaths(lang: Locale): AudiencePath[] {
 			{
 				id: 'engineer',
 				label: 'Engineer & Peneliti',
-				tagline: 'Arsitektur, simulasi pipeline, dan eksplorasi 3D',
+				tagline: 'Arsitektur, topologi 3D, dan simulasi pipeline',
 				rationale:
-					'Telusuri simulasi interaktif CI/CD dan IoT, peta spasial 3D, serta tulisan teknis di jurnal.',
+					'Telusuri topologi sistem 3D interaktif serta simulasi CI/CD dan IoT di Lab, studi kasus rilis, dan tulisan teknis di jurnal.',
 				links: [
 					{
-						label: 'Engineering Lab Interaktif',
+						label: 'Engineering Lab (Topologi 3D & Simulator)',
 						href: `/${lang}/lab`,
 						detail: 'Jalankan skenario rilis, validasi IoT, dan otomasi kompetisi.'
 					},
 					{
-						label: 'Connected World (3D Explorer)',
-						href: `/${lang}/explore`,
-						detail: 'Jelajahi keterhubungan antar domain portofolio dalam ruang 3D.'
+						label: 'Studi Kasus Tata Kelola Rilis CI/CD',
+						href: `/${lang}/work/ci-cd-release-governance`,
+						detail: 'Arsitektur gerbang rilis otomatis dan verifikasi keamanan.'
 					},
 					{
 						label: 'Jurnal: Kolusi di DPoS',
@@ -361,19 +373,19 @@ export function getAudiencePaths(lang: Locale): AudiencePath[] {
 		{
 			id: 'engineer',
 			label: 'Engineer & Researcher',
-			tagline: 'Architecture, interactive pipelines, and 3D explorer',
+			tagline: 'Architecture, 3D topology, and interactive pipelines',
 			rationale:
-				'Dive into simulated CI/CD and IoT pipelines, the 3D Connected World map, and technical journal essays.',
+				'Dive into the interactive 3D topology and simulated CI/CD and IoT pipelines in the Lab, release case studies, and technical journal essays.',
 			links: [
 				{
-					label: 'Interactive Engineering Lab',
+					label: 'Engineering Lab (3D Topology & Simulator)',
 					href: `/${lang}/lab`,
 					detail: 'Run release, IoT validation, and competition automation scenarios.'
 				},
 				{
-					label: 'Connected World (3D Explorer)',
-					href: `/${lang}/explore`,
-					detail: 'Inspect how portfolio domains connect in interactive 3D space.'
+					label: 'CI/CD Release Governance Case Study',
+					href: `/${lang}/work/ci-cd-release-governance`,
+					detail: 'Automated release gates and security verification architecture.'
 				},
 				{
 					label: 'Journal: Collusion in DPoS',

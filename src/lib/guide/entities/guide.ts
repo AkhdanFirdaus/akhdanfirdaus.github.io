@@ -48,12 +48,12 @@ export const SUGGESTED_QUESTIONS: LocalizedList = {
 		'What verified impact and metrics came from BTEKLabs?',
 		'How is IoT telemetry and security architected?',
 		'Tell me about leadership and ITB DPoS research.',
-		'Where can I try the Engineering Lab or 3D Explore?'
+		'Where can I try the Engineering Lab and 3D topology?'
 	],
 	id: [
 		'Apa dampak dan metrik terverifikasi dari BTEKLabs?',
 		'Bagaimana arsitektur telemetri IoT dan keamanannya?',
 		'Ceritakan kepemimpinan dan riset DPoS di ITB.',
-		'Di mana mencoba Engineering Lab atau Eksplorasi 3D?'
+		'Di mana mencoba Engineering Lab dan topologi 3D?'
 	]
 };

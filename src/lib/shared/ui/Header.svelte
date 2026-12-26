@@ -18,7 +18,6 @@
 	let navLinks = $derived([
 		{ label: dict.nav.work, href: localizePath(lang, 'work') },
 		{ label: dict.nav.lab, href: localizePath(lang, 'lab') },
-		{ label: dict.nav.explore, href: localizePath(lang, 'explore') },
 		{ label: dict.nav.about, href: localizePath(lang, 'about') },
 		{ label: dict.nav.journal, href: localizePath(lang, 'journal') }
 	]);
