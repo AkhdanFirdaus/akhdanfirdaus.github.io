@@ -15,8 +15,8 @@ export const staticArticles: Article[] = [
 			id: 'Dari Sistem Kompleks ke Hasil yang Sederhana'
 		},
 		excerpt: {
-			en: 'Opening notes for Nodes & Narratives on why reliable infrastructure, security-by-design, and human-centered automation belong together.',
-			id: 'Catatan pembuka Nodes & Narratives tentang mengapa infrastruktur andal, keamanan sejak awal, dan otomasi yang manusiawi harus berjalan beriringan.'
+			en: 'My opening notes for Nodes & Narratives on why reliable infrastructure, security-by-design, and human-centered automation belong together.',
+			id: 'Catatan pembuka saya di Nodes & Narratives tentang mengapa infrastruktur andal, keamanan sejak awal, dan otomasi yang manusiawi harus berjalan beriringan.'
 		},
 		tags: {
 			en: ['Platform Engineering', 'Security', 'Automation'],
@@ -31,12 +31,12 @@ export const staticArticles: Article[] = [
 				},
 				paragraphs: {
 					en: [
-						'Modern software work rarely fails because engineers cannot draw a diagram. It fails when technical systems ignore how operators actually deploy, verify, and coordinate under pressure.',
-						'Nodes & Narratives is a place to share concise engineering notes from both sides of that boundary: the systems underneath (pipelines, telemetry, security gates, consensus protocols) and the human workflows that rely on them.'
+						'Modern software work rarely fails because engineers cannot draw a diagram. It fails when we build technical systems that ignore how operators actually deploy, verify, and coordinate under pressure.',
+						'I started Nodes & Narratives to share honest, concise notes from both sides of that boundary: the systems underneath (pipelines, telemetry, security gates, consensus protocols) and the human workflows that rely on them.'
 					],
 					id: [
-						'Pekerjaan perangkat lunak modern jarang gagal karena tim tidak mampu menggambar diagram. Kegagalan muncul ketika sistem teknis mengabaikan cara operator benar-benar melakukan rilis, verifikasi, dan koordinasi di bawah tekanan.',
-						'Nodes & Narratives adalah ruang untuk berbagi catatan ringkas dari dua sisi batas tersebut: sistem di baliknya (pipeline, telemetri, gerbang keamanan, protokol konsensus) serta alur kerja manusia yang bergantung padanya.'
+						'Pekerjaan perangkat lunak modern jarang gagal karena tim tidak mampu menggambar diagram. Kegagalan muncul ketika kita membangun sistem teknis yang mengabaikan cara operator benar-benar melakukan rilis, verifikasi, dan koordinasi di bawah tekanan.',
+						'Saya memulai Nodes & Narratives untuk berbagi catatan jujur dan ringkas dari dua sisi batas tersebut: sistem di baliknya (pipeline, telemetri, gerbang keamanan, protokol konsensus) serta alur kerja manusia yang bergantung padanya.'
 					]
 				}
 			},
@@ -47,10 +47,10 @@ export const staticArticles: Article[] = [
 				},
 				paragraphs: {
 					en: [
-						'Across production engagements since 2019 and team leadership at BTEKLabs, the same practical habits repeatedly prevent avoidable incidents.'
+						"Across production work since 2019 and leading our team at BTEKLabs, I keep coming back to the same three practical habits that prevent avoidable incidents."
 					],
 					id: [
-						'Dari berbagai sistem produksi sejak 2019 dan kepemimpinan tim di BTEKLabs, kebiasaan praktis yang sama berulang kali mencegah insiden yang sebenarnya bisa dihindari.'
+						'Dari berbagai sistem produksi sejak 2019 dan memimpin tim di BTEKLabs, saya selalu kembali ke tiga kebiasaan praktis yang sama untuk mencegah insiden yang sebenarnya bisa dihindari.'
 					]
 				},
 				bullets: {
@@ -85,8 +85,8 @@ export const staticArticles: Article[] = [
 			id: 'Mendeteksi Pola Kolusi pada Konsensus DPoS'
 		},
 		excerpt: {
-			en: 'A public summary of graduate cybersecurity research at ITB on voter coordination, cartel formation, and resilient validator committee selection.',
-			id: 'Ringkasan publik riset Magister Cybersecurity ITB mengenai koordinasi pemilih, pembentukan kartel, serta pemilihan komite validator yang tangguh.'
+			en: 'A public summary of my graduate cybersecurity research at ITB on voter coordination, cartel formation, and resilient validator committee selection.',
+			id: 'Ringkasan publik riset Magister Cybersecurity saya di ITB mengenai koordinasi pemilih, pembentukan kartel, serta pemilihan komite validator yang tangguh.'
 		},
 		tags: {
 			en: ['DPoS', 'Consensus Security', 'Governance'],
@@ -117,10 +117,10 @@ export const staticArticles: Article[] = [
 				},
 				paragraphs: {
 					en: [
-						'Completed as part of the Master of Informatics — Cybersecurity program at Institut Teknologi Bandung (completed September 2026, graduated October 2026), this research examines how collusion patterns emerge and how selection mechanisms can respond.'
+						'I did this research as part of my Master of Informatics — Cybersecurity program at Institut Teknologi Bandung (completed September 2026, graduated October 2026). In it, I examine how collusion patterns emerge and how selection mechanisms can push back.'
 					],
 					id: [
-						'Diselesaikan sebagai bagian dari program Magister Informatika — Cybersecurity di Institut Teknologi Bandung (akhir studi September 2026, wisuda Oktober 2026), riset ini menelaah bagaimana pola kolusi muncul dan bagaimana mekanisme pemilihan dapat meresponsnya.'
+						'Saya mengerjakan riset ini sebagai bagian dari program Magister Informatika — Cybersecurity di Institut Teknologi Bandung (selesai September 2026, wisuda Oktober 2026). Di dalamnya, saya menelaah bagaimana pola kolusi muncul dan bagaimana mekanisme pemilihan dapat meresponsnya.'
 					]
 				},
 				bullets: {
@@ -136,8 +136,8 @@ export const staticArticles: Article[] = [
 					]
 				},
 				callout: {
-					en: 'This post is a high-level public summary. Formal publication steps are planned as follow-up research work.',
-					id: 'Tulisan ini merupakan ringkasan publik tingkat tinggi. Langkah publikasi formal direncanakan sebagai tindak lanjut riset.'
+					en: "This post is a high-level public summary of my thesis. I plan to pursue formal publication steps as follow-up research work.",
+					id: 'Tulisan ini adalah ringkasan publik tingkat tinggi dari tesis saya. Saya berencana melanjutkan langkah publikasi formal sebagai tindak lanjut riset.'
 				}
 			}
 		]

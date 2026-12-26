@@ -20,32 +20,32 @@ export const staticCaseStudies: CaseStudy[] = [
 			id: 'Pipeline telemetri terenkripsi end-to-end dari sensor lapangan hingga dashboard operasional.'
 		},
 		summary: {
-			en: 'Designed an anonymized industrial monitoring architecture connecting remote sensor devices over MQTT into Redis and InfluxDB, with privacy engineering and encrypted transmission built in from the start.',
-			id: 'Merancang arsitektur pemantauan industri anonim yang menghubungkan sensor jarak jauh melalui MQTT ke Redis dan InfluxDB, dengan privacy engineering dan enkripsi transmisi sejak awal.'
+			en: 'I designed an anonymized industrial monitoring architecture connecting remote field sensors over MQTT into Redis and InfluxDB, with privacy engineering and encrypted transmission built in from day one.',
+			id: 'Saya merancang arsitektur pemantauan industri anonim yang menghubungkan sensor lapangan melalui MQTT ke Redis dan InfluxDB, dengan privacy engineering dan enkripsi transmisi sejak hari pertama.'
 		},
 		challenge: {
-			en: 'Field devices operate across variable networks while streaming sensitive operational telemetry. Without strict validation, encryption, and time-series separation, malformed payloads or weak transport security can pollute storage or expose operational signals.',
-			id: 'Perangkat lapangan beroperasi di jaringan yang bervariasi sembari mengirim telemetri operasional yang sensitif. Tanpa validasi ketat, enkripsi, dan pemisahan penyimpanan time-series, payload bermasalah atau transport yang lemah dapat mencemari data maupun mengekspos sinyal operasional.'
+			en: 'Field devices run on unpredictable networks while streaming sensitive operational telemetry. Without strict validation, encryption, and time-series separation, malformed payloads or weak transport can pollute storage or expose operational signals.',
+			id: 'Perangkat lapangan bekerja di jaringan yang tidak selalu stabil sembari mengirim telemetri operasional sensitif. Tanpa validasi ketat, enkripsi, dan pemisahan penyimpanan time-series, payload bermasalah atau transport lemah bisa mencemari data maupun membuka sinyal operasional.'
 		},
 		role: {
-			en: 'Co-Founder & Lead Systems Architect — responsible for end-to-end architecture, security compliance, privacy engineering, and backend data flow design.',
-			id: 'Co-Founder & Lead Systems Architect — bertanggung jawab atas arsitektur end-to-end, kepatuhan keamanan, privacy engineering, serta desain alur data backend.'
+			en: 'Co-Founder & Lead Systems Architect — I owned the end-to-end architecture, security compliance, privacy engineering, and backend data flow design.',
+			id: 'Co-Founder & Lead Systems Architect — saya memegang arsitektur end-to-end, kepatuhan keamanan, privacy engineering, dan desain alur data backend.'
 		},
 		approach: {
 			en: [
-				'Established an encrypted MQTT ingestion boundary so sensor payloads are protected in transit before touching internal services.',
-				'Separated hot-path buffering and schema validation in Redis from durable time-series persistence in InfluxDB.',
-				'Applied privacy engineering controls so analytics dashboards expose operational insights without leaking raw device or site identifiers.'
+				'I set up an encrypted MQTT ingestion boundary so sensor payloads stay protected in transit before touching internal services.',
+				'I separated hot-path buffering and schema validation in Redis from durable time-series storage in InfluxDB.',
+				'I applied privacy engineering controls so analytics dashboards show operational insights without exposing raw device or site identifiers.'
 			],
 			id: [
-				'Menetapkan batas ingest MQTT terenkripsi agar payload sensor terlindungi selama transmisi sebelum menyentuh layanan internal.',
-				'Memisahkan buffering jalur cepat dan validasi skema di Redis dari penyimpanan time-series jangka panjang di InfluxDB.',
-				'Menerapkan kontrol privacy engineering agar dashboard analitik menampilkan wawasan operasional tanpa mengekspos identitas perangkat atau lokasi mentah.'
+				'Saya menetapkan batas ingest MQTT terenkripsi agar payload sensor terlindungi selama transmisi sebelum menyentuh layanan internal.',
+				'Saya memisahkan buffering jalur cepat dan validasi skema di Redis dari penyimpanan time-series jangka panjang di InfluxDB.',
+				'Saya menerapkan kontrol privacy engineering agar dashboard analitik menampilkan wawasan operasional tanpa mengekspos identitas perangkat atau lokasi mentah.'
 			]
 		},
 		outcome: {
-			en: 'Delivered a cohesive, security-first telemetry architecture ready for continuous field monitoring and structured analytics. Per-project quantitative benchmarks are intentionally omitted because no isolated baseline was audited for public release.',
-			id: 'Menghadirkan arsitektur telemetri terpadu yang mengutamakan keamanan untuk pemantauan lapangan berkelanjutan dan analitik terstruktur. Angka kuantitatif khusus proyek tidak dicantumkan karena tidak ada baseline terpisah yang diaudit untuk publikasi.'
+			en: 'We delivered a security-first telemetry architecture ready for continuous field monitoring and structured analytics. I intentionally leave out per-project numbers here because there was no isolated baseline audited for public release.',
+			id: 'Kami menghadirkan arsitektur telemetri yang mengutamakan keamanan untuk pemantauan lapangan berkelanjutan dan analitik terstruktur. Saya sengaja tidak mencantumkan angka khusus proyek karena tidak ada baseline terpisah yang diaudit untuk publikasi.'
 		},
 		metricsNote: {
 			en: 'Scope note: No single-project percentage is claimed here. BTEKLabs aggregate metrics are presented separately with explicit scope.',
@@ -134,32 +134,32 @@ export const staticCaseStudies: CaseStudy[] = [
 			id: 'Pipeline CI/CD terstandar dengan gerbang keamanan otomatis untuk rilis web yang konsisten.'
 		},
 		summary: {
-			en: 'Rebuilt an anonymized cross-border recruitment web platform on a containerized Laravel and React stack with fully automated CI/CD, embedding tests and security checks before every release.',
-			id: 'Membangun ulang platform web rekrutmen lintas negara (anonim) dengan stack Laravel dan React terkontainerisasi serta CI/CD otomatis penuh, menyematkan pengujian dan pemeriksaan keamanan sebelum setiap rilis.'
+			en: 'I helped rebuild an anonymized cross-border recruitment web platform on a containerized Laravel and React stack with fully automated CI/CD, putting tests and security checks in front of every release.',
+			id: 'Saya ikut membangun ulang platform web rekrutmen lintas negara (anonim) dengan stack Laravel dan React terkontainerisasi serta CI/CD otomatis penuh, menempatkan pengujian dan cek keamanan sebelum setiap rilis.'
 		},
 		challenge: {
-			en: 'Manual deployments across web backends and frontends slow down iteration and allow avoidable configuration or security defects to slip into production environments.',
-			id: 'Deployment manual pada backend dan frontend memperlambat iterasi serta membuka celah bagi kesalahan konfigurasi maupun keamanan untuk masuk ke lingkungan produksi.'
+			en: 'Manual deployments across web backends and frontends slow teams down and let avoidable configuration or security mistakes slip into production.',
+			id: 'Deployment manual pada backend dan frontend memperlambat tim serta membuka celah bagi kesalahan konfigurasi maupun keamanan untuk lolos ke produksi.'
 		},
 		role: {
-			en: 'Co-Founder & COO / Platform Lead — oversaw modernization strategy, container architecture, automated CI/CD pipeline design, and team delivery governance.',
-			id: 'Co-Founder & COO / Platform Lead — mengarahkan strategi modernisasi, arsitektur kontainer, desain pipeline CI/CD otomatis, serta tata kelola pengiriman tim.'
+			en: 'Co-Founder & COO / Platform Lead — I guided the modernization strategy, container architecture, CI/CD pipeline design, and team delivery governance.',
+			id: 'Co-Founder & COO / Platform Lead — saya mengarahkan strategi modernisasi, arsitektur kontainer, desain pipeline CI/CD, serta tata kelola pengiriman tim.'
 		},
 		approach: {
 			en: [
-				'Standardized build and runtime environments using Docker so local checks mirror production deployment artifacts.',
-				'Wired automated testing and security scanning gates into CI/CD so vulnerable builds stop before release promotion.',
-				'Structured post-release observability hooks to verify service health immediately after automated rollout.'
+				'I standardized build and runtime environments with Docker so local checks match what runs in production.',
+				'I wired automated tests and security scanning gates into CI/CD so vulnerable builds stop before release.',
+				'I added post-release observability hooks to verify service health right after each automated rollout.'
 			],
 			id: [
-				'Menstandardisasi lingkungan build dan runtime menggunakan Docker agar pengujian lokal menyerupai artefak produksi.',
-				'Menghubungkan gerbang pengujian otomatis dan security scanning di CI/CD sehingga build bermasalah berhenti sebelum promosi rilis.',
-				'Menyiapkan kait observabilitas pasca-rilis untuk memverifikasi kesehatan layanan segera setelah rollout otomatis.'
+				'Saya menstandardisasi lingkungan build dan runtime dengan Docker agar pengujian lokal sesuai dengan yang berjalan di produksi.',
+				'Saya memasang gerbang tes otomatis dan security scanning di CI/CD sehingga build bermasalah berhenti sebelum rilis.',
+				'Saya menambahkan kait observabilitas pasca-rilis untuk memverifikasi kesehatan layanan tepat setelah setiap rollout otomatis.'
 			]
 		},
 		outcome: {
-			en: 'Established a repeatable, auditable delivery workflow that reduces manual deployment toil while keeping release quality visible to engineers and stakeholders. Aggregate vulnerability and downtime reductions are tracked at the BTEKLabs organization level.',
-			id: 'Menghadirkan alur pengiriman yang konsisten dan dapat diaudit sehingga mengurangi pekerjaan manual sekaligus menjaga transparansi kualitas rilis. Angka penurunan kerentanan dan downtime dicatat secara agregat di tingkat BTEKLabs.'
+			en: 'The team gained a repeatable, auditable delivery workflow that cut down manual deployment toil and kept release quality visible. Aggregate vulnerability and downtime reductions are tracked at the BTEKLabs level.',
+			id: 'Tim mendapatkan alur pengiriman yang konsisten dan mudah diaudit sehingga pekerjaan manual berkurang dan kualitas rilis tetap transparan. Penurunan kerentanan dan downtime dicatat secara agregat di tingkat BTEKLabs.'
 		},
 		metricsNote: {
 			en: 'Scope note: BTEKLabs-wide metrics (40% fewer pre-production vulnerabilities, 30% less downtime) are organizational aggregates and are not attributed to this single engagement.',
@@ -248,32 +248,32 @@ export const staticCaseStudies: CaseStudy[] = [
 			id: 'Otomasi berpusat pada manusia yang mengikuti kebiasaan komunikasi panitia komunitas.'
 		},
 		summary: {
-			en: 'Automated end-to-end administration for an anonymized community competition—from participant registration to real-time score ranking and instant digital certificate distribution—without forcing volunteers into rigid enterprise software.',
-			id: 'Mengotomasi administrasi end-to-end sebuah kompetisi komunitas anonim—mulai dari pendaftaran peserta hingga perangkingan skor real-time dan distribusi sertifikat digital—tanpa memaksa relawan memakai perangkat lunak yang kaku.'
+			en: 'I automated end-to-end administration for an anonymized community competition—from participant registration to real-time score ranking and instant digital certificates—without forcing volunteers into rigid enterprise software.',
+			id: 'Saya mengotomasi administrasi end-to-end untuk sebuah kompetisi komunitas anonim—mulai dari pendaftaran peserta hingga peringkat skor real-time dan sertifikat digital instan—tanpa memaksa relawan memakai software yang kaku.'
 		},
 		challenge: {
-			en: 'Community organizers relied on manual spreadsheets and chat threads to coordinate registrations, judge scores, and certificates. Traditional administrative portals often fail at grassroots scale because volunteers cannot relearn complex workflows on event day.',
-			id: 'Panitia komunitas sebelumnya mengandalkan spreadsheet manual dan grup pesan untuk mengelola pendaftaran, penilaian juri, serta sertifikat. Portal administrasi tradisional sering gagal di tingkat komunitas karena relawan tidak punya waktu mempelajari alur baru saat hari acara.'
+			en: 'Organizers were juggling manual spreadsheets and chat threads for registrations, judge scores, and certificates. Heavy admin portals rarely survive event day because volunteers don’t have time to relearn complicated workflows.',
+			id: 'Panitia sebelumnya harus bolak-balik mengurus spreadsheet manual dan grup pesan untuk pendaftaran, nilai juri, dan sertifikat. Portal admin yang berat jarang bertahan di hari acara karena relawan tidak punya waktu mempelajari alur baru.'
 		},
 		role: {
-			en: 'Systems Architect & Automation Engineer — mapped real volunteer communication habits, designed real-time data synchronization, and automated result/certificate outputs.',
-			id: 'Systems Architect & Automation Engineer — memetakan kebiasaan komunikasi relawan, merancang sinkronisasi data real-time, dan mengotomasi keluaran hasil serta sertifikat.'
+			en: 'Systems Architect & Automation Engineer — I mapped real volunteer communication habits, designed real-time data sync, and automated result and certificate outputs.',
+			id: 'Systems Architect & Automation Engineer — saya memetakan kebiasaan komunikasi relawan, merancang sinkronisasi data real-time, serta mengotomasi hasil dan sertifikat.'
 		},
 		approach: {
 			en: [
-				'Kept intake lightweight so registration and updates matched existing community messaging habits.',
-				'Synchronized participant lists and score entries in real time with a review checkpoint for missing or conflicting records.',
-				'Generated live rankings and direct digital certificates automatically, eliminating post-event manual recaps.'
+				'I kept intake lightweight so registrations and updates matched how the community already messaged each other.',
+				'I synced participant lists and scores in real time, adding a review checkpoint to catch missing or conflicting records.',
+				'I automated live rankings and digital certificates so organizers didn’t have to spend hours recapping after the event.'
 			],
 			id: [
-				'Menjaga proses input tetap ringan agar pendaftaran dan pembaruan mengikuti kebiasaan komunikasi masyarakat.',
-				'Menyinkronkan daftar peserta dan nilai secara real-time dengan titik tinjau untuk data yang belum lengkap atau bentrok.',
-				'Menghasilkan peringkat langsung dan sertifikat digital secara otomatis tanpa rekap manual pasca-acara.'
+				'Saya menjaga proses input tetap ringan agar pendaftaran dan pembaruan mengikuti cara komunitas sudah terbiasa berkomunikasi.',
+				'Saya menyinkronkan daftar peserta dan nilai secara real-time dengan titik tinjau untuk menangkap data yang belum lengkap atau bentrok.',
+				'Saya mengotomasi peringkat langsung dan sertifikat digital agar panitia tidak perlu menghabiskan berjam-jam melakukan rekap pasca-acara.'
 			]
 		},
 		outcome: {
-			en: 'Organizers gained immediate visibility into rankings and participants could access verified results and certificates without waiting for manual consolidation. Qualitative operational feedback guides this case study without fabricated timing metrics.',
-			id: 'Panitia memperoleh visibilitas peringkat seketika dan peserta dapat mengakses hasil serta sertifikat terverifikasi tanpa menunggu rekap manual. Studi kasus ini berlandaskan bukti alur operasional kualitatif tanpa angka waktu buatan.'
+			en: 'Organizers could see rankings immediately, and participants grabbed verified results and certificates without waiting for manual recaps. I treat this as qualitative workflow simplification rather than claiming unverified timing numbers.',
+			id: 'Panitia langsung melihat peringkat seketika dan peserta bisa mengakses hasil serta sertifikat terverifikasi tanpa menunggu rekap manual. Saya menuliskannya sebagai penyederhanaan alur kerja kualitatif tanpa mengklaim angka waktu yang belum terverifikasi.'
 		},
 		metricsNote: {
 			en: 'Scope note: Reported as qualitative workflow simplification; no unverified percentage claims are attached to this community engagement.',

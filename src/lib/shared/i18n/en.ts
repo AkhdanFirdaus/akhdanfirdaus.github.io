@@ -2,7 +2,7 @@ export const en = {
 	meta: {
 		siteTitle: 'Akhdan Firdaus — Co-Founder & COO · Software Engineer',
 		siteDescription:
-			'Building secure, reliable systems that simplify work. Portfolio, architecture case studies, interactive engineering lab, and Nodes & Narratives by Akhdan Firdaus.',
+			'I build secure, reliable systems that make work simpler. Explore my portfolio, architecture case studies, interactive engineering lab, and Nodes & Narratives.',
 		brandName: 'Akhdan Firdaus',
 		journalName: 'Nodes & Narratives',
 		ogLocale: 'en_US'
@@ -27,9 +27,9 @@ export const en = {
 	},
 	hero: {
 		eyebrow: 'Co-Founder & COO · Software Engineer',
-		headline: 'Building secure, reliable systems that simplify work.',
+		headline: 'I build secure, reliable systems that make work simpler.',
 		subheadline:
-			'I lead software engineering, platform reliability, and practical automation—turning complex technical workflows into clear, dependable outcomes.',
+			'I lead software engineering, platform reliability, and practical automation—turning messy operational workflows into clear, dependable software.',
 		primaryCta: 'Explore selected work',
 		secondaryCta: 'Try engineering lab',
 		architectureLabel: 'Living Architecture',
@@ -63,7 +63,7 @@ export const en = {
 		eyebrow: 'Selected Work',
 		title: 'Systems built for reliability and clarity',
 		subtitle:
-			'Anonymized case studies focusing on architecture decisions, security boundaries, and practical outcomes.',
+			'Anonymized case studies where I walk through architecture decisions, security boundaries, and what actually worked.',
 		viewAll: 'View all case studies',
 		readCaseStudy: 'Read case study',
 		openInLab: 'Simulate in Lab',
@@ -82,7 +82,7 @@ export const en = {
 		eyebrow: 'Interactive Engineering Lab',
 		title: 'Inspect how systems stay reliable under pressure',
 		subtitle:
-			'Step through deterministic engineering pipelines to see how validation, security gates, and workflow checks prevent failures before they reach users.',
+			'Step through deterministic engineering pipelines to see how I use validation, security gates, and workflow checks to catch failures before they reach users.',
 		syntheticBadge: 'Illustrative / synthetic demo',
 		previewCta: 'Open full Engineering Lab',
 		conditionLabel: 'Input condition',
@@ -106,36 +106,36 @@ export const en = {
 				number: '01',
 				title: 'Understand',
 				description:
-					'Map real operational constraints, compliance requirements, and how people actually communicate before choosing tools.'
+					'I start by mapping real operational constraints, compliance needs, and how people actually communicate before picking any tools.'
 			},
 			{
 				id: 'design',
 				number: '02',
 				title: 'Design',
 				description:
-					'Architect clear boundaries, failure modes, and security-by-design controls so systems stay understandable as they grow.'
+					'I design clear boundaries, failure modes, and security-by-design controls so the system stays easy to reason about as it grows.'
 			},
 			{
 				id: 'deliver',
 				number: '03',
 				title: 'Deliver',
 				description:
-					'Ship iteratively with automated CI/CD, repeatable checks, and transparent communication across stakeholders.'
+					'I ship iteratively with automated CI/CD, repeatable checks, and honest communication across everyone involved.'
 			},
 			{
 				id: 'improve',
 				number: '04',
 				title: 'Improve',
 				description:
-					'Observe production behavior, reduce friction, and harden reliability based on real operational feedback.'
+					'I watch how the system behaves in production, smooth out friction, and harden reliability using real operational feedback.'
 			}
 		]
 	},
 	about: {
 		eyebrow: 'About',
-		title: 'Engineering leadership rooted in systems and security',
+		title: 'I care about systems that stay calm under pressure',
 		intro:
-			'From building software since 2019 to co-founding BTEKLabs and leading engineering teams, my focus sits at the intersection of reliable backend systems, cybersecurity, and human-friendly automation.',
+			"Since 2019 I've built production software, co-founded BTEKLabs, and led engineering teams. My sweet spot is where reliable backend systems, cybersecurity, and human-friendly automation meet.",
 		viewProfile: 'Read full profile',
 		viewCv: 'View printable CV',
 		sections: {
@@ -152,7 +152,7 @@ export const en = {
 	cv: {
 		eyebrow: 'Curriculum Vitae',
 		title: 'Public CV',
-		subtitle: 'Updated public summary aligned with graduation from ITB (Oct 2026) and anonymized client work.',
+		subtitle: 'My updated public summary, aligned with graduating from ITB (Oct 2026). Client project names stay anonymized.',
 		printButton: 'Print / Save as PDF',
 		backToAbout: 'Back to About',
 		sections: {
@@ -170,7 +170,7 @@ export const en = {
 		eyebrow: 'Nodes & Narratives',
 		title: 'Writing on systems, security, and research',
 		subtitle:
-			'Fresh notes from building production platforms, automating workflows, and researching consensus security.',
+			'Field notes from building production platforms, automating workflows, and my research on consensus security.',
 		viewAll: 'Read all notes',
 		readArticle: 'Read article',
 		backToJournal: 'Back to Journal',
@@ -183,7 +183,7 @@ export const en = {
 		eyebrow: 'Contact',
 		title: 'Let’s build something reliable together',
 		subtitle:
-			'Open to engineering leadership conversations, systems architecture reviews, research collaborations, and select advisory work.',
+			"I'm open to engineering leadership chats, systems architecture reviews, research collaborations, and select advisory work.",
 		emailLabel: 'Email',
 		copyEmail: 'Copy email',
 		copiedEmail: 'Copied!',
@@ -193,14 +193,14 @@ export const en = {
 		locationLabel: 'Based in Indonesia · Remote friendly'
 	},
 	footer: {
-		tagline: 'Co-Founder & COO · Software Engineer. Building secure, reliable systems that simplify work.',
+		tagline: 'Co-Founder & COO · Software Engineer. I build secure, reliable systems that make work simpler.',
 		navigationHeading: 'Explore',
 		connectHeading: 'Connect',
 		readingThemeLabel: 'Reading surface',
 		lightMode: 'Light',
 		darkMode: 'Dark',
 		copyright: 'Akhdan Firdaus. Built with SvelteKit, Threlte, and Bun.',
-		privacyNote: 'Client engagements are anonymized to respect confidentiality.'
+		privacyNote: 'Client project names in case studies are anonymized to respect confidentiality.'
 	}
 };
 

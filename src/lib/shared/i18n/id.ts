@@ -4,7 +4,7 @@ export const id = {
 	meta: {
 		siteTitle: 'Akhdan Firdaus — Co-Founder & COO · Software Engineer',
 		siteDescription:
-			'Membangun sistem yang aman, andal, dan menyederhanakan pekerjaan. Portofolio, studi kasus arsitektur, lab rekayasa interaktif, dan Nodes & Narratives oleh Akhdan Firdaus.',
+			'Saya membangun sistem yang aman dan andal agar pekerjaan lebih sederhana. Jelajahi portofolio, studi kasus arsitektur, lab rekayasa interaktif, dan Nodes & Narratives.',
 		brandName: 'Akhdan Firdaus',
 		journalName: 'Nodes & Narratives',
 		ogLocale: 'id_ID'
@@ -29,9 +29,9 @@ export const id = {
 	},
 	hero: {
 		eyebrow: 'Co-Founder & COO · Software Engineer',
-		headline: 'Membangun sistem yang aman, andal, dan menyederhanakan pekerjaan.',
+		headline: 'Saya membangun sistem yang aman dan andal agar pekerjaan lebih sederhana.',
 		subheadline:
-			'Saya memimpin rekayasa perangkat lunak, keandalan platform, dan otomasi praktis—mengubah alur kerja teknis yang kompleks menjadi hasil yang jelas dan dapat diandalkan.',
+			'Saya memimpin rekayasa perangkat lunak, keandalan platform, dan otomasi praktis—mengubah alur kerja operasional yang rumit menjadi software yang jelas dan bisa diandalkan.',
 		primaryCta: 'Lihat karya pilihan',
 		secondaryCta: 'Coba lab rekayasa',
 		architectureLabel: 'Arsitektur Hidup',
@@ -65,7 +65,7 @@ export const id = {
 		eyebrow: 'Karya Pilihan',
 		title: 'Sistem yang dibangun untuk keandalan dan kejelasan',
 		subtitle:
-			'Studi kasus anonim yang menyoroti keputusan arsitektur, batas keamanan, dan hasil praktis.',
+			'Studi kasus anonim tempat saya berbagi keputusan arsitektur, batas keamanan, dan pendekatan yang benar-benar bekerja di lapangan.',
 		viewAll: 'Lihat semua studi kasus',
 		readCaseStudy: 'Baca studi kasus',
 		openInLab: 'Simulasikan di Lab',
@@ -84,7 +84,7 @@ export const id = {
 		eyebrow: 'Lab Rekayasa Interaktif',
 		title: 'Lihat bagaimana sistem tetap andal di bawah tekanan',
 		subtitle:
-			'Telusuri pipeline rekayasa deterministik untuk melihat bagaimana validasi, gerbang keamanan, dan pemeriksaan alur kerja mencegah kegagalan sebelum sampai ke pengguna.',
+			'Telusuri pipeline rekayasa deterministik untuk melihat cara saya memakai validasi, gerbang keamanan, dan pemeriksaan alur kerja untuk menahan kegagalan sebelum sampai ke pengguna.',
 		syntheticBadge: 'Demo ilustratif / sintetis',
 		previewCta: 'Buka Lab Rekayasa penuh',
 		conditionLabel: 'Kondisi input',
@@ -108,36 +108,36 @@ export const id = {
 				number: '01',
 				title: 'Pahami',
 				description:
-					'Petakan batasan operasional nyata, kebutuhan kepatuhan, dan cara orang berkomunikasi sebelum memilih teknologi.'
+					'Saya mulai dengan memetakan batasan operasional nyata, kebutuhan kepatuhan, dan cara orang berkomunikasi sebelum memilih teknologi.'
 			},
 			{
 				id: 'design',
 				number: '02',
 				title: 'Rancang',
 				description:
-					'Susun batas arsitektur yang jelas, skenario kegagalan, dan kontrol security-by-design agar sistem mudah dipelihara.'
+					'Saya merancang batas arsitektur yang jelas, skenario kegagalan, dan kontrol security-by-design agar sistem tetap mudah dirawat saat tumbuh.'
 			},
 			{
 				id: 'deliver',
 				number: '03',
 				title: 'Kirim',
 				description:
-					'Rilis secara bertahap dengan CI/CD otomatis, pemeriksaan berulang, dan komunikasi transparan ke pemangku kepentingan.'
+					'Saya merilis secara bertahap dengan CI/CD otomatis, pemeriksaan berulang, dan komunikasi jujur dengan semua pihak terkait.'
 			},
 			{
 				id: 'improve',
 				number: '04',
 				title: 'Sempurnakan',
 				description:
-					'Amati perilaku produksi, kurangi hambatan, dan tingkatkan keandalan berdasarkan umpan balik operasional nyata.'
+					'Saya memantau perilaku sistem di produksi, mengurangi hambatan, dan memperkuat keandalan berdasarkan umpan balik operasional nyata.'
 			}
 		]
 	},
 	about: {
 		eyebrow: 'Tentang',
-		title: 'Kepemimpinan rekayasa yang berakar pada sistem dan keamanan',
+		title: 'Saya suka membangun sistem yang tetap tenang saat sibuk',
 		intro:
-			'Dari membangun perangkat lunak sejak 2019 hingga ikut mendirikan BTEKLabs dan memimpin tim engineering, fokus saya berada di persimpangan sistem backend yang andal, keamanan siber, dan otomasi yang ramah pengguna.',
+			'Sejak 2019 saya membangun software produksi, ikut mendirikan BTEKLabs, dan memimpin tim engineering. Titik temu favorit saya ada di backend yang andal, keamanan siber, dan otomasi yang ramah manusia.',
 		viewProfile: 'Baca profil lengkap',
 		viewCv: 'Lihat CV siap cetak',
 		sections: {
@@ -155,7 +155,7 @@ export const id = {
 		eyebrow: 'Curriculum Vitae',
 		title: 'CV Publik',
 		subtitle:
-			'Ringkasan publik terbaru selaras dengan kelulusan ITB (Okt 2026) dan proyek klien yang dianonimkan.',
+			'Ringkasan publik terbaru saya, selaras dengan kelulusan ITB (Okt 2026). Nama proyek klien di studi kasus tetap saya anonimkan.',
 		printButton: 'Cetak / Simpan sebagai PDF',
 		backToAbout: 'Kembali ke Tentang',
 		sections: {
@@ -173,7 +173,7 @@ export const id = {
 		eyebrow: 'Nodes & Narratives',
 		title: 'Tulisan seputar sistem, keamanan, dan riset',
 		subtitle:
-			'Catatan baru dari pembangunan platform produksi, otomasi alur kerja, dan riset keamanan konsensus.',
+			'Catatan lapangan dari membangun platform produksi, mengotomasi alur kerja, dan riset saya soal keamanan konsensus.',
 		viewAll: 'Baca semua catatan',
 		readArticle: 'Baca artikel',
 		backToJournal: 'Kembali ke Jurnal',
@@ -186,7 +186,7 @@ export const id = {
 		eyebrow: 'Kontak',
 		title: 'Mari membangun sesuatu yang andal bersama',
 		subtitle:
-			'Terbuka untuk diskusi kepemimpinan engineering, tinjauan arsitektur sistem, kolaborasi riset, dan advisory terpilih.',
+			'Saya terbuka untuk ngobrol soal kepemimpinan engineering, tinjauan arsitektur sistem, kolaborasi riset, maupun advisory terpilih.',
 		emailLabel: 'Email',
 		copyEmail: 'Salin email',
 		copiedEmail: 'Tersalin!',
@@ -196,13 +196,13 @@ export const id = {
 		locationLabel: 'Berbasis di Indonesia · Ramah remote'
 	},
 	footer: {
-		tagline: 'Co-Founder & COO · Software Engineer. Membangun sistem yang aman, andal, dan menyederhanakan pekerjaan.',
+		tagline: 'Co-Founder & COO · Software Engineer. Saya membangun sistem yang aman dan andal agar pekerjaan lebih sederhana.',
 		navigationHeading: 'Jelajahi',
 		connectHeading: 'Terhubung',
 		readingThemeLabel: 'Permukaan baca',
 		lightMode: 'Terang',
 		darkMode: 'Gelap',
 		copyright: 'Akhdan Firdaus. Dibangun dengan SvelteKit, Threlte, dan Bun.',
-		privacyNote: 'Proyek klien dianonimkan untuk menghormati kerahasiaan.'
+		privacyNote: 'Nama proyek klien di studi kasus saya anonimkan untuk menghormati kerahasiaan.'
 	}
 } satisfies Dictionary;

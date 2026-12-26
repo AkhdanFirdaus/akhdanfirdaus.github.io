@@ -11,16 +11,16 @@ export const staticProfileData: PublicProfile = {
 		id: 'Co-Founder & COO · Software Engineer'
 	},
 	heroHeadline: {
-		en: 'Building secure, reliable systems that simplify work.',
-		id: 'Membangun sistem yang aman dan andal untuk menyederhanakan pekerjaan.'
+		en: 'I build secure, reliable systems that make work simpler.',
+		id: 'Saya membangun sistem yang aman dan andal agar pekerjaan lebih sederhana.'
 	},
 	heroSubheadline: {
-		en: 'Platform engineering, application security, and workflow automation—grounded in production operations since 2019.',
-		id: 'Platform engineering, keamanan aplikasi, dan otomasi alur kerja—berangkat dari operasional produksi sejak 2019.'
+		en: 'I focus on platform engineering, application security, and practical automation—shaped by running real systems in production since 2019.',
+		id: 'Fokus saya ada di platform engineering, keamanan aplikasi, dan otomasi praktis—ditempa dari pengalaman menjalankan sistem produksi sejak 2019.'
 	},
 	shortBio: {
-		en: 'Akhdan Musyaffa Firdaus is Co-Founder & COO at BTEKLabs and a Cybersecurity Master graduate from Institut Teknologi Bandung (Oct 2026). Since 2019 he has built backend, mobile, cloud, and IoT systems, and since 2024 he has led cross-functional engineering teams of 10+ developers.',
-		id: 'Akhdan Musyaffa Firdaus adalah Co-Founder & COO di BTEKLabs dan lulusan Magister Informatika bidang Cybersecurity dari Institut Teknologi Bandung (Okt 2026). Sejak 2019 ia membangun sistem backend, mobile, cloud, dan IoT, serta memimpin tim engineering lintas fungsi berisi 10+ developer sejak 2024.'
+		en: "Hi, I'm Akhdan—Co-Founder & COO at BTEKLabs and a Cybersecurity Master graduate from Institut Teknologi Bandung (Oct 2026). I've been building backend, mobile, cloud, and IoT systems since 2019, and since 2024 I've led cross-functional teams of 10+ developers to ship reliable software.",
+		id: 'Halo, saya Akhdan—Co-Founder & COO di BTEKLabs sekaligus lulusan Magister Informatika bidang Cybersecurity dari Institut Teknologi Bandung (Okt 2026). Sejak 2019 saya membangun sistem backend, mobile, cloud, dan IoT, dan sejak 2024 saya memimpin tim engineering lintas fungsi berisi 10+ developer.'
 	},
 	careerStartYear: 2019,
 	coFounderSince: '2022-09',
@@ -106,36 +106,36 @@ export const staticProfileData: PublicProfile = {
 			id: 'start-2019',
 			year: '2019',
 			title: {
-				en: 'Software engineering began',
-				id: 'Awal karier rekayasa perangkat lunak'
+				en: 'Started full-time engineering',
+				id: 'Mulai berkarier penuh waktu'
 			},
 			description: {
-				en: 'Started full-time in August 2019 building cross-platform mobile applications and backend APIs.',
-				id: 'Mulai bekerja penuh waktu pada Agustus 2019 membangun aplikasi mobile lintas platform dan API backend.'
+				en: 'I started full-time in August 2019 building cross-platform Flutter apps and tuning backend APIs.',
+				id: 'Saya mulai bekerja penuh waktu pada Agustus 2019 membangun aplikasi Flutter lintas platform dan mengoptimalkan API backend.'
 			}
 		},
 		{
 			id: 'cofounder-2022',
 			year: '2022',
 			title: {
-				en: 'Co-Founder & COO, BTEKLabs',
-				id: 'Co-Founder & COO, BTEKLabs'
+				en: 'Co-founded BTEKLabs',
+				id: 'Ikut mendirikan BTEKLabs'
 			},
 			description: {
-				en: 'Co-founded PT Bandung Semesta Teknologi (BTEKLabs) in September 2022 to deliver reliable enterprise systems.',
-				id: 'Mendirikan bersama PT Bandung Semesta Teknologi (BTEKLabs) pada September 2022 untuk menghadirkan sistem enterprise yang andal.'
+				en: 'Co-founded PT Bandung Semesta Teknologi (BTEKLabs) in September 2022 to build dependable enterprise systems.',
+				id: 'Saya ikut mendirikan PT Bandung Semesta Teknologi (BTEKLabs) pada September 2022 untuk membangun sistem enterprise yang andal.'
 			}
 		},
 		{
 			id: 'leadership-2024',
 			year: '2024',
 			title: {
-				en: 'Engineering leadership (10+ developers)',
-				id: 'Kepemimpinan tim engineering (10+ developer)'
+				en: 'Led teams of 10+ developers',
+				id: 'Memimpin tim 10+ developer'
 			},
 			description: {
-				en: 'Stepped into formal engineering leadership guiding cross-functional teams, delivery governance, and cloud security.',
-				id: 'Memimpin tim engineering lintas fungsi, tata kelola pengiriman proyek, serta keamanan infrastruktur cloud.'
+				en: 'I stepped into formal engineering leadership, guiding cross-functional teams, delivery governance, and cloud security.',
+				id: 'Saya mengambil peran kepemimpinan engineering secara formal, membimbing tim lintas fungsi, tata kelola pengiriman, dan keamanan cloud.'
 			}
 		},
 		{
@@ -146,8 +146,8 @@ export const staticProfileData: PublicProfile = {
 				id: 'Magister Informatika — Cybersecurity'
 			},
 			description: {
-				en: 'Completed studies at ITB in September 2026 and graduated in October 2026 with research on collusion patterns in DPoS consensus.',
-				id: 'Menyelesaikan studi di ITB pada September 2026 dan wisuda Oktober 2026 dengan riset pola kolusi pada konsensus DPoS.'
+				en: 'Finished my Master’s at ITB in September 2026 (graduated Oct 2026), researching collusion patterns in DPoS consensus.',
+				id: 'Saya menyelesaikan studi Magister di ITB pada September 2026 (wisuda Okt 2026) dengan riset pola kolusi pada konsensus DPoS.'
 			}
 		}
 	],
@@ -171,21 +171,21 @@ export const staticProfileData: PublicProfile = {
 				id: 'Bandung, Indonesia'
 			},
 			summary: {
-				en: 'Directing engineering operations, delivery reliability, cloud infrastructure, and automated security across client engagements.',
-				id: 'Mengarahkan operasional engineering, keandalan pengiriman, infrastruktur cloud, serta keamanan otomatis di berbagai proyek klien.'
+				en: 'I run engineering operations, delivery reliability, cloud infrastructure, and automated security across our client engagements.',
+				id: 'Saya menjalankan operasional engineering, keandalan pengiriman, infrastruktur cloud, serta keamanan otomatis di berbagai proyek klien kami.'
 			},
 			highlights: {
 				en: [
+					'Managed cross-functional teams of 10+ developers (formal engineering leadership milestone since 2024).',
 					'Led 5+ enterprise-scale projects with 100% on-time completion (BTEKLabs aggregate).',
-					'Standardized cloud infrastructure and observability, contributing to a 30% reduction in downtime.',
-					'Integrated automated security scanning into CI/CD pipelines, yielding 40% fewer code vulnerabilities before production.',
-					'Leading cross-functional teams of 10+ developers (formal engineering leadership milestone since 2024).'
+					'Designed and standardized cloud infrastructure that cut downtime by 30%.',
+					'Integrated CI/CD pipelines with automated security scanning, cutting pre-production code vulnerabilities by 40%.'
 				],
 				id: [
-					'Memimpin 5+ proyek skala enterprise dengan tingkat penyelesaian tepat waktu 100% (agregat BTEKLabs).',
-					'Menstandardisasi infrastruktur cloud dan observabilitas yang berkontribusi pada penurunan downtime sebesar 30%.',
-					'Mengintegrasikan automated security scanning pada pipeline CI/CD sehingga mengurangi kerentanan kode sebelum produksi sebesar 40%.',
-					'Memimpin tim lintas fungsi berisi 10+ developer (tonggak kepemimpinan engineering formal sejak 2024).'
+					'Mengelola tim lintas fungsi berisi 10+ developer (tonggak kepemimpinan engineering formal sejak 2024).',
+					'Memimpin 5+ proyek skala enterprise dengan penyelesaian tepat waktu 100% (agregat BTEKLabs).',
+					'Merancang dan menstandardisasi infrastruktur cloud yang memangkas downtime sebesar 30%.',
+					'Mengintegrasikan pipeline CI/CD dengan automated security scanning, menekan kerentanan kode pra-produksi sebesar 40%.'
 				]
 			}
 		},
@@ -196,11 +196,11 @@ export const staticProfileData: PublicProfile = {
 				id: 'Nov 2022 – Apr 2023'
 			},
 			role: {
-				en: 'IT & Research Intern',
-				id: 'Magang IT & Riset'
+				en: 'Internship',
+				id: 'Magang (IT & Riset)'
 			},
 			organization: {
-				en: 'Directorate General of Islamic Education, Ministry of Religious Affairs',
+				en: 'Direktorat Jenderal Pendidikan Islam, Kementerian Agama RI',
 				id: 'Direktorat Jenderal Pendidikan Islam, Kementerian Agama RI'
 			},
 			location: {
@@ -208,17 +208,17 @@ export const staticProfileData: PublicProfile = {
 				id: 'Jakarta, Indonesia'
 			},
 			summary: {
-				en: 'Supported operational hardware/software reliability alongside undergraduate NLP research on state asset maintenance.',
-				id: 'Mendukung keandalan perangkat keras/lunak operasional sekaligus melaksanakan riset NLP tugas akhir terkait pemeliharaan aset negara.'
+				en: 'I handled day-to-day IT support for internal workflows while building my undergraduate thesis chatbot to help prioritize vehicle maintenance.',
+				id: 'Saya menangani dukungan IT harian untuk alur kerja internal sekaligus membangun chatbot skripsi untuk membantu memprioritaskan perawatan kendaraan dinas.'
 			},
 			highlights: {
 				en: [
-					'Provided day-to-day IT support for hardware and software operations.',
-					'Developed an NLP/ML chatbot prototype classifying state vehicle damage urgency from condition reports and maintenance logs.'
+					'Provided day-to-day IT support for hardware and software workflows across the office.',
+					'Built my undergraduate thesis ML/NLP chatbot for classifying state-owned vehicle (BMN) damage urgency from inspection reports and maintenance logs.'
 				],
 				id: [
-					'Memberikan dukungan IT harian untuk operasional perangkat keras dan lunak.',
-					'Mengembangkan prototipe chatbot NLP/ML untuk klasifikasi urgensi kerusakan kendaraan BMN dari laporan kondisi dan riwayat perawatan.'
+					'Memberikan dukungan IT harian untuk alur kerja perangkat keras dan lunak di lingkungan kantor.',
+					'Membangun chatbot ML/NLP untuk tugas akhir yang mengklasifikasikan urgensi kerusakan kendaraan BMN dari laporan inspeksi dan riwayat perawatan.'
 				]
 			}
 		},
@@ -229,29 +229,29 @@ export const staticProfileData: PublicProfile = {
 				id: 'Sep 2020 – Sep 2022'
 			},
 			role: {
-				en: 'Full Stack Developer',
-				id: 'Full Stack Developer'
+				en: 'Full Stack Developer (Full-time)',
+				id: 'Full Stack Developer (Penuh Waktu)'
 			},
 			organization: {
-				en: 'Independent Software & Consulting Studio (Anonymized)',
-				id: 'Studio Konsultan & Perangkat Lunak (Anonim)'
+				en: 'PT Gilang Joseph Financial Studio',
+				id: 'PT Gilang Joseph Financial Studio'
 			},
 			location: {
 				en: 'Bandung, Indonesia',
 				id: 'Bandung, Indonesia'
 			},
 			summary: {
-				en: 'Designed real-time backend services for IoT telemetry and automated structured survey reporting workflows.',
-				id: 'Merancang layanan backend real-time untuk telemetri IoT dan mengotomasi alur pelaporan survei terstruktur.'
+				en: 'I built real-time IoT backend services and automated heavy manual survey reporting workflows.',
+				id: 'Saya membangun layanan backend IoT real-time dan mengotomasi alur pelaporan survei yang sebelumnya serba manual.'
 			},
 			highlights: {
 				en: [
-					'Built real-time IoT backend ingestion and processing pipelines.',
-					'Automated master survey report generation and optimized data processing workflows.'
+					'Built real-time IoT backend architecture sustaining <200ms latency.',
+					'Automated master survey report generation, cutting manual data processing time by 70%.'
 				],
 				id: [
-					'Membangun pipeline ingest dan pemrosesan backend IoT secara real-time.',
-					'Mengotomasi pembuatan laporan survei master dan mengoptimalkan alur pemrosesan data.'
+					'Membangun arsitektur backend IoT real-time dengan latensi <200ms.',
+					'Mengotomasi pembuatan laporan survei master hingga memangkas waktu pengolahan data manual sebesar 70%.'
 				]
 			}
 		},
@@ -262,29 +262,29 @@ export const staticProfileData: PublicProfile = {
 				id: 'Agu 2019 – Agu 2020'
 			},
 			role: {
-				en: 'Mobile Developer',
-				id: 'Mobile Developer'
+				en: 'Mobile Developer (Full-time)',
+				id: 'Mobile Developer (Penuh Waktu)'
 			},
 			organization: {
-				en: 'Recruitment & Career Platform Company (Anonymized)',
-				id: 'Perusahaan Platform Rekrutmen & Karier (Anonim)'
+				en: 'PT Kerja Keren Indonesia',
+				id: 'PT Kerja Keren Indonesia'
 			},
 			location: {
 				en: 'Jakarta, Indonesia',
 				id: 'Jakarta, Indonesia'
 			},
 			summary: {
-				en: 'Started full-time software engineering by redesigning cross-platform Flutter apps and optimizing backend APIs.',
-				id: 'Memulai karier rekayasa perangkat lunak penuh waktu dengan merancang ulang aplikasi Flutter lintas platform dan mengoptimalkan API backend.'
+				en: 'My first full-time engineering role, where I focused on cross-platform Flutter apps and backend API performance.',
+				id: 'Peran engineering penuh waktu pertama saya, tempat saya fokus pada aplikasi Flutter lintas platform dan performa API backend.'
 			},
 			highlights: {
 				en: [
-					'Redesigned and optimized Android/iOS Flutter applications for smoother user flows.',
-					'Maintained and tuned REST API endpoints supporting mobile reliability.'
+					'Redesigned and optimized Flutter apps for Android & iOS to improve user engagement and runtime performance.',
+					'Maintained and optimized 20+ API endpoints, improving response speed by 25%.'
 				],
 				id: [
-					'Merancang ulang dan mengoptimalkan aplikasi Flutter Android/iOS agar alur pengguna lebih lancar.',
-					'Memelihara dan mengoptimalkan endpoint REST API pendukung keandalan aplikasi mobile.'
+					'Merancang ulang dan mengoptimalkan aplikasi Flutter untuk Android & iOS guna meningkatkan kenyamanan pengguna dan performa.',
+					'Memelihara dan mengoptimalkan 20+ endpoint API sehingga meningkatkan kecepatan respons sebesar 25%.'
 				]
 			}
 		},
@@ -295,7 +295,7 @@ export const staticProfileData: PublicProfile = {
 				id: 'Jan 2018 – Mar 2018'
 			},
 			role: {
-				en: 'Software Engineering Intern',
+				en: 'Internship (Software Engineering)',
 				id: 'Praktek Kerja Lapangan (RPL)'
 			},
 			organization: {
@@ -307,17 +307,19 @@ export const staticProfileData: PublicProfile = {
 				id: 'Bandung, Indonesia'
 			},
 			summary: {
-				en: 'Early industry exposure covering version control, CMS workflows, advanced spreadsheets, and JavaScript GIS features.',
-				id: 'Pengalaman industri awal mencakup version control, alur CMS, spreadsheet lanjutan, dan implementasi GIS dengan JavaScript.'
+				en: 'My earliest industry experience—learning team collaboration, reporting automation, CMS architecture, and web mapping.',
+				id: 'Pengalaman industri pertama saya—belajar kolaborasi tim, otomasi pelaporan, arsitektur CMS, dan pemetaan web.'
 			},
 			highlights: {
 				en: [
-					'Implemented web-based GIS mapping components using JavaScript.',
-					'Adopted Git collaboration workflows and CMS administration practices.'
+					'Applied advanced Excel formulas to speed up asset reporting.',
+					'Learned CMS architecture for company websites and adopted Git version control for team collaboration.',
+					'Implemented interactive web GIS features using JavaScript.'
 				],
 				id: [
-					'Mengimplementasikan komponen pemetaan GIS berbasis web menggunakan JavaScript.',
-					'Mengadopsi alur kolaborasi Git dan praktik administrasi CMS.'
+					'Menerapkan rumus Excel lanjutan untuk mempercepat pelaporan aset.',
+					'Mempelajari arsitektur CMS untuk situs perusahaan dan mulai menggunakan Git untuk kolaborasi tim.',
+					'Mengimplementasikan fitur GIS web interaktif menggunakan JavaScript.'
 				]
 			}
 		}
@@ -340,8 +342,8 @@ export const staticProfileData: PublicProfile = {
 				id: 'Keamanan konsensus, deteksi kolusi, dan ketahanan tata kelola'
 			},
 			details: {
-				en: 'Thesis focused on analyzing and mitigating collusion patterns in Delegated Proof of Stake (DPoS) consensus, alongside validator committee optimization and governance security evaluation.',
-				id: 'Tesis berfokus pada analisis dan mitigasi pola kolusi pada konsensus Delegated Proof of Stake (DPoS), optimasi pemilihan komite validator, serta evaluasi keamanan tata kelola.'
+				en: 'For my thesis, I analyzed and mitigated collusion patterns in Delegated Proof of Stake (DPoS) consensus, alongside validator committee optimization and governance security evaluation.',
+				id: 'Untuk tesis, saya menganalisis dan memitigasi pola kolusi pada konsensus Delegated Proof of Stake (DPoS), sekaligus mengkaji optimasi komite validator dan evaluasi keamanan tata kelola.'
 			}
 		},
 		{
@@ -361,8 +363,8 @@ export const staticProfileData: PublicProfile = {
 				id: 'Natural Language Processing & sistem pendukung keputusan'
 			},
 			details: {
-				en: 'Undergraduate thesis built an NLP/BERT chatbot to classify state-owned vehicle (BMN) damage urgency from inspection reports and maintenance history.',
-				id: 'Skripsi membangun chatbot NLP/BERT untuk klasifikasi urgensi kerusakan kendaraan Barang Milik Negara (BMN) dari laporan kondisi fisik dan riwayat perawatan.'
+				en: 'For my undergraduate thesis, I built an NLP/BERT chatbot to classify state-owned vehicle (BMN) damage urgency from inspection reports and maintenance history.',
+				id: 'Untuk skripsi, saya membangun chatbot NLP/BERT untuk mengklasifikasikan urgensi kerusakan kendaraan Barang Milik Negara (BMN) dari laporan kondisi fisik dan riwayat perawatan.'
 			}
 		},
 		{
@@ -381,8 +383,8 @@ export const staticProfileData: PublicProfile = {
 				id: 'Dasar pengembangan perangkat lunak, desain web, dan klub robotika/IoT'
 			},
 			details: {
-				en: 'Recognized as Best Competency Exam Participant in Software Engineering (2019).',
-				id: 'Terpilih sebagai Peserta Terbaik Uji Kompetensi RPL SMKN 1 Katapang (2019).'
+				en: 'I was recognized as Best Competency Exam Participant in Software Engineering (2019).',
+				id: 'Saya terpilih sebagai Peserta Terbaik Uji Kompetensi RPL SMKN 1 Katapang (2019).'
 			}
 		}
 	],
@@ -391,13 +393,23 @@ export const staticProfileData: PublicProfile = {
 			id: 'himatif',
 			period: { en: 'Mar 2022 – May 2023', id: 'Mar 2022 – Mei 2023' },
 			role: {
-				en: 'Chief of Research & Intellectual Division',
+				en: 'Chief of Nalar dan Intelektual Division',
 				id: 'Ketua Divisi Nalar dan Intelektual'
 			},
-			organization: 'HIMATIF UIN SGD',
+			organization: 'HIMATIF — UIN Sunan Gunung Djati Bandung',
 			summary: {
-				en: 'Led R&D planning, academic programming (IT FAIR), and coordination across student technical units.',
-				id: 'Memimpin perencanaan R&D, program akademik (IT FAIR), serta koordinasi unit teknis mahasiswa.'
+				en: 'I planned R&D initiatives, ran the IT FAIR event, and coordinated with BSO Teknik Informatika.',
+				id: 'Saya merencanakan inisiatif R&D, menyelenggarakan acara IT FAIR, dan berkoordinasi dengan BSO Teknik Informatika.'
+			}
+		},
+		{
+			id: 'robotika',
+			period: { en: 'May 2022 – Mar 2023', id: 'Mei 2022 – Mar 2023' },
+			role: { en: 'Member', id: 'Anggota' },
+			organization: 'Robotika — UIN Sunan Gunung Djati Bandung',
+			summary: {
+				en: 'I joined basic robotics training, contributed to research division training modules, and helped run info sessions and online workshops.',
+				id: 'Saya mengikuti pelatihan dasar robotika, berkontribusi menyusun modul pelatihan divisi riset, serta membantu sesi informasi dan workshop online.'
 			}
 		},
 		{
@@ -407,10 +419,10 @@ export const staticProfileData: PublicProfile = {
 				en: 'Chief of Developer and Speakers',
 				id: 'Ketua Developer dan Speakers'
 			},
-			organization: 'Google Developer Student Club UIN SGD',
+			organization: 'Google Developer Student Club — Chapter UIN Sunan Gunung Djati Bandung',
 			summary: {
-				en: 'Organized technical info sessions, hands-on workshops, and Solution Challenge R&D mentoring.',
-				id: 'Menyelenggarakan sesi informasi teknis, workshop praktik, dan pendampingan R&D Solution Challenge.'
+				en: 'I organized technical info sessions and workshops, and supported R&D for the Solution Challenge.',
+				id: 'Saya mengorganisasi sesi informasi teknis dan workshop, serta mendukung R&D untuk Solution Challenge.'
 			}
 		},
 		{
@@ -420,20 +432,36 @@ export const staticProfileData: PublicProfile = {
 				en: 'Leader',
 				id: 'Ketua'
 			},
-			organization: 'BSO Android UIN SGD',
+			organization: 'BSO Android — Teknik Informatika UIN Sunan Gunung Djati Bandung',
 			summary: {
-				en: 'Directed five workshop series culminating in five student-built mobile products.',
-				id: 'Mengarahkan lima rangkaian workshop yang menghasilkan lima produk mobile karya mahasiswa.'
+				en: 'I planned and ran 5 workshop programs, shipped 5 mobile products with the team, and hosted info sessions.',
+				id: 'Saya merencanakan dan menjalankan 5 program workshop, merilis 5 produk mobile bersama tim, serta memandu sesi informasi.'
 			}
 		},
 		{
-			id: 'robotika',
-			period: { en: 'May 2022 – Mar 2023', id: 'Mei 2022 – Mar 2023' },
-			role: { en: 'Member', id: 'Anggota' },
-			organization: 'Robotika UIN SGD',
+			id: 'kir-smkn1',
+			period: { en: 'Oct 2017 – Oct 2018', id: 'Okt 2017 – Okt 2018' },
+			role: {
+				en: 'Chief of Extracurricular',
+				id: 'Ketua Ekstrakurikuler'
+			},
+			organization: 'Kelompok Ilmiah Remaja (KIR) — SMKN 1 Katapang',
 			summary: {
-				en: 'Participated in robotics training, learning module development, and workshop facilitation.',
-				id: 'Berpartisipasi dalam pelatihan robotika, penyusunan modul belajar, dan fasilitasi workshop.'
+				en: 'I researched and built robotics and IoT prototypes, documented our R&D in scientific papers, and competed in robotics competitions.',
+				id: 'Saya meneliti dan merakit prototipe robotika serta IoT, mendokumentasikan R&D dalam karya ilmiah, dan mengikuti berbagai kompetisi robotika.'
+			}
+		},
+		{
+			id: 'osis-smkn1',
+			period: { en: 'Sep 2017 – Sep 2018', id: 'Sep 2017 – Sep 2018' },
+			role: {
+				en: 'Chief of Leadership Division',
+				id: 'Ketua Divisi Kepemimpinan'
+			},
+			organization: 'OSIS — SMKN 1 Katapang',
+			summary: {
+				en: 'I organized leadership camps and school events, supervised student leadership programs, and facilitated student discussion forums.',
+				id: 'Saya mengorganisasi latihan kepemimpinan dan acara sekolah, mengawasi program kepemimpinan siswa, serta memfasilitasi forum diskusi siswa.'
 			}
 		}
 	],
@@ -532,8 +560,8 @@ export const staticProfileData: PublicProfile = {
 		},
 		institution: 'Institut Teknologi Bandung (ITB)',
 		overview: {
-			en: 'Investigated how coordinated voting and cartel formation weaken decentralization in Delegated Proof of Stake (DPoS) networks, focusing on validator committee selection strategies and governance security evaluation.',
-			id: 'Meneliti bagaimana pemungutan suara terkoordinasi dan pembentukan kartel melemahkan desentralisasi pada jaringan Delegated Proof of Stake (DPoS), dengan fokus pada strategi pemilihan komite validator dan evaluasi keamanan tata kelola.'
+			en: 'I investigated how coordinated voting and cartel formation weaken decentralization in Delegated Proof of Stake (DPoS) networks, focusing on validator committee selection strategies and governance security evaluation.',
+			id: 'Saya meneliti bagaimana pemungutan suara terkoordinasi dan pembentukan kartel melemahkan desentralisasi pada jaringan Delegated Proof of Stake (DPoS), dengan fokus pada strategi pemilihan komite validator dan evaluasi keamanan tata kelola.'
 		},
 		focusAreas: {
 			en: [
@@ -548,8 +576,8 @@ export const staticProfileData: PublicProfile = {
 			]
 		},
 		status: {
-			en: 'Graduate thesis completed; public summary available in Nodes & Narratives.',
-			id: 'Tesis Magister selesai; ringkasan publik tersedia di Nodes & Narratives.'
+			en: 'My thesis is complete—you can read a public summary in Nodes & Narratives.',
+			id: 'Tesis saya sudah selesai—ringkasan publiknya bisa Anda baca di Nodes & Narratives.'
 		}
 	}
 };

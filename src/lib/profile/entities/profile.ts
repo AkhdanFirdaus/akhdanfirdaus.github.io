@@ -124,8 +124,6 @@ const FORBIDDEN_PUBLIC_TERMS: readonly string[] = [
 	'BTN',
 	'SiMei',
 	'PHE',
-	'Gilang Joseph',
-	'Kerja Keren',
 	'Hanoman',
 	'SIIX',
 	'Maha-job',

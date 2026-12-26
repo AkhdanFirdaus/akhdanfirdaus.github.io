@@ -162,6 +162,48 @@
 					</div>
 				</section>
 
+				<section class="space-y-3 print-avoid-break">
+					<h2 class="font-mono-label text-[var(--accent-reading)]">
+						{dict.about.sections.leadership}
+					</h2>
+					<div class="grid gap-3 sm:grid-cols-2">
+						{#each profile.organizations as org (org.id)}
+							<div class="space-y-0.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-paper)] p-3">
+								<div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+									<h3 class="text-xs font-semibold text-[var(--ink-primary)]">
+										{org.role[lang]}
+									</h3>
+									<span class="shrink-0 font-mono text-[10px] text-[var(--ink-muted)]">
+										{org.period[lang]}
+									</span>
+								</div>
+								<p class="text-[11px] font-medium text-[var(--accent-reading)]">
+									{org.organization}
+								</p>
+								<p class="text-[11px] leading-relaxed text-[var(--ink-secondary)]">
+									{org.summary[lang]}
+								</p>
+							</div>
+						{/each}
+					</div>
+				</section>
+
+				<section class="space-y-3 print-avoid-break">
+					<h2 class="font-mono-label text-[var(--accent-reading)]">
+						{lang === 'id' ? 'Penghargaan & Pencapaian' : 'Achievements & Honors'}
+					</h2>
+					<ul class="grid gap-2 sm:grid-cols-2">
+						{#each profile.achievements as achievement (achievement.id)}
+							<li class="space-y-0.5 text-xs">
+								<p class="font-semibold text-[var(--ink-primary)]">
+									{achievement.title[lang]} <span class="font-mono text-[10px] font-normal text-[var(--ink-muted)]">({achievement.year})</span>
+								</p>
+								<p class="text-[11px] text-[var(--ink-secondary)]">{achievement.detail[lang]}</p>
+							</li>
+						{/each}
+					</ul>
+				</section>
+
 				<section class="space-y-2 print-avoid-break">
 					<h2 class="font-mono-label text-[var(--accent-reading)]">{dict.cv.sections.research}</h2>
 					<p class="text-sm font-semibold text-[var(--ink-primary)]">
