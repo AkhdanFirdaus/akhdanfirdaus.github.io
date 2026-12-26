@@ -236,6 +236,166 @@ test.describe('Portfolio E2E Verification', () => {
 		}
 	});
 
+	test('Architecture diagrams have clean node gaps and zero edge-label/node overlaps across all 3 case studies', async ({
+		page
+	}) => {
+		const caseStudyRoutes = [
+			'/id/work/real-time-iot-monitoring',
+			'/id/work/automated-software-delivery',
+			'/id/work/grassroots-competition-automation'
+		];
+
+		await page.setViewportSize({ width: 1440, height: 900 });
+
+		for (const route of caseStudyRoutes) {
+			await page.goto(route);
+			await page.waitForLoadState('networkidle');
+
+			const svg = page.locator('svg.arch-svg').first();
+			await expect(svg).toBeVisible();
+
+			const metrics = await svg.evaluate((svgEl) => {
+				const nodeRects = Array.from(svgEl.querySelectorAll('.arch-node > rect:first-of-type'))
+					.map((el) => {
+						const r = el.getBoundingClientRect();
+						return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+					})
+					.sort((a, b) => a.left - b.left);
+
+				const gaps: number[] = [];
+				for (let i = 1; i < nodeRects.length; i += 1) {
+					gaps.push(nodeRects[i].left - nodeRects[i - 1].right);
+				}
+
+				const pills = Array.from(svgEl.querySelectorAll('.arch-edge-label-pill')).map((el) => {
+					const r = el.getBoundingClientRect();
+					return {
+						label: (el.textContent ?? '').trim(),
+						left: r.left,
+						right: r.right,
+						top: r.top,
+						bottom: r.bottom
+					};
+				});
+
+				const overlaps: Array<{ pill: string; nodeIndex: number }> = [];
+				for (const pill of pills) {
+					nodeRects.forEach((node, nodeIndex) => {
+						const intersects =
+							pill.left < node.right &&
+							pill.right > node.left &&
+							pill.top < node.bottom &&
+							pill.bottom > node.top;
+						if (intersects) {
+							overlaps.push({ pill: pill.label, nodeIndex });
+						}
+					});
+				}
+
+				return { nodeCount: nodeRects.length, gaps, overlaps };
+			});
+
+			expect(metrics.nodeCount, `Expected >= 3 nodes on ${route}`).toBeGreaterThanOrEqual(3);
+			for (const gap of metrics.gaps) {
+				expect(gap, `Expected adjacent node gap >= 24px on ${route}, got ${gap.toFixed(1)}px`).toBeGreaterThanOrEqual(24);
+			}
+			expect(
+				metrics.overlaps,
+				`Expected zero edge-label/node overlaps on ${route}`
+			).toEqual([]);
+		}
+	});
+
+	test('Lab pipeline connectors sit strictly inside the gap between adjacent stage cards on desktop', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/id/lab');
+		await page.waitForLoadState('networkidle');
+
+		const metrics = await page.evaluate(() => {
+			const cards = Array.from(document.querySelectorAll('[data-stage-id]')).map((el) => {
+				const r = el.getBoundingClientRect();
+				return {
+					id: el.getAttribute('data-stage-id') ?? '',
+					left: r.left,
+					right: r.right
+				};
+			});
+
+			const connectors = Array.from(document.querySelectorAll('[data-pipeline-connector]')).map(
+				(el) => {
+					const r = el.getBoundingClientRect();
+					return {
+						left: r.left,
+						right: r.right
+					};
+				}
+			);
+
+			return { cards, connectors };
+		});
+
+		expect(metrics.cards.length).toBe(5);
+		expect(metrics.connectors.length).toBe(metrics.cards.length - 1);
+
+		for (let i = 0; i < metrics.connectors.length; i += 1) {
+			const connector = metrics.connectors[i];
+			const prevCard = metrics.cards[i];
+			const nextCard = metrics.cards[i + 1];
+
+			expect(
+				connector.left,
+				`Connector ${i} (${prevCard.id} -> ${nextCard.id}) left edge overlaps previous card border`
+			).toBeGreaterThanOrEqual(prevCard.right + 1);
+			expect(
+				connector.right,
+				`Connector ${i} (${prevCard.id} -> ${nextCard.id}) right edge overlaps next card border`
+			).toBeLessThanOrEqual(nextCard.left - 1);
+		}
+	});
+
+	test('Hero SystemExperience has zero right-edge clipping on iPhone SE (375x667)', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 375, height: 667 });
+		await page.goto('/id');
+		await page.waitForLoadState('networkidle');
+
+		const checks = await page.evaluate(() => {
+			const heroExp = document.querySelector('section.surface-scene .system-experience');
+			if (!heroExp) return [];
+
+			const targets: Array<{ name: string; left: number; right: number }> = [];
+			const add = (name: string, el: Element | null) => {
+				if (!el) return;
+				const r = el.getBoundingClientRect();
+				targets.push({ name, left: r.left, right: r.right });
+			};
+
+			add('.stage', heroExp.querySelector('.stage'));
+			add('.mode-badge', heroExp.querySelector('.mode-badge'));
+			heroExp.querySelectorAll('.layer-btn').forEach((btn, idx) => {
+				add(`.layer-btn[${idx}]`, btn);
+			});
+			add('.detail-panel', heroExp.querySelector('.detail-panel'));
+
+			return targets;
+		});
+
+		expect(checks.length).toBeGreaterThanOrEqual(6);
+		for (const item of checks) {
+			expect(
+				item.left,
+				`${item.name} left edge clipped on iPhone SE (got ${item.left.toFixed(1)}px)`
+			).toBeGreaterThanOrEqual(0);
+			expect(
+				item.right,
+				`${item.name} right edge clipped on iPhone SE (got ${item.right.toFixed(1)}px)`
+			).toBeLessThanOrEqual(375);
+		}
+	});
+
 	test('Capture 3 desktop (1440x900) verification screenshots', async ({ page }, testInfo) => {
 		test.skip(testInfo.project.name !== 'chromium', 'Desktop screenshots captured on chromium only');
 

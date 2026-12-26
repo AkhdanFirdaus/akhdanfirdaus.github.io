@@ -325,20 +325,31 @@
 		flex-direction: column;
 		gap: 0.875rem;
 		width: 100%;
+		min-width: 0;
+		max-width: 100%;
 	}
 
 	.stage {
 		position: relative;
 		width: 100%;
-		aspect-ratio: 16 / 11;
-		min-height: 290px;
-		max-height: 440px;
+		min-width: 0;
+		max-width: 100%;
+		height: 270px;
 		border-radius: var(--radius-lg);
 		border: 1px solid var(--border-on-dark);
 		background:
 			radial-gradient(ellipse 72% 62% at 52% 48%, rgba(0, 104, 91, 0.34), rgba(20, 44, 40, 0.92) 66%, #0f211e 100%);
 		overflow: hidden;
 		box-shadow: inset 0 1px 0 rgba(140, 225, 188, 0.14);
+	}
+
+	@media (min-width: 640px) {
+		.stage {
+			height: auto;
+			aspect-ratio: 16 / 11;
+			min-height: 290px;
+			max-height: 440px;
+		}
 	}
 
 	.stage-grid {
@@ -388,6 +399,7 @@
 		left: 1.1rem;
 		right: 1.1rem;
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem;
@@ -449,6 +461,18 @@
 		height: 190px;
 		transform-style: preserve-3d;
 		transform: perspective(900px) rotateX(55deg) rotateZ(-36deg);
+	}
+
+	@media (max-width: 419px) {
+		.stage-header {
+			left: 0.75rem;
+			right: 0.75rem;
+			gap: 0.45rem;
+		}
+
+		.iso-stack {
+			transform: perspective(900px) rotateX(55deg) rotateZ(-36deg) scale(0.82);
+		}
 	}
 
 	.iso-plane {
@@ -643,6 +667,8 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.625rem;
+		min-width: 0;
+		max-width: 100%;
 	}
 
 	.layer-group {
@@ -729,6 +755,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.9rem;
+		min-width: 0;
+		max-width: 100%;
 		padding: 1rem 1.15rem;
 		border-radius: var(--radius-md);
 		border: 1px solid var(--border-on-dark);

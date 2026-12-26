@@ -17,7 +17,7 @@
 
 	<div class="container-page relative py-14 md:py-20 lg:py-24">
 		<div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-			<div class="space-y-6">
+			<div class="min-w-0 space-y-6">
 				<div class="space-y-3">
 					<p class="font-mono-label text-[var(--accent-mint)]">
 						{profile.roleHeadline[lang]}
@@ -76,7 +76,7 @@
 				</div>
 			</div>
 
-			<div class="w-full">
+			<div class="min-w-0 w-full">
 				<SystemExperience {lang} />
 			</div>
 		</div>

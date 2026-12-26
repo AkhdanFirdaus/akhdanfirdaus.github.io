@@ -86,7 +86,7 @@
 
 <div class="space-y-3">
 	<h3 class="font-mono-label text-[var(--ink-on-dark-muted)]">{heading}</h3>
-	<ol class="grid gap-3 md:grid-cols-5" aria-label={heading}>
+	<ol class="grid gap-3 md:grid-cols-5 md:gap-7" aria-label={heading}>
 		{#each stages as stage, index (stage.id)}
 			<li
 				data-stage-id={stage.id}
@@ -171,7 +171,8 @@
 
 				{#if index < stages.length - 1}
 					<div
-						class="pointer-events-none absolute top-1/2 -right-2.5 hidden -translate-y-1/2 text-[var(--border-on-dark-strong)] md:block"
+						data-pipeline-connector
+						class="pointer-events-none absolute top-1/2 left-[calc(100%+6px)] hidden -translate-y-1/2 text-[var(--border-on-dark-strong)] md:block"
 						aria-hidden="true"
 					>
 						<svg class="h-4 w-4" viewBox="0 0 16 16" fill="none">
