@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { getAllCaseSlugs, getCaseStudy } from '$lib/content/registry';
-import { isLocale, LOCALES, type Locale } from '$lib/i18n';
+import { isLocale, LOCALES, type Locale } from '$lib/shared';
+import { getAllCaseSlugs, getCaseStudy } from '$lib/work';
 
 export const prerender = true;
 

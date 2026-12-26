@@ -1,9 +1,7 @@
 <script lang="ts">
-	import SeoHead from '$lib/components/common/SeoHead.svelte';
-	import ContactSection from '$lib/components/sections/ContactSection.svelte';
-	import ArchitectureDiagram from '$lib/components/work/ArchitectureDiagram.svelte';
-	import type { CaseStudyLocalized, Locale } from '$lib/content/schema';
-	import { getDictionary, localizePath } from '$lib/i18n';
+	import { ContactSection } from '$lib/profile';
+	import { getDictionary, localizePath, SeoHead, type Locale } from '$lib/shared';
+	import { ArchitectureDiagram, type CaseStudyLocalized } from '$lib/work';
 
 	let { data }: { data: { lang: Locale; study: CaseStudyLocalized } } = $props();
 

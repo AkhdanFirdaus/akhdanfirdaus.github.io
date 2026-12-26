@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import './lib/styles/tokens.css';
+@import './lib/shared/styles/tokens.css';
 
 @theme inline {
 	--font-sans: var(--font-sans);

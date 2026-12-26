@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { onMount } from 'svelte';
-	import { readingTheme } from '$lib/state/readingTheme.svelte';
+	import { readingTheme } from '$lib/shared';
 
 	let { children } = $props();
 

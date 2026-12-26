@@ -1,7 +1,5 @@
 <script lang="ts">
-	import Header from '$lib/components/common/Header.svelte';
-	import Footer from '$lib/components/common/Footer.svelte';
-	import { getDictionary, type Locale } from '$lib/i18n';
+	import { Footer, getDictionary, Header, type Locale } from '$lib/shared';
 
 	let { data, children }: { data: { lang: Locale }; children: import('svelte').Snippet } = $props();
 

@@ -1,21 +1,20 @@
 <script lang="ts">
-	import SeoHead from '$lib/components/common/SeoHead.svelte';
-	import EngineeringLab from '$lib/components/lab/EngineeringLab.svelte';
-	import AboutPreviewSection from '$lib/components/sections/AboutPreviewSection.svelte';
-	import ApproachSection from '$lib/components/sections/ApproachSection.svelte';
-	import ContactSection from '$lib/components/sections/ContactSection.svelte';
-	import HeroSection from '$lib/components/sections/HeroSection.svelte';
-	import ImpactSection from '$lib/components/sections/ImpactSection.svelte';
-	import CaseViewer from '$lib/components/work/CaseViewer.svelte';
-	import { getCaseStudies } from '$lib/content/registry';
-	import type { Locale } from '$lib/content/schema';
-	import { getDictionary, localizePath } from '$lib/i18n';
+	import { EngineeringLab } from '$lib/lab';
+	import {
+		AboutPreviewSection,
+		ApproachSection,
+		ContactSection,
+		ImpactSection
+	} from '$lib/profile';
+	import { getDictionary, localizePath, SeoHead, type Locale } from '$lib/shared';
+	import { CaseViewer, listCaseStudies } from '$lib/work';
+	import HeroSection from './HeroSection.svelte';
 
 	let { data }: { data: { lang: Locale } } = $props();
 
 	let lang = $derived(data.lang);
 	let dict = $derived(getDictionary(lang));
-	let studies = $derived(getCaseStudies(lang));
+	let studies = $derived(listCaseStudies(lang));
 </script>
 
 <SeoHead {lang} />

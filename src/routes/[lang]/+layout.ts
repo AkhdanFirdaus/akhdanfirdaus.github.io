@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { isLocale, type Locale } from '$lib/i18n';
+import { isLocale, type Locale } from '$lib/shared';
 
 export const prerender = true;
 

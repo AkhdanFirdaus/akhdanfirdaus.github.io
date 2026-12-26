@@ -1,5 +1,6 @@
-import { getAllCaseSlugs, getAllJournalSlugs } from '$lib/content/registry';
-import { LOCALES } from '$lib/i18n';
+import { getAllArticleSlugs } from '$lib/journal';
+import { LOCALES } from '$lib/shared';
+import { getAllCaseSlugs } from '$lib/work';
 
 export const prerender = true;
 
@@ -8,7 +9,7 @@ const SITE_URL = 'https://akhdanfirdaus.github.io';
 export function GET() {
 	const staticRoutes = ['', 'work', 'lab', 'about', 'cv', 'journal'];
 	const caseSlugs = getAllCaseSlugs();
-	const journalSlugs = getAllJournalSlugs();
+	const journalSlugs = getAllArticleSlugs();
 
 	const urls: string[] = [];
 

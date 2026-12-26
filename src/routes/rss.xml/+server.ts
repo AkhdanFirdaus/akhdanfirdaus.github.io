@@ -1,4 +1,4 @@
-import { getJournalPosts } from '$lib/content/registry';
+import { listArticles } from '$lib/journal';
 
 export const prerender = true;
 
@@ -14,7 +14,7 @@ function escapeXml(value: string): string {
 }
 
 export function GET() {
-	const posts = getJournalPosts('en');
+	const posts = listArticles('en');
 
 	const items = posts
 		.map((post) => {

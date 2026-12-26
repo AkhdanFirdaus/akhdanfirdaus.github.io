@@ -1,8 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-const SCREENSHOT_DIR =
-	'/home/bteklabs/.gemini/antigravity/brain/f8847163-7f02-4bd4-99eb-786257181985';
-
 const CORE_ROUTES = ['', '/work', '/lab', '/about', '/cv', '/journal'] as const;
 
 const SCENARIO_EXPECTATIONS = [
@@ -249,7 +246,7 @@ test.describe('Portfolio E2E Verification', () => {
 		await page.waitForLoadState('networkidle');
 		await page.waitForTimeout(600);
 		await page.screenshot({
-			path: `${SCREENSHOT_DIR}/hero-living-architecture.png`,
+			path: testInfo.outputPath('hero-living-architecture.png'),
 			fullPage: false
 		});
 
@@ -263,7 +260,7 @@ test.describe('Portfolio E2E Verification', () => {
 			{ timeout: 10000 }
 		);
 		await page.screenshot({
-			path: `${SCREENSHOT_DIR}/engineering-lab.png`,
+			path: testInfo.outputPath('engineering-lab.png'),
 			fullPage: false
 		});
 
@@ -272,7 +269,7 @@ test.describe('Portfolio E2E Verification', () => {
 		await page.waitForLoadState('networkidle');
 		await page.waitForTimeout(300);
 		await page.screenshot({
-			path: `${SCREENSHOT_DIR}/work-case-study-iot.png`,
+			path: testInfo.outputPath('work-case-study-iot.png'),
 			fullPage: false
 		});
 	});

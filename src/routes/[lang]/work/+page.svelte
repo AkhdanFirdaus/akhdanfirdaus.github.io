@@ -1,15 +1,13 @@
 <script lang="ts">
-	import SeoHead from '$lib/components/common/SeoHead.svelte';
-	import ContactSection from '$lib/components/sections/ContactSection.svelte';
-	import { getCaseStudies } from '$lib/content/registry';
-	import type { Locale } from '$lib/content/schema';
-	import { getDictionary, localizePath } from '$lib/i18n';
+	import { ContactSection } from '$lib/profile';
+	import { getDictionary, localizePath, SeoHead, type Locale } from '$lib/shared';
+	import { listCaseStudies } from '$lib/work';
 
 	let { data }: { data: { lang: Locale } } = $props();
 
 	let lang = $derived(data.lang);
 	let dict = $derived(getDictionary(lang));
-	let studies = $derived(getCaseStudies(lang));
+	let studies = $derived(listCaseStudies(lang));
 </script>
 
 <SeoHead

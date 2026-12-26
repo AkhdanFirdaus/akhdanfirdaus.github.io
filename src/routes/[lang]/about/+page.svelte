@@ -1,9 +1,6 @@
 <script lang="ts">
-	import SeoHead from '$lib/components/common/SeoHead.svelte';
-	import ContactSection from '$lib/components/sections/ContactSection.svelte';
-	import { getPublicProfile } from '$lib/content/registry';
-	import type { Locale } from '$lib/content/schema';
-	import { getDictionary, localizePath } from '$lib/i18n';
+	import { ContactSection, getPublicProfile } from '$lib/profile';
+	import { getDictionary, localizePath, SeoHead, type Locale } from '$lib/shared';
 
 	let { data }: { data: { lang: Locale } } = $props();
 
