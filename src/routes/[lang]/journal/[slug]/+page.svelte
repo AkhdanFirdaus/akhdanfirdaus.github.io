@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ArticleLocalized } from '$lib/journal';
+	import { getArticleComponent, type ArticleLocalized } from '$lib/journal';
 	import { ContactSection } from '$lib/profile';
 	import { getDictionary, localizePath, SeoHead, type Locale } from '$lib/shared';
 
@@ -8,6 +8,7 @@
 	let lang = $derived(data.lang);
 	let post = $derived(data.post);
 	let dict = $derived(getDictionary(lang));
+	let Content = $derived(getArticleComponent(lang, post.slug));
 </script>
 
 <SeoHead {lang} title={post.title} description={post.excerpt} type="article" />
@@ -54,45 +55,11 @@
 			</header>
 		</div>
 
-		<div class="space-y-8">
-			{#each post.sections as section, idx (idx)}
-				<section class="space-y-4">
-					<h2 class="text-xl font-semibold tracking-tight text-[var(--ink-primary)] md:text-2xl">
-						{section.heading}
-					</h2>
-
-					{#each section.paragraphs as paragraph, pIdx (pIdx)}
-						<p class="text-base leading-relaxed text-[var(--ink-secondary)]">
-							{paragraph}
-						</p>
-					{/each}
-
-					{#if section.bullets && section.bullets.length > 0}
-						<ul class="space-y-2.5 pl-1">
-							{#each section.bullets as item, bIdx (bIdx)}
-								<li
-									class="flex gap-3 text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base"
-								>
-									<span
-										class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-reading)]"
-										aria-hidden="true"
-									></span>
-									<span>{item}</span>
-								</li>
-							{/each}
-						</ul>
-					{/if}
-
-					{#if section.callout}
-						<blockquote
-							class="rounded-r-xl border-l-3 border-[var(--accent-reading)] bg-[var(--surface-card)] px-5 py-4 text-sm leading-relaxed font-medium text-[var(--ink-primary)] md:text-base"
-						>
-							{section.callout}
-						</blockquote>
-					{/if}
-				</section>
-			{/each}
-		</div>
+		{#if Content}
+			<div class="journal-prose">
+				<Content />
+			</div>
+		{/if}
 
 		<footer
 			class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6"

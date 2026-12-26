@@ -2,7 +2,7 @@
 
 Dokumentasi proyek untuk pengembangan ulang website personal branding Akhdan Musyaffa Firdaus. Dokumen ini menjadi titik masuk untuk memahami konteks, arah yang dipilih, hasil pembahasan, rekomendasi teknis, dan tahapan implementasi.
 
-**Status proyek:** MVP selesai dibangun di `personal-portfolio`; saat ini menyelesaikan **Fase 1: Launch Readiness & Production Hardening** sebelum deployment ke `AkhdanFirdaus/akhdanfirdaus.github.io` (branch `main`).
+**Status proyek:** **Fase 1 (Launch Readiness)** telah live di [https://akhdanfirdaus.github.io](https://akhdanfirdaus.github.io) (repo Astro Cactus lama diarsipkan di [AkhdanFirdaus/old-akhdanfirdaus.github.io](https://github.com/AkhdanFirdaus/old-akhdanfirdaus.github.io)), dan **Fase 2 (Migrasi Journal ke Markdown/mdsvex)** telah selesai. Tahap berikutnya adalah **Fase 3 (Flagship Evolusi)**.
 
 **Arah pilihan:** Systems in Motion × Interactive Engineering Lab.
 
@@ -159,10 +159,10 @@ Urutan rujukan saat ada perbedaan data adalah konfirmasi langsung Akhdan yang te
 
 ### Roadmap pasca-MVP
 
-| Fase | Fokus | Hasil yang dituju |
+| Fase | Fokus | Status & Hasil |
 | --- | --- | --- |
-| **Fase 1** *(saat ini)* | Launch Readiness & Production Hardening | Custom 404 (`+error.svelte`), Favicon (SVG + PNG) & static OG Image (1200×630), self-hosted fonts (`@fontsource`), ESLint + Prettier di CI, full Playwright E2E + bundle/Lighthouse audit, dan deploy ke `AkhdanFirdaus/akhdanfirdaus.github.io` (branch `main`). |
-| **Fase 2** *(pasca-launch)* | Content & Authoring Upgrade | Migrasi Journal & Case Studies ke Markdown/mdsvex, kurasi & migrasi artikel terpilih dari arsip Astro Cactus, serta pengayaan metrik terukur per studi kasus. |
-| **Fase 3** *(pasca-launch)* | Flagship Evolusi | Route `/explore` (3D spatial world), AI Portfolio Guide / guided chooser, dan eksplorasi visual 3D lanjutan. |
+| **Fase 1** *(selesai)* | Launch Readiness & Production Hardening | Custom 404 (`+error.svelte`), Favicon (SVG + PNG) & static OG Image (1200×630), self-hosted fonts (`@fontsource`), ESLint + Prettier di CI, full Playwright E2E + bundle audit, arsip repo lama di `AkhdanFirdaus/old-akhdanfirdaus.github.io`, serta deploy live ke `https://akhdanfirdaus.github.io`. |
+| **Fase 2** *(selesai)* | Content & Authoring Upgrade | Migrasi Journal ke Markdown/`mdsvex` (`src/lib/journal/entries/<slug>/{en,id}.md`) dengan `MdsvexArticleRepository`, validasi frontmatter, dan styling `.journal-prose`. Migrasi artikel lama Astro Cactus sengaja dilewati agar *Nodes & Narratives* tetap fokus pada tulisan engineering & cybersecurity baru. |
+| **Fase 3** *(berikutnya)* | Flagship Evolusi | Route `/explore` (3D spatial world), AI Portfolio Guide / guided chooser, dan eksplorasi visual 3D lanjutan. |
 
 Target Core Web Vitals: LCP ≤ 2,5 detik, INP ≤ 200 ms, CLS ≤ 0,1 pada persentil ke-75.

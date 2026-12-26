@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url';
 import adapter from '@sveltejs/adapter-static';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { mdsvex } from 'mdsvex';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -12,7 +13,9 @@ export default defineConfig({
 	},
 	plugins: [
 		tailwindcss(),
+		mdsvex({ extensions: ['.md', '.svx'] }),
 		sveltekit({
+			extensions: ['.svelte', '.md', '.svx'],
 			adapter: adapter({
 				pages: 'build',
 				assets: 'build',

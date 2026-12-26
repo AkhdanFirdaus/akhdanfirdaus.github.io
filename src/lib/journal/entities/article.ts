@@ -1,10 +1,16 @@
+import type { Component } from 'svelte';
 import { LOCALES, type Locale, type LocalizedList, type LocalizedText } from '$lib/shared/i18n';
 
-export interface ArticleSection {
-	heading: LocalizedText;
-	paragraphs: LocalizedList;
-	bullets?: LocalizedList;
-	callout?: LocalizedText;
+export interface ArticleFrontmatter {
+	slug: string;
+	publishedAt: string;
+	updatedAt?: string;
+	readingTimeMinutes: number;
+	topic: string;
+	title: string;
+	excerpt: string;
+	tags: string[];
+	relatedCaseSlug?: string;
 }
 
 export interface Article {
@@ -16,7 +22,7 @@ export interface Article {
 	title: LocalizedText;
 	excerpt: LocalizedText;
 	tags: LocalizedList;
-	sections: ArticleSection[];
+	rawContent: LocalizedText;
 	relatedCaseSlug?: string;
 }
 
@@ -29,13 +35,12 @@ export interface ArticleLocalized {
 	title: string;
 	excerpt: string;
 	tags: string[];
-	sections: Array<{
-		heading: string;
-		paragraphs: string[];
-		bullets?: string[];
-		callout?: string;
-	}>;
 	relatedCaseSlug?: string;
+}
+
+export interface MdsvexArticleModule {
+	default: Component;
+	metadata?: Record<string, unknown>;
 }
 
 export interface ArticleValidationIssue {
@@ -84,13 +89,7 @@ export function localizeArticle(article: Article, lang: Locale): ArticleLocalize
 		title: article.title[lang],
 		excerpt: article.excerpt[lang],
 		tags: [...article.tags[lang]],
-		relatedCaseSlug: article.relatedCaseSlug,
-		sections: article.sections.map((section) => ({
-			heading: section.heading[lang],
-			paragraphs: [...section.paragraphs[lang]],
-			bullets: section.bullets ? [...section.bullets[lang]] : undefined,
-			callout: section.callout ? section.callout[lang] : undefined
-		}))
+		relatedCaseSlug: article.relatedCaseSlug
 	};
 }
 
@@ -106,12 +105,13 @@ function checkLocalizedText(
 	issues: ArticleValidationIssue[],
 	entity: string,
 	field: string,
-	value: LocalizedText
+	value: LocalizedText,
+	code = 'MISSING_LOCALIZED_TEXT'
 ): void {
 	for (const lang of LOCALES) {
 		if (hasNonEmptyText(value?.[lang])) continue;
 		issues.push({
-			code: 'MISSING_LOCALIZED_TEXT',
+			code,
 			entity,
 			message: `${entity}.${field}.${lang} must be a non-empty string`
 		});
@@ -138,7 +138,7 @@ function checkLocalizedList(
 			});
 		}
 	}
-	if (value.en.length !== value.id.length) {
+	if (Array.isArray(value?.en) && Array.isArray(value?.id) && value.en.length !== value.id.length) {
 		issues.push({
 			code: 'LIST_PARITY_MISMATCH',
 			entity,
@@ -163,21 +163,8 @@ function scanForForbiddenTerms(
 	}
 }
 
-function validateSection(
-	issues: ArticleValidationIssue[],
-	articleRef: string,
-	section: ArticleSection,
-	index: number
-): void {
-	const secRef = `${articleRef}.section[${index}]`;
-	checkLocalizedText(issues, secRef, 'heading', section.heading);
-	checkLocalizedList(issues, secRef, 'paragraphs', section.paragraphs);
-	if (section.bullets) {
-		checkLocalizedList(issues, secRef, 'bullets', section.bullets);
-	}
-	if (section.callout) {
-		checkLocalizedText(issues, secRef, 'callout', section.callout);
-	}
+function isValidIsoDate(value: string): boolean {
+	return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
 }
 
 function validateSingleArticle(
@@ -198,20 +185,39 @@ function validateSingleArticle(
 	}
 	seenSlugs.add(article.slug);
 
+	if (!hasNonEmptyText(article.publishedAt) || !isValidIsoDate(article.publishedAt)) {
+		issues.push({
+			code: 'INVALID_PUBLISHED_AT',
+			entity: ref,
+			message: `${ref}.publishedAt must be a valid YYYY-MM-DD date`
+		});
+	}
+
+	if (article.updatedAt !== undefined && !isValidIsoDate(article.updatedAt)) {
+		issues.push({
+			code: 'INVALID_UPDATED_AT',
+			entity: ref,
+			message: `${ref}.updatedAt must be a valid YYYY-MM-DD date`
+		});
+	}
+
+	if (
+		typeof article.readingTimeMinutes !== 'number' ||
+		!Number.isFinite(article.readingTimeMinutes) ||
+		article.readingTimeMinutes <= 0
+	) {
+		issues.push({
+			code: 'INVALID_READING_TIME',
+			entity: ref,
+			message: `${ref}.readingTimeMinutes must be a positive number`
+		});
+	}
+
 	checkLocalizedText(issues, ref, 'topic', article.topic);
 	checkLocalizedText(issues, ref, 'title', article.title);
 	checkLocalizedText(issues, ref, 'excerpt', article.excerpt);
 	checkLocalizedList(issues, ref, 'tags', article.tags);
-
-	if (article.sections.length === 0) {
-		issues.push({
-			code: 'EMPTY_SECTIONS',
-			entity: ref,
-			message: `${ref} must contain at least one section`
-		});
-	}
-
-	article.sections.forEach((section, index) => validateSection(issues, ref, section, index));
+	checkLocalizedText(issues, ref, 'rawContent', article.rawContent, 'EMPTY_CONTENT');
 
 	if (knownCaseSlugs && article.relatedCaseSlug && !knownCaseSlugs.has(article.relatedCaseSlug)) {
 		issues.push({
@@ -221,7 +227,19 @@ function validateSingleArticle(
 		});
 	}
 
-	scanForForbiddenTerms(issues, ref, JSON.stringify(article));
+	const scanPayload = JSON.stringify({
+		slug: article.slug,
+		publishedAt: article.publishedAt,
+		updatedAt: article.updatedAt,
+		topic: article.topic,
+		title: article.title,
+		excerpt: article.excerpt,
+		tags: article.tags,
+		relatedCaseSlug: article.relatedCaseSlug,
+		rawContent: article.rawContent
+	});
+
+	scanForForbiddenTerms(issues, ref, scanPayload);
 }
 
 export function validateArticles(

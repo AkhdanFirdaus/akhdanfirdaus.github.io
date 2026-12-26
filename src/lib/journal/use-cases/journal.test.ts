@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { StaticArticleRepository, staticArticles } from '../adapters/static-article-repository';
+import { MdsvexArticleRepository } from '../adapters/mdsvex-article-repository';
 import { FORBIDDEN_ARTICLE_TERMS, validateArticles, type Article } from '../entities/article';
 import type { ArticleRepository } from '../repositories/article-repository';
-import { getArticleWithRepo } from './get-article';
+import { getArticleComponentWithRepo, getArticleWithRepo } from './get-article';
 import { listArticleSlugsWithRepo, listArticlesWithRepo } from './list-articles';
 
 class InMemoryArticleRepository implements ArticleRepository {
@@ -18,39 +18,42 @@ class InMemoryArticleRepository implements ArticleRepository {
 }
 
 describe('journal bounded context', () => {
-	const staticRepo = new StaticArticleRepository();
+	const mdsvexRepo = new MdsvexArticleRepository();
+	const articles = mdsvexRepo.list();
 
-	it('passes schema, EN/ID parity, and privacy validation', () => {
-		const result = validateArticles(staticRepo.list());
+	it('passes schema, EN/ID parity, and privacy validation across metadata and raw markdown', () => {
+		const result = validateArticles(articles);
 		expect(result.issues).toEqual([]);
 		expect(result.valid).toBe(true);
 	});
 
-	it('exposes the 2 bilingual articles sorted newest first', () => {
-		const slugs = listArticleSlugsWithRepo(staticRepo);
+	it('exposes the 2 bilingual markdown articles sorted newest first with compiled components', () => {
+		const slugs = listArticleSlugsWithRepo(mdsvexRepo);
 		expect(slugs).toContain('from-complex-systems-to-simple-outcomes');
 		expect(slugs).toContain('detecting-collusion-patterns-in-dpos-consensus');
 
-		const enArticles = listArticlesWithRepo(staticRepo, 'en');
-		const idArticles = listArticlesWithRepo(staticRepo, 'id');
+		const enArticles = listArticlesWithRepo(mdsvexRepo, 'en');
+		const idArticles = listArticlesWithRepo(mdsvexRepo, 'id');
 		expect(enArticles).toHaveLength(2);
 		expect(idArticles).toHaveLength(2);
 		expect(enArticles[0].publishedAt >= enArticles[1].publishedAt).toBe(true);
 
 		for (const slug of slugs) {
-			expect(getArticleWithRepo(staticRepo, 'en', slug)?.sections.length).toBeGreaterThan(0);
-			expect(getArticleWithRepo(staticRepo, 'id', slug)?.sections.length).toBeGreaterThan(0);
+			expect(getArticleWithRepo(mdsvexRepo, 'en', slug)?.title.length).toBeGreaterThan(0);
+			expect(getArticleWithRepo(mdsvexRepo, 'id', slug)?.title.length).toBeGreaterThan(0);
+			expect(getArticleComponentWithRepo(mdsvexRepo, 'en', slug)).toBeDefined();
+			expect(getArticleComponentWithRepo(mdsvexRepo, 'id', slug)).toBeDefined();
 		}
 	});
 
 	it('supports dependency injection with an in-memory repository', () => {
 		const older: Article = {
-			...staticArticles[0],
+			...articles[0],
 			slug: 'older-note',
 			publishedAt: '2026-01-01'
 		};
 		const newer: Article = {
-			...staticArticles[1],
+			...articles[1],
 			slug: 'newer-note',
 			publishedAt: '2026-12-20'
 		};
@@ -62,18 +65,34 @@ describe('journal bounded context', () => {
 		expect(getArticleWithRepo(fakeRepo, 'en', 'missing-slug')).toBeUndefined();
 	});
 
-	it('flags forbidden client terms and broken related case slugs', () => {
-		const tainted: Article = {
-			...staticArticles[0],
+	it('flags forbidden client terms in metadata or raw markdown and broken related case slugs', () => {
+		const taintedMetadata: Article = {
+			...articles[0],
 			relatedCaseSlug: 'non-existent-case',
 			excerpt: {
 				en: `Notes referencing ${FORBIDDEN_ARTICLE_TERMS[0]}`,
 				id: `Catatan menyebut ${FORBIDDEN_ARTICLE_TERMS[0]}`
 			}
 		};
-		const result = validateArticles([tainted], new Set(['automated-software-delivery']));
-		expect(result.valid).toBe(false);
-		expect(result.issues.some((issue) => issue.code === 'FORBIDDEN_CLIENT_NAME')).toBe(true);
-		expect(result.issues.some((issue) => issue.code === 'BROKEN_RELATED_CASE')).toBe(true);
+		const metadataResult = validateArticles(
+			[taintedMetadata],
+			new Set(['automated-software-delivery'])
+		);
+		expect(metadataResult.valid).toBe(false);
+		expect(metadataResult.issues.some((issue) => issue.code === 'FORBIDDEN_CLIENT_NAME')).toBe(
+			true
+		);
+		expect(metadataResult.issues.some((issue) => issue.code === 'BROKEN_RELATED_CASE')).toBe(true);
+
+		const taintedBody: Article = {
+			...articles[0],
+			rawContent: {
+				en: `## Draft\n\nMentions ${FORBIDDEN_ARTICLE_TERMS[1]} in body.`,
+				id: '## Draf\n\nIsi aman.'
+			}
+		};
+		const bodyResult = validateArticles([taintedBody]);
+		expect(bodyResult.valid).toBe(false);
+		expect(bodyResult.issues.some((issue) => issue.code === 'FORBIDDEN_CLIENT_NAME')).toBe(true);
 	});
 });

@@ -265,6 +265,18 @@ Setelah MVP selesai dibangun di repositori `personal-portfolio`, dilakukan penin
 - **Aset brand & SEO:** Favicon (SVG + PNG) dan static OG image (`1200×630`) bertema Dark Forest + Mint.
 - **Performa & kualitas:** Self-hosted WOFF2 fonts (`@fontsource`), ESLint + Prettier di CI, full Playwright E2E, serta audit ukuran bundle.
 
+### Tahap 13 — Migrasi Journal ke Markdown / mdsvex (26 Desember 2026)
+
+**Permintaan dan konteks**
+
+Setelah website baru berhasil live di `https://akhdanfirdaus.github.io` dan repositori Astro Cactus lama diarsipkan di `https://github.com/AkhdanFirdaus/old-akhdanfirdaus.github.io`, dilakukan pembaruan pada lapisan konten Journal (*Nodes & Narratives*) untuk memudahkan penulisan artikel baru.
+
+**Keputusan final yang dikonfirmasi**
+
+- **Keputusan editorial:** Migrasi artikel lama dari `old-akhdanfirdaus.github.io` sengaja dilewati (*skipped*) agar *Nodes & Narratives* tetap fokus pada tulisan engineering & cybersecurity yang baru.
+- **Migrasi lapisan konten `$lib/journal`:** Mengganti array TypeScript statis dengan file Markdown (`mdsvex`) di `src/lib/journal/entries/<slug>/{en,id}.md`.
+- **Arsitektur & validasi:** Menggunakan `MdsvexArticleRepository` berbasis `import.meta.glob`, validasi frontmatter, serta styling tipografi `.journal-prose` untuk konten artikel.
+
 ## 2. Ringkasan keputusan dan status
 
 ### Data dan preferensi yang dikonfirmasi Akhdan
