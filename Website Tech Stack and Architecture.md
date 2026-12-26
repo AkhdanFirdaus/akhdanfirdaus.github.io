@@ -25,7 +25,7 @@ Akhdan ingin memperluas eksplorasi stack di luar teknologi yang sudah familiar. 
 | State | Svelte 5 runes + context; pure TypeScript transitions untuk Lab | Layer, selected project, scenario, status, dan handoff antar-route menggunakan state lokal/context atau URL parameters. | Inti |
 | Content | **Markdown/mdsvex 1.x** + validated content registry | Case studies dan Journal dikelola sebagai berkas terstruktur dengan schema frontmatter yang divalidasi pada build. | Inti |
 | Image & fonts | `@sveltejs/enhanced-img` bila sesuai + poster WebP/AVIF, font WOFF2 lokal | Pengoptimalan gambar statis dan fallback renderer dengan space yang telah dialokasikan. | Inti |
-| Runtime build | **Node.js 24 LTS**, Vite 8 dan **pnpm** dengan lockfile | Node 24 memenuhi minimum SvelteKit 3. SvelteKit 3 juga memerlukan Vite ≥8.0.12, Svelte ≥5.57.1 dan vite-plugin-svelte 7. | Inti |
+| Runtime build | **Bun** (`bun.lock`), Vite 8, dengan **Node.js 24 LTS** tersedia sebagai fallback kompatibilitas | Bun mempercepat instalasi dan eksekusi script; Node 24 memenuhi minimum SvelteKit 3. SvelteKit 3 juga memerlukan Vite ≥8.0.12, Svelte ≥5.57.1 dan vite-plugin-svelte 7. | Inti |
 | SEO & publishing | `<svelte:head>`, canonical URLs, OpenGraph, sitemap/RSS lewat prerendered endpoints atau generated files | Work/Journal dapat diindeks dan dibagikan per halaman, termasuk migrasi URL sebelumnya. | Inti |
 | Testing | **Vitest** untuk logic; **Playwright** untuk flow browser; `svelte-check`, lint/formatting | Validasi state, interaksi, jalur fallback, dan responsivitas. | Quality gates |
 | CI/CD & hosting | **GitHub Actions + GitHub Pages** | Static deployment pada domain GitHub existing, mudah dihubungkan dengan versi repositori dan custom domain bila dipilih. | Inti MVP |
@@ -94,7 +94,7 @@ flowchart TD
   A --> D[GitHub Pages via Actions]
 ```
 
-**Lapisan konten:** SvelteKit prerender dan Markdown/mdsvex menghasilkan halaman publik serta data terstruktur yang dapat diberikan sebagai props pada komponen Svelte. HTML yang dihasilkan memuat identity, title, metrics, case summaries dan CTA. Informasi publik penting selalu berada di HTML.
+**Lapisan konten:** SvelteKit prerender dan Markdown/mdsvex menghasilkan halaman publik bilingual (`/en/...` dan `/id/...`, dengan root `/` melakukan redirect bahasa browser ke `/en` atau `/id`) serta data terstruktur yang dapat diberikan sebagai props pada komponen Svelte. HTML yang dihasilkan memuat identity, title, metrics, case summaries dan CTA. Informasi publik penting selalu berada di HTML.
 
 **Lapisan pengalaman visual:** `SystemExperience.svelte` menjadi shell Svelte berisi poster, layer picker, status/deskripsi dan CTA. Scene Threlte dimuat lewat dynamic import setelah `onMount`, setelah shell siap dan kondisi perangkat memungkinkan. Svelte `onMount` berjalan pada client, sehingga halaman dapat dirender sebagai HTML penuh pada SSR/prerender. Gunakan `svelte:boundary` dan penanganan kegagalan init/context lost untuk mengembalikan poster/CSS fallback. [Svelte lifecycle](https://svelte.dev/docs/svelte/lifecycle-hooks) · [Svelte boundary](https://svelte.dev/tutorial/svelte/svelte-boundary).
 
@@ -115,67 +115,124 @@ Pengaturan dasar adalah `export const prerender = true` pada root layout, SSR te
 
 ## 6. Struktur proyek yang diusulkan
 
+Struktur berikut menerapkan **tactical Domain-Driven Design (DDD)** berbasis *vertical slice* per domain bisnis (`work`, `journal`, `lab`, `architecture`) dengan pola folder yang konsisten (`entities/`, `repositories/`, `use-cases/`, `adapters/`, `ui/`, dan `index.ts`). Konsistensi pola ini memudahkan navigasi dan ekspansi, sambil tetap menjaga implementasi di dalamnya sesederhana mungkin tanpa boilerplate berlebihan.
+
 ```text
 src/
-  routes/
-    +layout.svelte                # common shell
-    +layout.ts                    # prerender and trailingSlash options
-    +page.svelte                 # Home
-    work/+page.svelte
-    work/[slug]/+page.svelte
-    work/[slug]/+page.ts          # entries and content loading
-    lab/+page.svelte
+  routes/                              # Layer routing & komposisi tipis (SvelteKit)
+    +layout.svelte                     # Shell global (header, footer, default SEO)
+    +layout.ts                         # Opsi prerender dan trailingSlash
+    +page.svelte                       # Home (mengomposisikan public API tiap domain)
     about/+page.svelte
-    journal/+page.svelte
-    journal/[slug]/+page.svelte
-    journal/[slug]/+page.ts
+    work/
+      +page.svelte
+      [slug]/+page.svelte
+      [slug]/+page.ts                  # entries() & load lewat use-case $lib/work
+    lab/+page.svelte
+    journal/
+      +page.svelte
+      [slug]/+page.svelte
+      [slug]/+page.ts                  # entries() & load lewat use-case $lib/journal
     sitemap.xml/+server.ts
     rss.xml/+server.ts
+
   lib/
-    components/
-      common/                     # header, footer, CTA, SEO
-      sections/                   # hero, impact, about, work, contact
-      experience/
-        SystemExperience.svelte   # HTML controls + fallback
-        scene/
-          ArchitectureCanvas.svelte
-          ArchitectureScene.svelte
-          SystemLayer.svelte
-          CameraRig.svelte
-          DataPath.svelte
-        motion.ts                 # scene tween/cleanup
-      work/CaseViewer.svelte
-      lab/
+    work/                              # Bounded Context: Portfolio & Case Studies
+      index.ts                         # Public API & composition root (wiring DI ringan)
+      entities/
+        case-study.ts                  # Model CaseStudy & validasi invariant
+      repositories/
+        case-study-repository.ts       # Kontrak interface CaseStudyRepository
+      use-cases/
+        list-case-studies.ts           # Use-case murni (menerima repo via DI)
+        get-case-study.ts
+      adapters/
+        mdsvex-case-repository.ts      # Implementasi repo berbasis import.meta.glob
+      entries/                         # Sumber konten Markdown/mdsvex
+      ui/
+        CaseViewer.svelte
+        WorkSummarySection.svelte
+
+    journal/                           # Bounded Context: Nodes & Narratives
+      index.ts                         # Public API & composition root domain
+      entities/
+        article.ts                     # Model Article & validasi invariant
+      repositories/
+        article-repository.ts          # Kontrak interface ArticleRepository
+      use-cases/
+        list-articles.ts
+        get-article.ts
+      adapters/
+        mdsvex-article-repository.ts   # Implementasi repo berbasis Markdown/mdsvex
+      entries/                         # Sumber konten artikel
+
+    lab/                               # Bounded Context: Interactive Engineering Lab
+      index.ts                         # Public API & composition root domain
+      entities/
+        simulation.ts                  # SimulationStatus, Scenario, StageResult, aturan transisi
+      repositories/
+        scenario-repository.ts         # Kontrak interface ScenarioRepository
+      use-cases/
+        run-simulation.ts              # Orkestrasi transisi state murni
+        run-simulation.test.ts         # Unit test Vitest (dengan fake/in-memory repo)
+      adapters/
+        static-scenario-repository.ts  # Implementasi repo data skenario sintetis
+      ui/
         EngineeringLab.svelte
         Pipeline.svelte
         ScenarioSelector.svelte
         SimulationResult.svelte
-    features/
-      lab/
-        scenarios.ts              # synthetic input + stage definitions
-        simulation.ts             # pure transitions
-        simulation.test.ts
-      experience/
-        state.svelte.ts           # instance-context state if needed
-    content/
-      schema.ts
-      registry.ts
-      work/                       # Markdown/mdsvex case studies
-      journal/                    # Nodes & Narratives
-    assets/                       # local images and fonts
-    styles/tokens.css
+
+    architecture/                      # Bounded Context: Living Architecture (Hero 3D)
+      index.ts                         # Public API domain (tidak mengekspor chunk scene)
+      entities/
+        system-layer.ts                # LayerId, LayerSpec, konstanta target kamera
+      use-cases/
+        select-layer.ts                # Aturan perpindahan layer & state Svelte 5 runes
+      adapters/
+        gsap-motion.ts                 # Adapter GSAP tween & cleanup
+      ui/
+        SystemExperience.svelte        # Kontrol HTML, poster/CSS fallback, trigger lazy-load
+        scene/                         # Lazy chunk WebGL/Threlte terisolasi
+          ArchitectureCanvas.svelte
+          ArchitectureScene.svelte
+          SystemLayer.svelte
+          DataPath.svelte
+          CameraRig.svelte
+          SceneLighting.svelte
+
+    shared/                            # Cross-cutting minimal (bukan penampung util generik)
+      ui/                              # Header, Footer, SeoHead, ActionLink
+      styles/tokens.css                # Design tokens (warna, ruang, tipografi)
+      assets/                          # Gambar statis & font WOFF2 lokal
+
   app.css
 static/
-  models/                         # optimized GLB if used
+  models/                              # GLB teroptimasi jika dipakai
   robots.txt
-  ...
-vite.config.ts                    # SvelteKit 3, adapter, Tailwind, mdsvex
+vite.config.ts                         # SvelteKit 3, adapter-static, Tailwind, mdsvex
 .github/workflows/
   ci.yml
   deploy.yml
 ```
 
-Struktur di atas merupakan rencana, bukan folder atau kode yang sudah dibuat. Modul scene, motion, dan Lab dapat dipelihara terpisah dari tulisan/content. State simulator berupa typed state transitions (`idle`, `running`, `passed`, `blocked`) dengan input data sintetis; penghentian dan rerun harus membatalkan timer sebelumnya agar state konsisten.
+Struktur di atas merupakan rencana arsitektur, bukan folder atau kode yang sudah dibuat.
+
+### Prinsip Tactical DDD yang Ringkas (konsisten tanpa overengineering)
+
+- **Pola seragam per domain (*bounded context*)**: Setiap domain menggunakan slot peran yang konsisten (`entities/`, `repositories/`, `use-cases/`, `adapters/`, `ui/`, `index.ts`). Folder yang belum dibutuhkan pada suatu domain tidak perlu dibuat kosong (misalnya `architecture` tidak memerlukan `repositories/` jika definisi layer statis).
+- **Wiring & DI ringan tanpa framework berat**: Gunakan *manual dependency injection* lewat constructor atau factory function yang dirangkai di `index.ts` tiap domain (sebagai *composition root* lokal). Tidak perlu library DI berbasis decorator/reflection; cukup dengan injeksi sederhana, `use-cases/` sudah mudah dites memakai *in-memory repository* dan adapter mudah diganti (misalnya dari Markdown ke CMS/API).
+- **Barrel file (`index.ts`) sebagai batas Public API**: Konsumen luar (`routes/` atau domain lain) hanya mengimpor dari `$lib/<domain>`, bukan menjangkau internal `adapters/` atau `repositories/`. Gunakan *named exports* eksplisit (hindari `export *`) agar tree-shaking Vite tetap optimal—dan khusus `architecture/index.ts`, jangan mengekspor `ui/scene/` agar bundle 3D tetap *lazy-loaded*.
+- **Implementasi sesederhana mungkin**: Gunakan tipe TypeScript dan fungsi murni untuk `entities/` dan `use-cases/`; pakai `class` hanya ketika benar-benar membantu implementasi kontrak `repositories/` atau enkapsulasi state. Hindari DTO/mapper berlapis yang hanya menyalin properti identik (*pass-through boilerplate*).
+- **Arah dependensi ketat (*Dependency Inversion*)**: `routes/` & `ui/` → `use-cases/` → `entities/` & `repositories/` (kontrak) ← `adapters/` (implementasi). Antar-domain tidak saling mengimpor internal; relasi lintas domain cukup menggunakan referensi ringan seperti `slug`, `relatedDemo`, atau parameter URL.
+
+### Prinsip SonarQube untuk Readability & Maintainability
+
+- **Cognitive Complexity rendah**: Tulis use-case, aturan entity, dan blok reaktif secara datar menggunakan *early return* / *guard clauses*; hindari percabangan bersarang dalam (`if`/`else` > 2 tingkat). Pecah logika bercabang menjadi fungsi murni kecil yang mudah dibaca dari atas ke bawah.
+- **Single Responsibility & ukuran modul ringkas**: Satu file/use-case menangani satu aksi bisnis yang jelas (`list-case-studies.ts`, `run-simulation.ts`). `routes/` hanya mengomposisikan halaman dan memanggil use-case; hindari komponen monolitik maupun file generik seperti `utils.ts` atau `helpers.ts`.
+- **Bebas duplikasi tanpa abstraksi prematur**: Pertahankan satu sumber kebenaran (*single source of truth*) per domain untuk skema entity, kontrak repository, dan spesifikasi layer. Hindari copy-paste logika validasi, namun jangan memaksakan *base class* atau abstraksi bersama antar-domain yang hanya kebetulan mirip.
+- **Penamaan eksplisit (*Ubiquitous Language*) & tanpa *magic values***: Gunakan nama domain yang langsung menjelaskan maksud (`CaseStudyRepository`, `runSimulation`, `LayerId`) daripada nama samar (`handleData`, `item`, `flag`). Ganti string atau angka mentah dengan union types dan konstanta bertipe.
+- **Bebas *dead code* & cleanup efek samping yang deterministik**: Pastikan tidak ada import, method, variabel, atau prop tak terpakai lewat lint, TypeScript strict, dan `svelte-check`. Efek samping—seperti timer simulator saat rerun/stop, `gsap.context()`, dan resource Three.js—harus selalu memiliki cleanup eksplisit agar state konsisten dan bebas kebocoran memori.
 
 ## 7. Target performa dan graceful degradation
 

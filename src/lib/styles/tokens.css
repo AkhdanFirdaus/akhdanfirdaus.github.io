@@ -1,0 +1,71 @@
+/* Design tokens for Systems in Motion × Interactive Engineering Lab */
+
+:root {
+	/* Brand & Scene Palette (Dark Forest sections: Hero, Lab, Contact) */
+	--bg-forest: #142c28;
+	--bg-forest-deep: #0f211e;
+	--bg-forest-elevated: #1b3833;
+	--bg-graphite: #162521;
+	--accent-teal: #00685b;
+	--accent-teal-hover: #008070;
+	--accent-mint: #8ce1bc;
+	--accent-mint-soft: rgba(140, 225, 188, 0.14);
+	--accent-copper: #cd955c;
+	--accent-copper-soft: rgba(205, 149, 92, 0.16);
+	--accent-coral: #e06d5a;
+	--accent-coral-soft: rgba(224, 109, 90, 0.16);
+
+	/* Dark surface text & borders */
+	--ink-on-dark: #edf2ee;
+	--ink-on-dark-muted: #b3c4bc;
+	--border-on-dark: rgba(140, 225, 188, 0.16);
+	--border-on-dark-strong: rgba(140, 225, 188, 0.3);
+
+	/* Typography */
+	--font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+		'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+		'Liberation Mono', 'Courier New', monospace;
+
+	/* Layout & Spacing */
+	--container-max: 76rem;
+	--header-height: 4.25rem;
+	--radius-sm: 0.375rem;
+	--radius-md: 0.75rem;
+	--radius-lg: 1rem;
+	--radius-pill: 9999px;
+
+	/* Motion */
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--transition-fast: 160ms ease;
+	--transition-normal: 260ms var(--ease-out-expo);
+}
+
+/* Reading Surface Theme: Light (default) */
+:root,
+[data-reading-theme='light'] {
+	--surface-paper: #f6f5f0;
+	--surface-card: #ffffff;
+	--surface-subtle: #ebe9e1;
+	--ink-primary: #162521;
+	--ink-secondary: #3f524c;
+	--ink-muted: #5c6f69;
+	--border-subtle: rgba(22, 37, 33, 0.12);
+	--border-strong: rgba(22, 37, 33, 0.24);
+	--accent-reading: #00685b;
+	--accent-reading-soft: rgba(0, 104, 91, 0.1);
+}
+
+/* Reading Surface Theme: Dark (optional toggle for Work, About, Journal, CV) */
+[data-reading-theme='dark'] {
+	--surface-paper: #10211e;
+	--surface-card: #162c28;
+	--surface-subtle: #1d3631;
+	--ink-primary: #edf2ee;
+	--ink-secondary: #c5d4cd;
+	--ink-muted: #98afa6;
+	--border-subtle: rgba(140, 225, 188, 0.14);
+	--border-strong: rgba(140, 225, 188, 0.28);
+	--accent-reading: #8ce1bc;
+	--accent-reading-soft: rgba(140, 225, 188, 0.12);
+}

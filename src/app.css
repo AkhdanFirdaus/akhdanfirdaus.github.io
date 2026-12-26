@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import './lib/styles/tokens.css';
+
+@theme inline {
+	--font-sans: var(--font-sans);
+	--font-mono: var(--font-mono);
+	--color-forest: #142c28;
+	--color-forest-deep: #0f211e;
+	--color-graphite: #162521;
+	--color-teal: #00685b;
+	--color-mint: #8ce1bc;
+	--color-copper: #cd955c;
+	--color-coral: #e06d5a;
+	--color-paper: var(--surface-paper);
+	--color-ink: var(--ink-primary);
+}
+
+html {
+	font-family: var(--font-sans);
+	scroll-behavior: smooth;
+	background-color: var(--bg-forest);
+	color: var(--ink-primary);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--surface-paper);
+	color: var(--ink-primary);
+	overflow-x: clip;
+}
+
+/* Section surface utilities */
+.surface-scene {
+	background-color: var(--bg-forest);
+	color: var(--ink-on-dark);
+}
+
+.surface-scene-deep {
+	background-color: var(--bg-forest-deep);
+	color: var(--ink-on-dark);
+}
+
+.surface-reading {
+	background-color: var(--surface-paper);
+	color: var(--ink-primary);
+	transition:
+		background-color var(--transition-normal),
+		color var(--transition-normal);
+}
+
+.container-page {
+	width: 100%;
+	max-width: var(--container-max);
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+	.container-page {
+		padding-inline: 2rem;
+	}
+}
+
+/* Focus accessibility */
+:focus-visible {
+	outline: 2px solid var(--accent-mint);
+	outline-offset: 2px;
+}
+
+.surface-reading :focus-visible {
+	outline-color: var(--accent-reading);
+}
+
+.skip-link {
+	position: fixed;
+	top: -100%;
+	left: 1rem;
+	z-index: 100;
+	padding: 0.6rem 1rem;
+	background: var(--accent-mint);
+	color: var(--bg-graphite);
+	font-family: var(--font-mono);
+	font-size: 0.875rem;
+	font-weight: 600;
+	border-radius: var(--radius-sm);
+	text-decoration: none;
+}
+
+.skip-link:focus {
+	top: 1rem;
+}
+
+.font-mono-label {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* Clean A4 CV Print Styles */
+@media print {
+	@page {
+		size: A4;
+		margin: 12mm 14mm;
+	}
+
+	:root,
+	[data-reading-theme='dark'],
+	[data-reading-theme='light'] {
+		--surface-paper: #ffffff !important;
+		--surface-card: #ffffff !important;
+		--surface-subtle: #f4f4f2 !important;
+		--ink-primary: #111816 !important;
+		--ink-secondary: #2e3d38 !important;
+		--ink-muted: #4b5c56 !important;
+		--border-subtle: rgba(17, 24, 22, 0.16) !important;
+		--border-strong: rgba(17, 24, 22, 0.3) !important;
+	}
+
+	html,
+	body {
+		background: #ffffff !important;
+		color: #111816 !important;
+		font-size: 10pt !important;
+		line-height: 1.4 !important;
+	}
+
+	.no-print,
+	header.site-header,
+	footer.site-footer,
+	.skip-link {
+		display: none !important;
+	}
+
+	.container-page {
+		max-width: 100% !important;
+		padding: 0 !important;
+		margin: 0 !important;
+	}
+
+	a {
+		color: #111816 !important;
+		text-decoration: none !important;
+	}
+
+	.print-avoid-break {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+
+	.print-page-break {
+		break-before: page;
+		page-break-before: always;
+	}
+}

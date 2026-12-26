@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.svelte-kit/
+build/
+dist/
+
+# Test results
+test-results/
+playwright-report/
+coverage/
+
+# Environment
+.env
+.env.*
+!.env.example
+!.env.test
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

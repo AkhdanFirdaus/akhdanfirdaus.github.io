@@ -2,11 +2,11 @@
 
 Dokumentasi proyek untuk pengembangan ulang website personal branding Akhdan Musyaffa Firdaus. Dokumen ini menjadi titik masuk untuk memahami konteks, arah yang dipilih, hasil pembahasan, rekomendasi teknis, dan tahapan implementasi.
 
-**Status proyek:** Perencanaan, brand strategy, visual experience, dan arsitektur teknis. Prototype konseptual telah dibuat dalam percakapan. Implementasi website produksi dan deployment masih merupakan tahapan berikutnya.
+**Status proyek:** Perencanaan dan konfirmasi pra-implementasi selesai; siap masuk tahap implementasi di repositori `personal-portfolio` sebelum deployment ke `akhdanfirdaus.github.io`.
 
 **Arah pilihan:** Systems in Motion × Interactive Engineering Lab.
 
-**Pembaruan:** 25 Desember 2026.
+**Pembaruan:** 26 Desember 2026.
 
 ## 1. Konteks dan tujuan
 
@@ -85,22 +85,25 @@ Nama perusahaan klien dan proyek organisasi disajikan secara anonim dalam websit
 
 Eksperimen menggunakan data sintetis dan state lokal. Setiap eksperimen terhubung dengan konteks real project. Label demo, fakta proyek, dan angka capaian BTEKLabs ditampilkan dengan jelas.
 
-### Struktur awal
+### Struktur awal (Bilingual `/en` & `/id`)
+
+Root `/` melakukan deteksi bahasa browser (`navigator.language`) dan mengarahkan ke `/id` atau `/en` (fallback default `/en`).
 
 ```text
-Home: Hero / Living System / Trust & Impact / Selected Work
-      / Lab Preview / Expertise & Approach / About / Journal / Contact
+Home (/[lang]): Hero / Living System / Trust & Impact / Selected Work
+                / Lab Preview / Expertise & Approach / About / Journal / Contact
 
-/work               Daftar project dan case study terkurasi
-/work/[slug]        Detail studi kasus
-/lab                Interactive Engineering Lab
-/about              Profil, pendidikan, kepemimpinan, riset, CV
-/journal            Nodes & Narratives
-/journal/[slug]     Detail tulisan
-/#contact           Kontak profesional
+/[lang]/work               Daftar project dan case study terkurasi
+/[lang]/work/[slug]        Detail studi kasus (anonim + diagram konseptual)
+/[lang]/lab                Interactive Engineering Lab (3 skenario di MVP)
+/[lang]/about              Profil, pendidikan, kepemimpinan, riset
+/[lang]/cv                 Halaman CV publik printable (A4 / Save as PDF)
+/[lang]/journal            Nodes & Narratives (1–2 tulisan baru di MVP)
+/[lang]/journal/[slug]     Detail tulisan
+/[lang]/#contact           Kontak profesional (Gmail publik, LinkedIn, GitHub)
 ```
 
-Jalur `/explore` berbentuk spatial/3D world dan AI Portfolio Guide masih berupa opsi pengembangan setelah MVP. Navigasi utama yang direkomendasikan adalah Work, Lab/Explore, About, Journal, dan Let's talk.
+Jalur `/explore` berbentuk spatial/3D world dan AI Portfolio Guide ditunda ke fase pasca-MVP. Navigasi utama mencakup Work, Lab, About, Journal, Let's talk, Language Switcher (`EN | ID`), serta **Reading Theme Toggle** (mode terang/gelap khusus section baca: Work, About, Journal).
 
 ### Arah visual
 
@@ -126,7 +129,7 @@ Ide desain dan prototype CSS/2.5D merupakan eksplorasi. Asset WebGL, foto asli, 
 | Styling | CSS tokens dan Tailwind CSS |
 | State management | Svelte runes/context dan pure TypeScript state transitions |
 | Content | Markdown/mdsvex 1.x, validated content registry |
-| Toolchain | Node.js 24 LTS, Vite 8, pnpm dan lockfile |
+| Toolchain | **Bun** (`bun.lock`), Vite 8, Node.js 24 LTS (fallback kompatibilitas) |
 | Testing dan quality checks | Vitest, Playwright, svelte-check/TypeScript, lint/format |
 | CI/CD dan hosting | GitHub Actions dan GitHub Pages (rekomendasi MVP) |
 

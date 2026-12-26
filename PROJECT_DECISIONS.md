@@ -232,6 +232,25 @@ Akhdan menyatakan dirinya terbuka terhadap eksplorasi stack baru dan saat ini le
 
 Minat Akhdan pada Svelte dikonfirmasi langsung. SvelteKit + Threlte adalah rekomendasi Svelte-first terbaru untuk proof of concept, dengan Astro + Svelte sebagai alternatif yang tetap terbuka. Kompatibilitas aktual, size/rendering, dan performa perlu diuji. Tiga dokumen kerja utama — [README.md](README.md), [Website Concept and Design Direction.md](Website%20Concept%20and%20Design%20Direction.md), dan [Website Tech Stack and Architecture.md](Website%20Tech%20Stack%20and%20Architecture.md) — telah direvisi berdasarkan arah ini.
 
+### Tahap 11 — Konfirmasi final pra-implementasi
+
+**Permintaan dan klarifikasi**
+
+Sebelum memulai implementasi kode, seluruh poin terbuka pada perencanaan diklarifikasi dan dikonfirmasi bersama Akhdan sebagai dasar eksekusi MVP.
+
+**Keputusan final yang dikonfirmasi**
+
+- **Tech stack & toolchain:** **SvelteKit 3 + Svelte 5 + TypeScript 6 + Threlte 8 / Three.js** (`@sveltejs/adapter-static`, Vite 8, Tailwind CSS, GSAP, mdsvex) menggunakan **Bun** (`bun.lock`) sebagai toolchain utama, dengan Node `v24.12.0` tersedia sebagai fallback kompatibilitas.
+- **Repository & deployment:** Dibangun di repositori `personal-portfolio` terlebih dahulu, lalu siap di-deploy ke `akhdanfirdaus.github.io` (GitHub Pages + GitHub Actions) saat launch.
+- **Bahasa & i18n:** **Full bilingual (`/en` dan `/id`)** sejak MVP dengan language switcher; root `/` melakukan redirect berdasarkan bahasa browser (`navigator.language`) dengan fallback default ke `/en`.
+- **Hero positioning & headline:** Wordmark **Akhdan Firdaus**, kanal tulisan **Nodes & Narratives**, jabatan hero `Co-Founder & COO · Software Engineer`, headline EN `Building secure, reliable systems that simplify work.` (+ padanan ID natural).
+- **Visual & mode tema:** **Tema hybrid per-section** sebagai default (Dark Forest `#142C28` untuk Hero/Lab/Contact; Warm Paper `#F6F5F0` untuk Impact/Work/About/Journal) ditambah **toggle dark/light khusus section baca** (Work, About, Journal).
+- **Kontak publik:** Email Gmail dari resume (`mailto:` + tombol copy) bersama LinkedIn (`/in/akhdanfirdaus`) dan GitHub (`AkhdanFirdaus`).
+- **CV publik:** Halaman CV printable bilingual (`/[lang]/cv`, `@media print` A4, data publik ter-update lulus ITB Okt 2026 & anonim) tersedia di MVP + dukungan opsional tautan file PDF jika ditambahkan ke `static/`. Slot foto profil dibuat opsional.
+- **Journal & riset DPoS:** Mulai **fresh di MVP** dengan 1–2 tulisan ringkas baru (termasuk pengantar *Nodes & Narratives* dan ringkasan riset DPoS ITB) dalam EN & ID; migrasi artikel lama dari repo Astro Cactus menyusul setelah ditinjau.
+- **Scope Lab & pasca-MVP:** **Ketiga skenario Lab** (`Ship a release`, `Connect devices`, `Automate a competition`) masuk MVP. Route `/explore` (3D spatial world) dan AI Portfolio Guide ditunda ke fase pasca-MVP.
+- **Studi kasus:** Menggunakan fakta terkonfirmasi yang sudah ada di dokumen (anonim, tanpa klaim angka per-proyek yang belum diukur) dilengkapi diagram arsitektur konseptual untuk 3 studi kasus utama.
+
 ## 2. Ringkasan keputusan dan status
 
 ### Data dan preferensi yang dikonfirmasi Akhdan
@@ -248,6 +267,16 @@ Minat Akhdan pada Svelte dikonfirmasi langsung. SvelteKit + Threlte adalah rekom
 | Identitas klien/proyek organization anonim pada website publik | Dikonfirmasi. |
 | Metrik BTEKLabs (5+ enterprise, 100% tepat waktu, 30% downtime reduction, 40% vulnerabilities reduction) | Dikonfirmasi akurasi serta boleh dipublikasikan anonim sesuai lingkupnya. |
 | LinkedIn `/in/akhdanfirdaus` | Dikonfirmasi. |
+| Tech stack SvelteKit 3 + Svelte 5 + Threlte 8 dengan Bun (`bun.lock`) | Dikonfirmasi untuk implementasi. |
+| Build di `personal-portfolio`, deploy ke `akhdanfirdaus.github.io` saat launch | Dikonfirmasi. |
+| Full bilingual (`/en` dan `/id`) dengan root `/` browser-language redirect | Dikonfirmasi. |
+| Hero positioning, wordmark, dan headline (`Building secure, reliable systems that simplify work.`) | Disetujui. |
+| Tema hybrid per-section + toggle dark/light khusus section baca | Dikonfirmasi. |
+| Kontak publik: Gmail resume + LinkedIn + GitHub | Dikonfirmasi. |
+| Halaman CV printable bilingual (`/[lang]/cv`) di MVP | Dikonfirmasi. |
+| Journal mulai fresh di MVP (1–2 post EN/ID termasuk ringkasan riset DPoS) | Dikonfirmasi. |
+| Ketiga skenario Lab masuk MVP; `/explore` & AI Guide pasca-MVP | Dikonfirmasi. |
+| Studi kasus anonim berbasis fakta terkonfirmasi + diagram konseptual | Dikonfirmasi. |
 | Konsep A+B: Systems in Motion × Interactive Engineering Lab | Akhdan menyatakan tertarik dan meminta pengembangan lebih detail. Menjadi working direction. |
 
 ### Rekomendasi yang menjadi working draft
@@ -270,28 +299,19 @@ Minat Akhdan pada Svelte dikonfirmasi langsung. SvelteKit + Threlte adalah rekom
 
 ### Branding dan konten
 
-- Finalisasi headline, positioning formal, dan bahasa utama website.
-- Finalisasi wordmark, visual direction, variasi tema gelap/cerah, dan pilihan foto profil autentik.
-- Konfirmasi alamat email yang akan digunakan sebagai kontak publik. LinkedIn dan GitHub sudah tersedia.
-- Pemilihan dan peninjauan artikel lama yang akan dipindahkan ke Nodes & Narratives; publikasi riset DPoS jika siap.
-- Versi CV publik yang terbaru, dengan status kelulusan yang benar serta pertimbangan anonimisasi sesuai preferensi.
+- Pilihan foto profil autentik (slot foto dibuat opsional di MVP).
+- Pemilihan dan peninjauan artikel lama dari repo Astro Cactus yang akan dipindahkan ke Nodes & Narratives pasca-MVP.
 - Judul karya/kontribusi detail untuk penghargaan, bukti publikasi dan sertifikasi bila tersedia.
 
-### Studi kasus
+### Studi kasus (pengayaan pasca-MVP)
 
-- **IoT monitoring:** ukuran proyek, industri yang aman disebut, jumlah perangkat/pengguna, outcome terukur, status delivery, standar compliance yang boleh dipublikasikan.
-- **Automated delivery:** contoh proyek anonim yang representatif, baseline dan waktu delivery, ekspektasi SLA, definisi metrik dan dampak proyek spesifik.
-- **Grassroots automation:** tooling, arsitektur dan bukti publik, periode dan skala peserta/penyelenggara, penghematan waktu/manual effort jika tersedia.
-- Pilihan diagram, visual atau screenshot yang dapat dibagikan publik serta peran Akhdan vs kontribusi tim pada tiap kasus.
+- Angka outcome terukur per-proyek spesifik (IoT monitoring, automated delivery, grassroots automation) apabila di kemudian hari tersedia dan diizinkan untuk dipublikasikan.
 
 ### Website dan implementasi
 
-- Persetujuan visual final berdasarkan prototype Systems in Motion + Lab.
-- Repository/deployment tujuan: memakai kembali repositori GitHub Pages lama atau repository/branch baru; domain akhir dan jalur migrasi URL lama.
-- Pin versi patch dependency dan kompatibilitas SvelteKit/Svelte/TypeScript/Vite/Three.js/Threlte/GSAP pada saat pengembangan.
+- Pin versi patch dependency dan verifikasi kompatibilitas SvelteKit 3 / Svelte 5 / TypeScript 6 / Vite 8 / Three.js / Threlte 8 / GSAP saat inisialisasi dengan Bun.
 - Hasil proof of concept WebGL dan rendering mobile, budget bundle, fallback, reduced-motion, dan accessibility testing.
-- Pilihan format dan volume media project, SEO metadata, CV link, serta contact mechanism.
-- Apakah route spatial explorer atau AI Guide akan masuk versi berikutnya; keduanya belum menjadi syarat MVP.
+- Apakah route spatial explorer (`/explore`) atau AI Portfolio Guide akan masuk versi berikutnya; keduanya ditunda ke fase pasca-MVP.
 
 ## 4. Tahap kerja berikutnya
 
