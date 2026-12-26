@@ -31,6 +31,7 @@
 
 			<a
 				href="/rss.xml"
+				data-sveltekit-reload
 				class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-2 font-mono text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent-reading)] hover:text-[var(--accent-reading)]"
 			>
 				<svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">

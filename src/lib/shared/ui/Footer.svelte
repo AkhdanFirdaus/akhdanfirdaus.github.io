@@ -125,7 +125,7 @@
 						</a>
 					</li>
 					<li>
-						<a href="/rss.xml" class="hover:text-[var(--ink-on-dark)]">
+						<a href="/rss.xml" data-sveltekit-reload class="hover:text-[var(--ink-on-dark)]">
 							{dict.journal.rssLabel}
 						</a>
 					</li>
