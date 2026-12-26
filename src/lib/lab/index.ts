@@ -1,9 +1,5 @@
 import { StaticScenarioRepository } from './adapters/static-scenario-repository';
-import type {
-	LabScenario,
-	LabScenarioId,
-	SimulationState
-} from './entities/simulation';
+import type { LabScenario, LabScenarioId, SimulationState } from './entities/simulation';
 import {
 	createInitialSimulationStateWithRepo,
 	createSimulationRunnerWithRepo,

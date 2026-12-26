@@ -9,11 +9,7 @@
 	let dict = $derived(getDictionary(lang));
 </script>
 
-<SeoHead
-	{lang}
-	title={dict.lab.eyebrow}
-	description={dict.lab.subtitle}
-/>
+<SeoHead {lang} title={dict.lab.eyebrow} description={dict.lab.subtitle} />
 
 <section class="surface-scene py-14 md:py-20">
 	<div class="container-page space-y-10">

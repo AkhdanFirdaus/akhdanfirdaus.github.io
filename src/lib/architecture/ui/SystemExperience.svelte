@@ -171,10 +171,7 @@
 		</div>
 
 		<!-- Instant CSS 2.5D Isometric Schematic (SSR + reliable fallback) -->
-		<div
-			class={['iso-fallback', show3DCanvas && webglReady && 'iso-hidden']}
-			aria-hidden="true"
-		>
+		<div class={['iso-fallback', show3DCanvas && webglReady && 'iso-hidden']} aria-hidden="true">
 			<div class={['iso-stack', expanded && 'iso-expanded']}>
 				<!-- Workflow (top) -->
 				<div class={['iso-plane iso-workflow', activeLayer === 'workflow' && 'iso-active']}>
@@ -255,12 +252,7 @@
 			{/each}
 		</div>
 
-		<button
-			type="button"
-			class="toggle-btn"
-			aria-pressed={expanded}
-			onclick={handleToggleExpanded}
-		>
+		<button type="button" class="toggle-btn" aria-pressed={expanded} onclick={handleToggleExpanded}>
 			<svg
 				class={['toggle-icon', !expanded && 'toggle-icon-collapsed']}
 				width="15"
@@ -337,8 +329,12 @@
 		height: 270px;
 		border-radius: var(--radius-lg);
 		border: 1px solid var(--border-on-dark);
-		background:
-			radial-gradient(ellipse 72% 62% at 52% 48%, rgba(0, 104, 91, 0.34), rgba(20, 44, 40, 0.92) 66%, #0f211e 100%);
+		background: radial-gradient(
+			ellipse 72% 62% at 52% 48%,
+			rgba(0, 104, 91, 0.34),
+			rgba(20, 44, 40, 0.92) 66%,
+			#0f211e 100%
+		);
 		overflow: hidden;
 		box-shadow: inset 0 1px 0 rgba(140, 225, 188, 0.14);
 	}

@@ -10,11 +10,7 @@
 	let studies = $derived(listCaseStudies(lang));
 </script>
 
-<SeoHead
-	{lang}
-	title={dict.work.eyebrow}
-	description={dict.work.subtitle}
-/>
+<SeoHead {lang} title={dict.work.eyebrow} description={dict.work.subtitle} />
 
 <section class="surface-reading py-14 md:py-20">
 	<div class="container-page space-y-10">
@@ -61,7 +57,9 @@
 						</div>
 					</div>
 
-					<div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-4">
+					<div
+						class="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-4"
+					>
 						<a
 							href={localizePath(lang, `work/${study.slug}`)}
 							class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-reading)] transition-opacity hover:opacity-80"

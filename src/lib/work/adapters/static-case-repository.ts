@@ -86,7 +86,10 @@ export const staticCaseStudies: CaseStudy[] = [
 				{
 					id: 'redis',
 					label: { en: 'Redis Buffer', id: 'Buffer Redis' },
-					detail: { en: 'Validation & fast ingestion queue', id: 'Validasi & antrean ingest cepat' },
+					detail: {
+						en: 'Validation & fast ingestion queue',
+						id: 'Validasi & antrean ingest cepat'
+					},
 					layer: 'platform',
 					x: 50,
 					y: 35
@@ -102,7 +105,10 @@ export const staticCaseStudies: CaseStudy[] = [
 				{
 					id: 'dashboard',
 					label: { en: 'Analytics UI', id: 'UI Analitik' },
-					detail: { en: 'Privacy-scoped monitoring views', id: 'Tampilan monitoring berbatas privasi' },
+					detail: {
+						en: 'Privacy-scoped monitoring views',
+						id: 'Tampilan monitoring berbatas privasi'
+					},
 					layer: 'workflow',
 					x: 90,
 					y: 45
@@ -200,7 +206,10 @@ export const staticCaseStudies: CaseStudy[] = [
 				{
 					id: 'secgate',
 					label: { en: 'Security Gate', id: 'Gerbang Keamanan' },
-					detail: { en: 'Automated static & dependency scans', id: 'Pemindaian statis & dependensi otomatis' },
+					detail: {
+						en: 'Automated static & dependency scans',
+						id: 'Pemindaian statis & dependensi otomatis'
+					},
 					layer: 'security',
 					x: 50,
 					y: 50
@@ -283,7 +292,12 @@ export const staticCaseStudies: CaseStudy[] = [
 			en: ['Real-Time Sync', 'Human-Centered Ops', 'Certificates'],
 			id: ['Sinkronisasi Real-Time', 'Operasional Manusiawi', 'Sertifikat']
 		},
-		stack: ['Workflow Automation', 'Real-Time Sync', 'Validation Checkpoint', 'Document Generation'],
+		stack: [
+			'Workflow Automation',
+			'Real-Time Sync',
+			'Validation Checkpoint',
+			'Document Generation'
+		],
 		labScenarioId: 'competition',
 		labCtaLabel: {
 			en: 'Run the Automate a Competition lab',
@@ -306,7 +320,10 @@ export const staticCaseStudies: CaseStudy[] = [
 				{
 					id: 'sync',
 					label: { en: 'Live Sync', id: 'Sinkronisasi' },
-					detail: { en: 'Real-time roster & score updates', id: 'Pembaruan peserta & skor real-time' },
+					detail: {
+						en: 'Real-time roster & score updates',
+						id: 'Pembaruan peserta & skor real-time'
+					},
 					layer: 'platform',
 					x: 30,
 					y: 50

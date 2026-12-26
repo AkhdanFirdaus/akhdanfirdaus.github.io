@@ -70,27 +70,78 @@
 	function getTracePoints(layerId: LayerId, y: number): number[] {
 		if (layerId === 'platform') {
 			return [
-				-1.15, y, -0.62, -0.35, y, -0.62,
-				-0.35, y, -0.62, 0, y, 0,
-				-0.82, y, 0.68, 0, y, 0,
-				0, y, 0, 1.12, y, 0.35,
-				0.62, y, -0.58, 1.12, y, 0.35
+				-1.15,
+				y,
+				-0.62,
+				-0.35,
+				y,
+				-0.62,
+				-0.35,
+				y,
+				-0.62,
+				0,
+				y,
+				0,
+				-0.82,
+				y,
+				0.68,
+				0,
+				y,
+				0,
+				0,
+				y,
+				0,
+				1.12,
+				y,
+				0.35,
+				0.62,
+				y,
+				-0.58,
+				1.12,
+				y,
+				0.35
 			];
 		}
 		if (layerId === 'security') {
-			return [
-				-1.15, y, -0.62, 0, y, 0,
-				0, y, 0, 1.12, y, 0.35,
-				-0.82, y, 0.68, 0, y, 0
-			];
+			return [-1.15, y, -0.62, 0, y, 0, 0, y, 0, 1.12, y, 0.35, -0.82, y, 0.68, 0, y, 0];
 		}
 		return [
-			-1.15, y, -0.62, -0.45, y, -0.2,
-			-0.45, y, -0.2, 0.0, y, 0.0,
-			0.0, y, 0.0, 0.58, y, -0.36,
-			0.0, y, 0.0, 1.12, y, 0.35,
-			-0.82, y, 0.68, 0.25, y, 0.68,
-			0.25, y, 0.68, 1.12, y, 0.35
+			-1.15,
+			y,
+			-0.62,
+			-0.45,
+			y,
+			-0.2,
+			-0.45,
+			y,
+			-0.2,
+			0.0,
+			y,
+			0.0,
+			0.0,
+			y,
+			0.0,
+			0.58,
+			y,
+			-0.36,
+			0.0,
+			y,
+			0.0,
+			1.12,
+			y,
+			0.35,
+			-0.82,
+			y,
+			0.68,
+			0.25,
+			y,
+			0.68,
+			0.25,
+			y,
+			0.68,
+			1.12,
+			y,
+			0.35
 		];
 	}
 
@@ -273,11 +324,7 @@
 
 	<!-- Internal signal trace lines -->
 	<T.LineSegments geometry={traceGeometry}>
-		<T.LineBasicMaterial
-			color={meta.accentHex}
-			transparent
-			opacity={isActive ? 0.72 : 0.26}
-		/>
+		<T.LineBasicMaterial color={meta.accentHex} transparent opacity={isActive ? 0.72 : 0.26} />
 	</T.LineSegments>
 
 	{#if id === 'platform'}

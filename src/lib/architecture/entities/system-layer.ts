@@ -2,11 +2,7 @@ export type LayerId = 'platform' | 'security' | 'workflow';
 
 export type LabScenarioRef = 'iot' | 'release' | 'competition';
 
-export const LAYER_ORDER: readonly LayerId[] = [
-	'platform',
-	'security',
-	'workflow'
-] as const;
+export const LAYER_ORDER: readonly LayerId[] = ['platform', 'security', 'workflow'] as const;
 
 export const DEFAULT_ACTIVE_LAYER: LayerId = 'security';
 export const DEFAULT_EXPANDED = true;
@@ -112,11 +108,7 @@ export function isLayerId(value: string): value is LayerId {
 	return LAYER_ORDER.includes(value as LayerId);
 }
 
-export function getLayerTargetY(
-	id: LayerId,
-	expanded: boolean,
-	activeLayer: LayerId
-): number {
+export function getLayerTargetY(id: LayerId, expanded: boolean, activeLayer: LayerId): number {
 	const meta = LAYER_META[id];
 	const base = expanded ? meta.expandedY : meta.assembledY;
 
@@ -141,9 +133,7 @@ export function getCameraPose(
 	pointer: PointerOffset = POINTER_ZERO
 ): CameraPose {
 	const meta = LAYER_META[activeLayer];
-	const basePos: readonly [number, number, number] = expanded
-		? [6.4, 4.95, 7.6]
-		: [5.6, 3.85, 6.7];
+	const basePos: readonly [number, number, number] = expanded ? [6.4, 4.95, 7.6] : [5.6, 3.85, 6.7];
 	const [ox, oy, oz] = meta.cameraFocusOffset;
 	const focusScale = expanded ? 0.85 : 0.45;
 	const targetY = expanded ? meta.expandedY * 0.28 : meta.assembledY * 0.35 + 0.05;

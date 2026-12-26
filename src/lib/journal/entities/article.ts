@@ -126,7 +126,11 @@ function checkLocalizedList(
 ): void {
 	for (const lang of LOCALES) {
 		const list = value?.[lang];
-		if (!Array.isArray(list) || list.length === 0 || list.some((entry) => !hasNonEmptyText(entry))) {
+		if (
+			!Array.isArray(list) ||
+			list.length === 0 ||
+			list.some((entry) => !hasNonEmptyText(entry))
+		) {
 			issues.push({
 				code: 'MISSING_LOCALIZED_LIST',
 				entity,

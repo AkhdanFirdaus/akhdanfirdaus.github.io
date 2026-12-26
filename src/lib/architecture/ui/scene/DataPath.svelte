@@ -128,10 +128,6 @@
 	<!-- Transition packet pulse (moves strictly during active state changes) -->
 	<T.Mesh bind:ref={pulseRefs[idx]} position={[anchor.x, initSecurityY, anchor.z]}>
 		<T.SphereGeometry args={[0.048, 14, 14]} />
-		<T.MeshStandardMaterial
-			color={anchor.color}
-			emissive={anchor.color}
-			emissiveIntensity={1.25}
-		/>
+		<T.MeshStandardMaterial color={anchor.color} emissive={anchor.color} emissiveIntensity={1.25} />
 	</T.Mesh>
 {/each}

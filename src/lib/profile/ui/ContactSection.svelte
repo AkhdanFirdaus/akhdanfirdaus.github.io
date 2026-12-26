@@ -66,14 +66,16 @@
 					</p>
 				</div>
 
-				<div class="space-y-4 rounded-xl border border-[var(--border-on-dark)] bg-[var(--bg-forest)] p-5">
+				<div
+					class="space-y-4 rounded-xl border border-[var(--border-on-dark)] bg-[var(--bg-forest)] p-5"
+				>
 					<div class="space-y-1.5">
 						<p class="font-mono-label text-[var(--ink-on-dark-muted)]">
 							{dict.contact.emailLabel}
 						</p>
 						<a
 							href={`mailto:${profile.contact.email}`}
-							class="block break-all font-mono text-sm font-medium text-[var(--accent-mint)] transition-opacity hover:opacity-80 md:text-base"
+							class="block font-mono text-sm font-medium break-all text-[var(--accent-mint)] transition-opacity hover:opacity-80 md:text-base"
 						>
 							{profile.contact.email}
 						</a>
@@ -112,7 +114,12 @@
 							class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-on-dark-strong)] bg-transparent px-4 py-2.5 text-sm font-medium text-[var(--ink-on-dark)] transition-colors hover:border-[var(--accent-mint)] hover:text-[var(--accent-mint)]"
 						>
 							{#if copied}
-								<svg class="h-4 w-4 text-[var(--accent-mint)]" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<svg
+									class="h-4 w-4 text-[var(--accent-mint)]"
+									viewBox="0 0 16 16"
+									fill="none"
+									aria-hidden="true"
+								>
 									<path
 										d="M3.5 8.5L6.5 11.5L12.5 4.8"
 										stroke="currentColor"

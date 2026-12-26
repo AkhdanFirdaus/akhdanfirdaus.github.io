@@ -251,6 +251,20 @@ Sebelum memulai implementasi kode, seluruh poin terbuka pada perencanaan diklari
 - **Scope Lab & pasca-MVP:** **Ketiga skenario Lab** (`Ship a release`, `Connect devices`, `Automate a competition`) masuk MVP. Route `/explore` (3D spatial world) dan AI Portfolio Guide ditunda ke fase pasca-MVP.
 - **Studi kasus:** Menggunakan fakta terkonfirmasi yang sudah ada di dokumen (anonim, tanpa klaim angka per-proyek yang belum diukur) dilengkapi diagram arsitektur konseptual untuk 3 studi kasus utama.
 
+### Tahap 12 — Launch Readiness & Production Hardening (26 Desember 2026)
+
+**Permintaan dan konteks**
+
+Setelah MVP selesai dibangun di repositori `personal-portfolio`, dilakukan peninjauan akhir untuk memastikan kesiapan produksi, privasi aset, kualitas kode, dan strategi deployment ke domain publik.
+
+**Keputusan final yang dikonfirmasi**
+
+- **Strategi deploy:** Mengganti konten branch `main` di `AkhdanFirdaus/akhdanfirdaus.github.io` via GitHub Actions Pages (disarankan mengarsipkan repo Astro Cactus lama lebih dulu sebelum overwrite).
+- **404 & URL lama:** Menggunakan custom `src/routes/+error.svelte` dengan navigasi cepat ke halaman utama, tanpa auto-redirect legacy paths dari website lama.
+- **Privasi aset personal:** Tidak menyimpan file foto profil maupun PDF CV statis di repositori. Pengunjung dapat melihat profil visual melalui LinkedIn/GitHub dan menggunakan fitur cetak Print/Save as PDF bawaan di `/[lang]/cv`.
+- **Aset brand & SEO:** Favicon (SVG + PNG) dan static OG image (`1200×630`) bertema Dark Forest + Mint.
+- **Performa & kualitas:** Self-hosted WOFF2 fonts (`@fontsource`), ESLint + Prettier di CI, full Playwright E2E, serta audit ukuran bundle.
+
 ## 2. Ringkasan keputusan dan status
 
 ### Data dan preferensi yang dikonfirmasi Akhdan
@@ -277,6 +291,11 @@ Sebelum memulai implementasi kode, seluruh poin terbuka pada perencanaan diklari
 | Journal mulai fresh di MVP (1–2 post EN/ID termasuk ringkasan riset DPoS) | Dikonfirmasi. |
 | Ketiga skenario Lab masuk MVP; `/explore` & AI Guide pasca-MVP | Dikonfirmasi. |
 | Studi kasus anonim berbasis fakta terkonfirmasi + diagram konseptual | Dikonfirmasi. |
+| Strategi deploy: replace branch `main` di `AkhdanFirdaus/akhdanfirdaus.github.io` via GitHub Actions Pages | Dikonfirmasi (arsipkan repo Astro Cactus lama lebih dulu). |
+| Custom 404 (`src/routes/+error.svelte`) tanpa auto-redirect legacy paths | Dikonfirmasi. |
+| Privasi aset: tanpa file foto profil & PDF CV statis di repo (gunakan LinkedIn/GitHub & Print/Save as PDF di `/[lang]/cv`) | Dikonfirmasi. |
+| Aset brand & SEO: Favicon (SVG + PNG) + static OG image (1200×630) Dark Forest + Mint | Dikonfirmasi. |
+| Performa & kualitas: `@fontsource` WOFF2, ESLint + Prettier di CI, full Playwright E2E + bundle audit | Dikonfirmasi. |
 | Konsep A+B: Systems in Motion × Interactive Engineering Lab | Akhdan menyatakan tertarik dan meminta pengembangan lebih detail. Menjadi working direction. |
 
 ### Rekomendasi yang menjadi working draft
@@ -299,8 +318,7 @@ Sebelum memulai implementasi kode, seluruh poin terbuka pada perencanaan diklari
 
 ### Branding dan konten
 
-- Pilihan foto profil autentik (slot foto dibuat opsional di MVP).
-- Pemilihan dan peninjauan artikel lama dari repo Astro Cactus yang akan dipindahkan ke Nodes & Narratives pasca-MVP.
+- Pemilihan dan peninjauan artikel lama dari repo Astro Cactus yang akan dipindahkan ke Nodes & Narratives pasca-MVP (Fase 2).
 - Judul karya/kontribusi detail untuk penghargaan, bukti publikasi dan sertifikasi bila tersedia.
 
 ### Studi kasus (pengayaan pasca-MVP)
@@ -309,18 +327,16 @@ Sebelum memulai implementasi kode, seluruh poin terbuka pada perencanaan diklari
 
 ### Website dan implementasi
 
-- Pin versi patch dependency dan verifikasi kompatibilitas SvelteKit 3 / Svelte 5 / TypeScript 6 / Vite 8 / Three.js / Threlte 8 / GSAP saat inisialisasi dengan Bun.
-- Hasil proof of concept WebGL dan rendering mobile, budget bundle, fallback, reduced-motion, dan accessibility testing.
-- Apakah route spatial explorer (`/explore`) atau AI Portfolio Guide akan masuk versi berikutnya; keduanya ditunda ke fase pasca-MVP.
+- Penyelesaian Fase 1 (Launch Readiness): custom `+error.svelte`, favicon & OG image, `@fontsource`, ESLint/Prettier CI, full Playwright E2E, serta audit bundle/Lighthouse.
+- Migrasi Journal & Case Studies ke Markdown/mdsvex pada Fase 2.
+- Route spatial explorer (`/explore`) dan AI Portfolio Guide ditunda ke Fase 3 pasca-launch.
 
 ## 4. Tahap kerja berikutnya
 
-1. Selesaikan approval pengalaman, headline dan kebutuhan konten yang paling penting untuk homepage.
-2. Inisialisasi proof-of-concept SvelteKit/TypeScript + Threlte sesuai rekomendasi terbaru, dengan struktur berdasarkan [Website Tech Stack and Architecture.md](Website%20Tech%20Stack%20and%20Architecture.md). Evaluasi alternatif Astro + Svelte jika bukti teknis mendukung.
-3. Bangun foundation konten publik dan design tokens; case studies menjadi data terstruktur.
-4. Bangun POC hero 3D dan fallback/interaction, lalu implementasi dan uji Lab.
-5. Integrasikan Home, Work, About, Journal, dan Contact, serta validasi performance, aksesibilitas, mobile dan SEO.
-6. Review konten anonim dan visual yang layak publikasi; siapkan deployment CI/CD setelah repository/domain disepakati.
+1. Selesaikan Fase 1 (Launch Readiness & Production Hardening) di `personal-portfolio`: custom 404, favicon & OG image, `@fontsource`, ESLint + Prettier di CI, full Playwright E2E, dan audit bundle.
+2. Arsipkan repo Astro Cactus lama, lalu deploy hasil build ke `AkhdanFirdaus/akhdanfirdaus.github.io` (branch `main`) via GitHub Actions Pages.
+3. Lanjutkan ke Fase 2 (Content & Authoring Upgrade): migrasi ke Markdown/mdsvex, kurasi artikel dari arsip Astro Cactus, dan pengayaan metrik per studi kasus.
+4. Lanjutkan ke Fase 3 (Flagship Evolusi): `/explore` 3D spatial world, AI Portfolio Guide, dan eksplorasi visual 3D lanjutan.
 
 ## 5. Peta referensi dan artefak
 

@@ -10,11 +10,7 @@
 	let posts = $derived(listArticles(lang));
 </script>
 
-<SeoHead
-	{lang}
-	title={dict.journal.eyebrow}
-	description={dict.journal.subtitle}
-/>
+<SeoHead {lang} title={dict.journal.eyebrow} description={dict.journal.subtitle} />
 
 <section class="surface-reading py-14 md:py-20">
 	<div class="container-page max-w-4xl space-y-10">
@@ -60,11 +56,14 @@
 						</time>
 						<span class="text-[var(--ink-muted)]" aria-hidden="true">·</span>
 						<span class="font-mono text-[var(--ink-muted)]">
-							{post.readingTimeMinutes} {dict.journal.readingTimeSuffix}
+							{post.readingTimeMinutes}
+							{dict.journal.readingTimeSuffix}
 						</span>
 					</div>
 
-					<h2 class="mt-3 text-xl font-semibold tracking-tight text-[var(--ink-primary)] md:text-2xl">
+					<h2
+						class="mt-3 text-xl font-semibold tracking-tight text-[var(--ink-primary)] md:text-2xl"
+					>
 						<a
 							href={localizePath(lang, `journal/${post.slug}`)}
 							class="transition-colors hover:text-[var(--accent-reading)]"

@@ -8,10 +8,7 @@
 	const profile = getPublicProfile();
 </script>
 
-<section
-	class="surface-reading py-16 md:py-22"
-	aria-labelledby="about-preview-heading"
->
+<section class="surface-reading py-16 md:py-22" aria-labelledby="about-preview-heading">
 	<div class="container-page space-y-10">
 		<div class="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
 			<div class="space-y-5">
@@ -29,7 +26,9 @@
 					{dict.about.intro}
 				</p>
 
-				<div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 space-y-2.5">
+				<div
+					class="space-y-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5"
+				>
 					<div class="flex flex-wrap items-center gap-2">
 						<span
 							class="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--accent-reading-soft)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--accent-reading)]"

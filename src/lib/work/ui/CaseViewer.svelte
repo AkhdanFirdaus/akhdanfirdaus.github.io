@@ -19,18 +19,15 @@
 
 {#if activeStudy}
 	<div class="space-y-6">
-		<div
-			class="grid gap-3 md:grid-cols-3"
-			role="tablist"
-			aria-label={dict.work.eyebrow}
-		>
+		<div class="grid gap-3 md:grid-cols-3" role="tablist" aria-label={dict.work.eyebrow}>
 			{#each studies as study, idx (study.slug)}
 				<button
 					type="button"
 					role="tab"
 					aria-selected={study.slug === activeStudy.slug}
 					onclick={() => (activeSlug = study.slug)}
-					class="cursor-pointer rounded-xl border p-4 text-left transition-all duration-200 {study.slug === activeStudy.slug
+					class="cursor-pointer rounded-xl border p-4 text-left transition-all duration-200 {study.slug ===
+					activeStudy.slug
 						? 'border-[var(--accent-reading)] bg-[var(--surface-card)] shadow-sm'
 						: 'border-[var(--border-subtle)] bg-[var(--surface-subtle)]/55 hover:border-[var(--border-strong)] hover:bg-[var(--surface-card)]/70'}"
 				>
@@ -119,7 +116,9 @@
 				</div>
 
 				<div class="min-w-0 space-y-3">
-					<div class="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-paper)] p-4">
+					<div
+						class="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-paper)] p-4"
+					>
 						<ArchitectureDiagram
 							nodes={activeStudy.architecture.nodes}
 							edges={activeStudy.architecture.edges}
@@ -129,7 +128,9 @@
 					<p class="text-xs leading-relaxed text-[var(--ink-muted)]">
 						{activeStudy.architecture.caption}
 					</p>
-					<p class="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-subtle)]/70 p-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+					<p
+						class="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-subtle)]/70 p-3 text-xs leading-relaxed text-[var(--ink-secondary)]"
+					>
 						{activeStudy.metricsNote}
 					</p>
 				</div>

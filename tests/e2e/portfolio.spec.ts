@@ -297,12 +297,12 @@ test.describe('Portfolio E2E Verification', () => {
 
 			expect(metrics.nodeCount, `Expected >= 3 nodes on ${route}`).toBeGreaterThanOrEqual(3);
 			for (const gap of metrics.gaps) {
-				expect(gap, `Expected adjacent node gap >= 24px on ${route}, got ${gap.toFixed(1)}px`).toBeGreaterThanOrEqual(24);
+				expect(
+					gap,
+					`Expected adjacent node gap >= 24px on ${route}, got ${gap.toFixed(1)}px`
+				).toBeGreaterThanOrEqual(24);
 			}
-			expect(
-				metrics.overlaps,
-				`Expected zero edge-label/node overlaps on ${route}`
-			).toEqual([]);
+			expect(metrics.overlaps, `Expected zero edge-label/node overlaps on ${route}`).toEqual([]);
 		}
 	});
 
@@ -396,8 +396,108 @@ test.describe('Portfolio E2E Verification', () => {
 		}
 	});
 
+	test('Custom 404 page renders localized UI with status 404 and working navigation links', async ({
+		page
+	}) => {
+		const cases = [
+			{
+				path: '/en/this-page-does-not-exist',
+				lang: 'en',
+				heading: 'This route is not in the system.',
+				navLabel: 'Quick navigation',
+				links: [
+					{ name: /Home/i, expectedPath: '/en' },
+					{ name: /Work/i, expectedPath: '/en/work' },
+					{ name: /Lab/i, expectedPath: '/en/lab' },
+					{ name: /Journal/i, expectedPath: '/en/journal' }
+				]
+			},
+			{
+				path: '/id/halaman-tidak-ada',
+				lang: 'id',
+				heading: 'Rute ini tidak ada dalam sistem.',
+				navLabel: 'Navigasi cepat',
+				links: [
+					{ name: /Beranda/i, expectedPath: '/id' },
+					{ name: /Karya/i, expectedPath: '/id/work' },
+					{ name: /Lab/i, expectedPath: '/id/lab' },
+					{ name: /Jurnal/i, expectedPath: '/id/journal' }
+				]
+			}
+		] as const;
+
+		for (const c of cases) {
+			const response = await page.goto(c.path);
+			expect(response?.status(), `Expected HTTP 404 for ${c.path}`).toBe(404);
+			await expect(page.locator('main')).toContainText('404');
+			await expect(page.getByRole('heading', { level: 1 })).toContainText(c.heading);
+
+			const nav = page.getByRole('navigation', { name: c.navLabel });
+			await expect(nav).toBeVisible();
+
+			for (const link of c.links) {
+				const a = nav.getByRole('link', { name: link.name });
+				await expect(a).toBeVisible();
+				await expect(a).toHaveAttribute('href', link.expectedPath);
+			}
+
+			// Verify clicking one quick nav link (Home) works
+			await nav.getByRole('link', { name: c.links[0].name }).click();
+			await expect(page).toHaveURL(new RegExp(`${c.links[0].expectedPath}/?$`));
+		}
+	});
+
+	test('Brand/SEO assets return 200 and zero external Google Fonts requests are made', async ({
+		page,
+		request
+	}) => {
+		const googleFontRequests: string[] = [];
+		page.on('request', (req) => {
+			const url = req.url();
+			if (url.includes('fonts.googleapis.com') || url.includes('fonts.gstatic.com')) {
+				googleFontRequests.push(url);
+			}
+		});
+
+		await page.goto('/en');
+		await page.waitForLoadState('networkidle');
+
+		const headLinks = await page.evaluate(() => ({
+			favicons: Array.from(document.querySelectorAll('head link[rel="icon"]')).map((el) => ({
+				rel: el.getAttribute('rel'),
+				type: el.getAttribute('type'),
+				href: el.getAttribute('href')
+			})),
+			ogImage: document.querySelector('head meta[property="og:image"]')?.getAttribute('content')
+		}));
+		expect(
+			headLinks.favicons.some((l) => l.href === '/favicon.svg' || l.href?.endsWith('/favicon.svg')),
+			`Expected /favicon.svg icon link, got: ${JSON.stringify(headLinks.favicons)}`
+		).toBe(true);
+		expect(headLinks.ogImage).toMatch(/\/og-image\.png$/);
+
+		const assetPaths = [
+			'/favicon.svg',
+			'/favicon-32x32.png',
+			'/apple-touch-icon.png',
+			'/og-image.png'
+		];
+		for (const assetPath of assetPaths) {
+			const res = await request.get(assetPath);
+			expect(res.status(), `Expected HTTP 200 for ${assetPath}`).toBe(200);
+		}
+
+		expect(
+			googleFontRequests,
+			`Unexpected Google Fonts requests: ${googleFontRequests.join(', ')}`
+		).toEqual([]);
+	});
+
 	test('Capture 3 desktop (1440x900) verification screenshots', async ({ page }, testInfo) => {
-		test.skip(testInfo.project.name !== 'chromium', 'Desktop screenshots captured on chromium only');
+		test.skip(
+			testInfo.project.name !== 'chromium',
+			'Desktop screenshots captured on chromium only'
+		);
 
 		await page.setViewportSize({ width: 1440, height: 900 });
 
@@ -430,6 +530,15 @@ test.describe('Portfolio E2E Verification', () => {
 		await page.waitForTimeout(300);
 		await page.screenshot({
 			path: testInfo.outputPath('work-case-study-iot.png'),
+			fullPage: false
+		});
+
+		// 4. Custom 404 Page (/en/this-page-does-not-exist)
+		await page.goto('/en/this-page-does-not-exist');
+		await page.waitForLoadState('networkidle');
+		await page.waitForTimeout(300);
+		await page.screenshot({
+			path: testInfo.outputPath('custom-404.png'),
 			fullPage: false
 		});
 	});

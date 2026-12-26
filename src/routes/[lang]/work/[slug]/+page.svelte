@@ -73,7 +73,9 @@
 			<h2 id="diagram-heading" class="font-mono-label text-[var(--ink-muted)]">
 				{dict.work.sections.diagram}
 			</h2>
-			<div class="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 md:p-6">
+			<div
+				class="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 md:p-6"
+			>
 				<ArchitectureDiagram
 					nodes={study.architecture.nodes}
 					edges={study.architecture.edges}
@@ -84,7 +86,9 @@
 		</section>
 
 		<div class="grid gap-6 md:grid-cols-2">
-			<section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 space-y-2.5">
+			<section
+				class="space-y-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6"
+			>
 				<h2 class="font-mono-label text-[var(--accent-reading)]">
 					{dict.work.sections.challenge}
 				</h2>
@@ -93,7 +97,9 @@
 				</p>
 			</section>
 
-			<section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 space-y-2.5">
+			<section
+				class="space-y-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6"
+			>
 				<h2 class="font-mono-label text-[var(--accent-reading)]">
 					{dict.work.sections.role}
 				</h2>
@@ -103,14 +109,16 @@
 			</section>
 		</div>
 
-		<section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 md:p-8 space-y-4">
+		<section
+			class="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 md:p-8"
+		>
 			<h2 class="font-mono-label text-[var(--accent-reading)]">
 				{dict.work.sections.approach}
 			</h2>
 			<ul class="space-y-3">
 				{#each study.approach as step, i (i)}
 					<li class="flex gap-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-						<span class="font-mono text-xs font-semibold text-[var(--accent-reading)] pt-0.5">
+						<span class="pt-0.5 font-mono text-xs font-semibold text-[var(--accent-reading)]">
 							0{i + 1}
 						</span>
 						<span>{step}</span>
@@ -119,14 +127,18 @@
 			</ul>
 		</section>
 
-		<section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 md:p-8 space-y-3">
+		<section
+			class="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 md:p-8"
+		>
 			<h2 class="font-mono-label text-[var(--accent-reading)]">
 				{dict.work.sections.outcome}
 			</h2>
 			<p class="text-base leading-relaxed text-[var(--ink-primary)]">
 				{study.outcome}
 			</p>
-			<p class="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-subtle)]/75 p-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+			<p
+				class="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-subtle)]/75 p-3 text-xs leading-relaxed text-[var(--ink-secondary)]"
+			>
 				{study.metricsNote}
 			</p>
 		</section>

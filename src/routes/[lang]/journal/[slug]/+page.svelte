@@ -39,7 +39,8 @@
 				</time>
 				<span class="text-[var(--ink-muted)]" aria-hidden="true">·</span>
 				<span class="font-mono text-[var(--ink-muted)]">
-					{post.readingTimeMinutes} {dict.journal.readingTimeSuffix}
+					{post.readingTimeMinutes}
+					{dict.journal.readingTimeSuffix}
 				</span>
 			</div>
 
@@ -69,7 +70,9 @@
 					{#if section.bullets && section.bullets.length > 0}
 						<ul class="space-y-2.5 pl-1">
 							{#each section.bullets as item, bIdx (bIdx)}
-								<li class="flex gap-3 text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base">
+								<li
+									class="flex gap-3 text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base"
+								>
 									<span
 										class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-reading)]"
 										aria-hidden="true"
@@ -91,7 +94,9 @@
 			{/each}
 		</div>
 
-		<footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6">
+		<footer
+			class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6"
+		>
 			<div class="flex flex-wrap gap-1.5">
 				{#each post.tags as tag (tag)}
 					<span

@@ -1,0 +1,10 @@
+node_modules
+build
+.svelte-kit
+dist
+test-results
+playwright-report
+coverage
+bun.lock
+*.pdf
+*.md

@@ -47,7 +47,7 @@ export const staticArticles: Article[] = [
 				},
 				paragraphs: {
 					en: [
-						"Across production work since 2019 and leading our team at BTEKLabs, I keep coming back to the same three practical habits that prevent avoidable incidents."
+						'Across production work since 2019 and leading our team at BTEKLabs, I keep coming back to the same three practical habits that prevent avoidable incidents.'
 					],
 					id: [
 						'Dari berbagai sistem produksi sejak 2019 dan memimpin tim di BTEKLabs, saya selalu kembali ke tiga kebiasaan praktis yang sama untuk mencegah insiden yang sebenarnya bisa dihindari.'
@@ -136,7 +136,7 @@ export const staticArticles: Article[] = [
 					]
 				},
 				callout: {
-					en: "This post is a high-level public summary of my thesis. I plan to pursue formal publication steps as follow-up research work.",
+					en: 'This post is a high-level public summary of my thesis. I plan to pursue formal publication steps as follow-up research work.',
 					id: 'Tulisan ini adalah ringkasan publik tingkat tinggi dari tesis saya. Saya berencana melanjutkan langkah publikasi formal sebagai tindak lanjut riset.'
 				}
 			}

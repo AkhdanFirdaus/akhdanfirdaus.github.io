@@ -34,7 +34,9 @@
 					class="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 shadow-xs"
 				>
 					<div class="space-y-2">
-						<p class="font-mono text-3xl font-semibold tracking-tight text-[var(--accent-reading)] md:text-4xl">
+						<p
+							class="font-mono text-3xl font-semibold tracking-tight text-[var(--accent-reading)] md:text-4xl"
+						>
 							{metric.value}
 						</p>
 						<h3 class="text-sm font-semibold text-[var(--ink-primary)]">

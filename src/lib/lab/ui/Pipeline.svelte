@@ -91,7 +91,9 @@
 			<li
 				data-stage-id={stage.id}
 				data-stage-state={stageStates[index] ?? 'pending'}
-				class="relative flex flex-col justify-between rounded-xl border p-4 transition-all duration-300 {cardClasses(stageStates[index] ?? 'pending')}"
+				class="relative flex flex-col justify-between rounded-xl border p-4 transition-all duration-300 {cardClasses(
+					stageStates[index] ?? 'pending'
+				)}"
 			>
 				<div class="space-y-2.5">
 					<div class="flex items-center justify-between gap-2">
@@ -99,7 +101,9 @@
 							0{index + 1}
 						</span>
 						<span
-							class="inline-flex items-center gap-1 font-mono text-[11px] font-medium {badgeClasses(stageStates[index] ?? 'pending')}"
+							class="inline-flex items-center gap-1 font-mono text-[11px] font-medium {badgeClasses(
+								stageStates[index] ?? 'pending'
+							)}"
 						>
 							{#if (stageStates[index] ?? 'pending') === 'passed'}
 								<svg

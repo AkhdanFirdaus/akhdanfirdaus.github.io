@@ -13,16 +13,14 @@
 	}
 </script>
 
-<SeoHead
-	{lang}
-	title={dict.cv.title}
-	description={dict.cv.subtitle}
-/>
+<SeoHead {lang} title={dict.cv.title} description={dict.cv.subtitle} />
 
 <section class="surface-reading py-10 md:py-16">
 	<div class="container-page max-w-4xl space-y-6">
 		<!-- Toolbar (hidden when printing) -->
-		<div class="no-print flex flex-col gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 sm:flex-row sm:items-center sm:justify-between">
+		<div
+			class="no-print flex flex-col gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 sm:flex-row sm:items-center sm:justify-between"
+		>
 			<div class="space-y-1">
 				<a
 					href={localizePath(lang, 'about')}
@@ -72,8 +70,10 @@
 		</div>
 
 		<!-- Printable A4 Sheet -->
-		<article class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 shadow-sm md:p-10 print:rounded-none print:border-0 print:p-0 print:shadow-none">
-			<header class="border-b border-[var(--border-subtle)] pb-5 print-avoid-break">
+		<article
+			class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 shadow-sm md:p-10 print:rounded-none print:border-0 print:p-0 print:shadow-none"
+		>
+			<header class="print-avoid-break border-b border-[var(--border-subtle)] pb-5">
 				<div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
 					<div class="space-y-1">
 						<h1 class="text-2xl font-semibold tracking-tight text-[var(--ink-primary)] md:text-3xl">
@@ -87,7 +87,10 @@
 					<div class="space-y-0.5 text-xs text-[var(--ink-secondary)] sm:text-right">
 						<p>{profile.contact.location[lang]}</p>
 						<p>
-							<a href={`mailto:${profile.contact.email}`} class="underline-offset-2 hover:underline">
+							<a
+								href={`mailto:${profile.contact.email}`}
+								class="underline-offset-2 hover:underline"
+							>
 								{profile.contact.email}
 							</a>
 						</p>
@@ -97,18 +100,20 @@
 			</header>
 
 			<div class="mt-6 space-y-6">
-				<section class="space-y-2 print-avoid-break">
+				<section class="print-avoid-break space-y-2">
 					<h2 class="font-mono-label text-[var(--accent-reading)]">{dict.cv.sections.summary}</h2>
 					<p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
 						{profile.shortBio[lang]}
 					</p>
 				</section>
 
-				<section class="space-y-3 print-avoid-break">
+				<section class="print-avoid-break space-y-3">
 					<h2 class="font-mono-label text-[var(--accent-reading)]">{dict.cv.sections.impact}</h2>
 					<div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
 						{#each profile.impactMetrics as metric (metric.id)}
-							<div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-paper)] p-3">
+							<div
+								class="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-paper)] p-3"
+							>
 								<p class="font-mono text-lg font-semibold text-[var(--accent-reading)]">
 									{metric.value}
 								</p>
@@ -120,10 +125,14 @@
 				</section>
 
 				<section class="space-y-4">
-					<h2 class="font-mono-label text-[var(--accent-reading)]">{dict.cv.sections.experience}</h2>
+					<h2 class="font-mono-label text-[var(--accent-reading)]">
+						{dict.cv.sections.experience}
+					</h2>
 					<div class="space-y-4">
 						{#each profile.experience as role (role.id)}
-							<div class="print-avoid-break space-y-1 border-b border-[var(--border-subtle)] pb-4 last:border-b-0 last:pb-0">
+							<div
+								class="print-avoid-break space-y-1 border-b border-[var(--border-subtle)] pb-4 last:border-b-0 last:pb-0"
+							>
 								<div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
 									<h3 class="text-sm font-semibold text-[var(--ink-primary)]">
 										{role.role[lang]}
@@ -133,7 +142,9 @@
 								<p class="text-xs font-medium text-[var(--ink-secondary)]">
 									{role.organization[lang]} · {role.location[lang]}
 								</p>
-								<ul class="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--ink-secondary)]">
+								<ul
+									class="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--ink-secondary)]"
+								>
 									{#each role.highlights[lang] as bullet, i (i)}
 										<li>{bullet}</li>
 									{/each}
@@ -143,7 +154,7 @@
 					</div>
 				</section>
 
-				<section class="space-y-3 print-avoid-break">
+				<section class="print-avoid-break space-y-3">
 					<h2 class="font-mono-label text-[var(--accent-reading)]">{dict.cv.sections.education}</h2>
 					<div class="space-y-3">
 						{#each profile.education as edu (edu.id)}
@@ -155,20 +166,23 @@
 									<span class="font-mono text-xs text-[var(--ink-muted)]">{edu.period[lang]}</span>
 								</div>
 								<p class="text-xs text-[var(--ink-secondary)]">
-									{edu.focus[lang]}{#if edu.gpa} · GPA {edu.gpa}{/if}
+									{edu.focus[lang]}{#if edu.gpa}
+										· GPA {edu.gpa}{/if}
 								</p>
 							</div>
 						{/each}
 					</div>
 				</section>
 
-				<section class="space-y-3 print-avoid-break">
+				<section class="print-avoid-break space-y-3">
 					<h2 class="font-mono-label text-[var(--accent-reading)]">
 						{dict.about.sections.leadership}
 					</h2>
 					<div class="grid gap-3 sm:grid-cols-2">
 						{#each profile.organizations as org (org.id)}
-							<div class="space-y-0.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-paper)] p-3">
+							<div
+								class="space-y-0.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-paper)] p-3"
+							>
 								<div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
 									<h3 class="text-xs font-semibold text-[var(--ink-primary)]">
 										{org.role[lang]}
@@ -188,7 +202,7 @@
 					</div>
 				</section>
 
-				<section class="space-y-3 print-avoid-break">
+				<section class="print-avoid-break space-y-3">
 					<h2 class="font-mono-label text-[var(--accent-reading)]">
 						{lang === 'id' ? 'Penghargaan & Pencapaian' : 'Achievements & Honors'}
 					</h2>
@@ -196,7 +210,10 @@
 						{#each profile.achievements as achievement (achievement.id)}
 							<li class="space-y-0.5 text-xs">
 								<p class="font-semibold text-[var(--ink-primary)]">
-									{achievement.title[lang]} <span class="font-mono text-[10px] font-normal text-[var(--ink-muted)]">({achievement.year})</span>
+									{achievement.title[lang]}
+									<span class="font-mono text-[10px] font-normal text-[var(--ink-muted)]">
+										({achievement.year})
+									</span>
 								</p>
 								<p class="text-[11px] text-[var(--ink-secondary)]">{achievement.detail[lang]}</p>
 							</li>
@@ -204,7 +221,7 @@
 					</ul>
 				</section>
 
-				<section class="space-y-2 print-avoid-break">
+				<section class="print-avoid-break space-y-2">
 					<h2 class="font-mono-label text-[var(--accent-reading)]">{dict.cv.sections.research}</h2>
 					<p class="text-sm font-semibold text-[var(--ink-primary)]">
 						{profile.researchSummary.title[lang]} ({profile.researchSummary.institution})
@@ -214,7 +231,7 @@
 					</p>
 				</section>
 
-				<section class="space-y-3 print-avoid-break">
+				<section class="print-avoid-break space-y-3">
 					<h2 class="font-mono-label text-[var(--accent-reading)]">{dict.cv.sections.skills}</h2>
 					<div class="grid gap-3 sm:grid-cols-2">
 						{#each profile.skillGroups as group (group.id)}
@@ -228,7 +245,7 @@
 					</div>
 				</section>
 
-				<section class="space-y-2 border-t border-[var(--border-subtle)] pt-4 print-avoid-break">
+				<section class="print-avoid-break space-y-2 border-t border-[var(--border-subtle)] pt-4">
 					<p class="text-[11px] text-[var(--ink-muted)]">
 						{dict.footer.privacyNote}
 					</p>

@@ -1,9 +1,6 @@
 import type { Locale } from '$lib/shared';
 import { StaticCaseRepository } from './adapters/static-case-repository';
-import {
-	validateCaseStudies,
-	type CaseStudyLocalized
-} from './entities/case-study';
+import { validateCaseStudies, type CaseStudyLocalized } from './entities/case-study';
 import { getCaseStudyWithRepo } from './use-cases/get-case-study';
 import { listCaseSlugsWithRepo, listCaseStudiesWithRepo } from './use-cases/list-case-studies';
 

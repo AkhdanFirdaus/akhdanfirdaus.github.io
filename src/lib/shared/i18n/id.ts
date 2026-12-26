@@ -40,11 +40,13 @@ export const id = {
 		layers: {
 			platform: {
 				name: 'Platform',
-				caption: 'API tangguh, pipeline event, dan infrastruktur teramati yang dirancang untuk uptime.'
+				caption:
+					'API tangguh, pipeline event, dan infrastruktur teramati yang dirancang untuk uptime.'
 			},
 			security: {
 				name: 'Keamanan',
-				caption: 'Pemeriksaan otomatis, batas privasi, dan gerbang security-by-design sebelum rilis.'
+				caption:
+					'Pemeriksaan otomatis, batas privasi, dan gerbang security-by-design sebelum rilis.'
 			},
 			workflow: {
 				name: 'Alur Kerja',
@@ -167,7 +169,8 @@ export const id = {
 			research: 'Riset',
 			contact: 'Kontak'
 		},
-		printNote: 'Gunakan dialog cetak browser lalu pilih "Simpan sebagai PDF" dengan ukuran kertas A4.'
+		printNote:
+			'Gunakan dialog cetak browser lalu pilih "Simpan sebagai PDF" dengan ukuran kertas A4.'
 	},
 	journal: {
 		eyebrow: 'Nodes & Narratives',
@@ -196,7 +199,8 @@ export const id = {
 		locationLabel: 'Berbasis di Indonesia · Ramah remote'
 	},
 	footer: {
-		tagline: 'Co-Founder & COO · Software Engineer. Saya membangun sistem yang aman dan andal agar pekerjaan lebih sederhana.',
+		tagline:
+			'Co-Founder & COO · Software Engineer. Saya membangun sistem yang aman dan andal agar pekerjaan lebih sederhana.',
 		navigationHeading: 'Jelajahi',
 		connectHeading: 'Terhubung',
 		readingThemeLabel: 'Permukaan baca',

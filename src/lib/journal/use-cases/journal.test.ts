@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { StaticArticleRepository, staticArticles } from '../adapters/static-article-repository';
-import {
-	FORBIDDEN_ARTICLE_TERMS,
-	validateArticles,
-	type Article
-} from '../entities/article';
+import { FORBIDDEN_ARTICLE_TERMS, validateArticles, type Article } from '../entities/article';
 import type { ArticleRepository } from '../repositories/article-repository';
 import { getArticleWithRepo } from './get-article';
 import { listArticleSlugsWithRepo, listArticlesWithRepo } from './list-articles';

@@ -2,7 +2,7 @@
 
 Dokumentasi proyek untuk pengembangan ulang website personal branding Akhdan Musyaffa Firdaus. Dokumen ini menjadi titik masuk untuk memahami konteks, arah yang dipilih, hasil pembahasan, rekomendasi teknis, dan tahapan implementasi.
 
-**Status proyek:** Perencanaan dan konfirmasi pra-implementasi selesai; siap masuk tahap implementasi di repositori `personal-portfolio` sebelum deployment ke `akhdanfirdaus.github.io`.
+**Status proyek:** MVP selesai dibangun di `personal-portfolio`; saat ini menyelesaikan **Fase 1: Launch Readiness & Production Hardening** sebelum deployment ke `AkhdanFirdaus/akhdanfirdaus.github.io` (branch `main`).
 
 **Arah pilihan:** Systems in Motion × Interactive Engineering Lab.
 
@@ -148,18 +148,21 @@ Rekomendasi ini diperbarui mengikuti minat Akhdan untuk mengeksplorasi Svelte. S
 
 Urutan rujukan saat ada perbedaan data adalah konfirmasi langsung Akhdan yang terakhir, hasil crosscheck resume, bukti kontribusi GitHub, dan profil historis. Untuk desain dan teknologi, catat perubahan keputusan pada decision log dan perbarui dokumen spesifik terkait.
 
-## 7. Tahapan implementasi berikutnya
+## 7. Tahapan implementasi & roadmap
 
-| Tahap | Hasil yang dituju |
-| --- | --- |
-| Desain dan content finalization | Headline, struktur, scope MVP, copy kasus, foto, serta izin penggunaan asset yang disepakati. |
-| Foundation | SvelteKit project, TypeScript, token visual, layout, routes, metadata, validated content registry dan fallback hero. |
-| 3D proof of concept | Model arsitektur yang mempunyai layer selection dan assembly, uji GPU serta mobile/fallback. |
-| Engineering Lab | Tiga eksperimen deterministik, pengujian state dan alur antarhalaman. |
-| Content & motion integration | Case studies terkurasi, Journal, profil, animasi GSAP, responsive dan accessibility checks. |
-| Performance & QA | Lighthouse/field measurement plan, output build dan budget, keyboard/reduced motion, browser dan mobile testing. |
-| Deployment | GitHub Actions, domain yang dipilih, metadata final, validasi URL lama dan website publik. |
+### Milestone MVP (Selesai)
 
-Target Core Web Vitals yang direkomendasikan: LCP ≤ 2,5 detik, INP ≤ 200 ms, CLS ≤ 0,1 pada persentil ke-75. Target ini akan diperiksa melalui implementasi dan pengukuran.
+- **Foundation & bilingual routing:** SvelteKit 3 + Svelte 5 + TypeScript 6 (`@sveltejs/adapter-static`), design tokens hybrid, full bilingual (`/en` & `/id`), serta root `/` browser-language redirect.
+- **3D Living System & fallback:** Scene arsitektur berlapis (Platform, Security, Workflow) dengan Threlte 8 / Three.js, layer selection, assemble/expand, serta fallback 2.5D/HTML untuk reduced-motion atau WebGL terbatas.
+- **Interactive Engineering Lab:** Tiga skenario deterministik (`Ship a release`, `Connect devices`, `Automate a competition`) dengan state lokal dan data sintetis.
+- **Content & halaman utama:** Home, Work + 3 studi kasus anonim dengan diagram konseptual, About, printable CV (`/[lang]/cv`), Journal (*Nodes & Narratives* dengan post awal EN/ID), dan Contact.
 
-Dokumentasi ini melanjutkan perencanaan berdasarkan pilihan kreatif yang dinyatakan Akhdan, dengan rekomendasi teknis dan rincian produksi masih terbuka untuk keputusan selanjutnya.
+### Roadmap pasca-MVP
+
+| Fase | Fokus | Hasil yang dituju |
+| --- | --- | --- |
+| **Fase 1** *(saat ini)* | Launch Readiness & Production Hardening | Custom 404 (`+error.svelte`), Favicon (SVG + PNG) & static OG Image (1200×630), self-hosted fonts (`@fontsource`), ESLint + Prettier di CI, full Playwright E2E + bundle/Lighthouse audit, dan deploy ke `AkhdanFirdaus/akhdanfirdaus.github.io` (branch `main`). |
+| **Fase 2** *(pasca-launch)* | Content & Authoring Upgrade | Migrasi Journal & Case Studies ke Markdown/mdsvex, kurasi & migrasi artikel terpilih dari arsip Astro Cactus, serta pengayaan metrik terukur per studi kasus. |
+| **Fase 3** *(pasca-launch)* | Flagship Evolusi | Route `/explore` (3D spatial world), AI Portfolio Guide / guided chooser, dan eksplorasi visual 3D lanjutan. |
+
+Target Core Web Vitals: LCP ≤ 2,5 detik, INP ≤ 200 ms, CLS ≤ 0,1 pada persentil ke-75.

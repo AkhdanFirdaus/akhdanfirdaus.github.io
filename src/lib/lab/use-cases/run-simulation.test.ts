@@ -46,7 +46,11 @@ describe('lab bounded context simulation', () => {
 			expect(scenario.stages).toHaveLength(5);
 			const passCondition = scenario.conditions.find((c) => c.outcome === 'pass')!;
 
-			const initial = createInitialSimulationStateWithRepo(staticRepo, scenario.id, passCondition.id);
+			const initial = createInitialSimulationStateWithRepo(
+				staticRepo,
+				scenario.id,
+				passCondition.id
+			);
 			expect(initial.status).toBe('idle');
 			expect(initial.didFallbackScenario).toBe(false);
 

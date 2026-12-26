@@ -64,7 +64,9 @@
 		<div class="space-y-1.5">
 			<div class="flex flex-wrap items-center gap-2.5">
 				<span class="font-mono-label text-[var(--ink-on-dark-muted)]">{resultHeading}</span>
-				<span class="inline-flex items-center gap-1.5 font-mono text-xs font-medium {statusTextColor}">
+				<span
+					class="inline-flex items-center gap-1.5 font-mono text-xs font-medium {statusTextColor}"
+				>
 					{#if status === 'passed'}
 						<svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 							<circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5" />

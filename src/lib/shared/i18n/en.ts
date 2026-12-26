@@ -38,11 +38,13 @@ export const en = {
 		layers: {
 			platform: {
 				name: 'Platform',
-				caption: 'Resilient APIs, event pipelines, and observable infrastructure designed for uptime.'
+				caption:
+					'Resilient APIs, event pipelines, and observable infrastructure designed for uptime.'
 			},
 			security: {
 				name: 'Security',
-				caption: 'Automated checks, privacy boundaries, and security-by-design gates before release.'
+				caption:
+					'Automated checks, privacy boundaries, and security-by-design gates before release.'
 			},
 			workflow: {
 				name: 'Workflow',
@@ -152,7 +154,8 @@ export const en = {
 	cv: {
 		eyebrow: 'Curriculum Vitae',
 		title: 'Public CV',
-		subtitle: 'My updated public summary, aligned with graduating from ITB (Oct 2026). Client project names stay anonymized.',
+		subtitle:
+			'My updated public summary, aligned with graduating from ITB (Oct 2026). Client project names stay anonymized.',
 		printButton: 'Print / Save as PDF',
 		backToAbout: 'Back to About',
 		sections: {
@@ -193,7 +196,8 @@ export const en = {
 		locationLabel: 'Based in Indonesia · Remote friendly'
 	},
 	footer: {
-		tagline: 'Co-Founder & COO · Software Engineer. I build secure, reliable systems that make work simpler.',
+		tagline:
+			'Co-Founder & COO · Software Engineer. I build secure, reliable systems that make work simpler.',
 		navigationHeading: 'Explore',
 		connectHeading: 'Connect',
 		readingThemeLabel: 'Reading surface',

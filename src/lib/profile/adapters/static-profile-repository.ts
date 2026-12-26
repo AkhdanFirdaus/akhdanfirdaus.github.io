@@ -522,7 +522,14 @@ export const staticProfileData: PublicProfile = {
 				en: 'Platform & Delivery',
 				id: 'Platform & Pengiriman'
 			},
-			items: ['Docker', 'CI/CD Pipelines', 'Linux Server Ops', 'Cloud Infrastructure', 'Observability', 'GitOps Practices']
+			items: [
+				'Docker',
+				'CI/CD Pipelines',
+				'Linux Server Ops',
+				'Cloud Infrastructure',
+				'Observability',
+				'GitOps Practices'
+			]
 		},
 		{
 			id: 'security-research',
@@ -530,7 +537,14 @@ export const staticProfileData: PublicProfile = {
 				en: 'Security & Governance',
 				id: 'Keamanan & Tata Kelola'
 			},
-			items: ['Automated Security Scanning', 'Privacy Engineering', 'Sensor Payload Encryption', 'DPoS Consensus Analysis', 'Mutation Testing', 'Risk Mitigation']
+			items: [
+				'Automated Security Scanning',
+				'Privacy Engineering',
+				'Sensor Payload Encryption',
+				'DPoS Consensus Analysis',
+				'Mutation Testing',
+				'Risk Mitigation'
+			]
 		},
 		{
 			id: 'data-iot',
@@ -538,7 +552,14 @@ export const staticProfileData: PublicProfile = {
 				en: 'Data & Real-Time IoT',
 				id: 'Data & IoT Real-Time'
 			},
-			items: ['MQTT', 'Redis', 'InfluxDB', 'PostgreSQL', 'Time-Series Analytics', 'ERP & Warehouse Workflows']
+			items: [
+				'MQTT',
+				'Redis',
+				'InfluxDB',
+				'PostgreSQL',
+				'Time-Series Analytics',
+				'ERP & Warehouse Workflows'
+			]
 		},
 		{
 			id: 'application-engineering',

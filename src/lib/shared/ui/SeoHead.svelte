@@ -22,6 +22,7 @@
 
 	let pathname = $derived(page.url.pathname || `/${lang}`);
 	let canonicalUrl = $derived(`${SITE_URL}${pathname}`);
+	let ogImageUrl = `${SITE_URL}/og-image.png`;
 	let enUrl = $derived(`${SITE_URL}${switchLocalePath(pathname, 'en')}`);
 	let idUrl = $derived(`${SITE_URL}${switchLocalePath(pathname, 'id')}`);
 </script>
@@ -41,7 +42,12 @@
 	<meta property="og:description" content={pageDescription} />
 	<meta property="og:url" content={canonicalUrl} />
 	<meta property="og:locale" content={dict.meta.ogLocale} />
+	<meta property="og:image" content={ogImageUrl} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={pageTitle} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={pageTitle} />
 	<meta name="twitter:description" content={pageDescription} />
+	<meta name="twitter:image" content={ogImageUrl} />
 </svelte:head>

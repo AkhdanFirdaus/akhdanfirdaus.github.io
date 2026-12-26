@@ -25,7 +25,9 @@
 					<p class="font-mono text-sm text-[var(--ink-on-dark-muted)]">
 						{profile.fullName}
 					</p>
-					<h1 class="text-4xl font-semibold tracking-tight text-[var(--ink-on-dark)] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
+					<h1
+						class="text-4xl font-semibold tracking-tight text-[var(--ink-on-dark)] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]"
+					>
 						{dict.hero.headline}
 					</h1>
 				</div>
@@ -76,7 +78,7 @@
 				</div>
 			</div>
 
-			<div class="min-w-0 w-full">
+			<div class="w-full min-w-0">
 				<SystemExperience {lang} />
 			</div>
 		</div>

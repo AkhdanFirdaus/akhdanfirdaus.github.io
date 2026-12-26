@@ -28,7 +28,9 @@
 
 				<!-- Reading Surface Toggle in Footer -->
 				<div class="mt-5 flex items-center gap-3">
-					<span class="font-mono text-[0.7rem] tracking-wider text-[var(--ink-on-dark-muted)] uppercase">
+					<span
+						class="font-mono text-[0.7rem] tracking-wider text-[var(--ink-on-dark-muted)] uppercase"
+					>
 						{dict.footer.readingThemeLabel}
 					</span>
 					<div
@@ -38,7 +40,7 @@
 							type="button"
 							onclick={() => readingTheme.set('light')}
 							class="cursor-pointer rounded-full px-2.5 py-1 transition-colors {!readingTheme.isDark
-								? 'bg-[var(--accent-mint)] text-[var(--bg-graphite)] font-medium'
+								? 'bg-[var(--accent-mint)] font-medium text-[var(--bg-graphite)]'
 								: 'text-[var(--ink-on-dark-muted)] hover:text-[var(--ink-on-dark)]'}"
 						>
 							{dict.footer.lightMode}
@@ -47,7 +49,7 @@
 							type="button"
 							onclick={() => readingTheme.set('dark')}
 							class="cursor-pointer rounded-full px-2.5 py-1 transition-colors {readingTheme.isDark
-								? 'bg-[var(--accent-mint)] text-[var(--bg-graphite)] font-medium'
+								? 'bg-[var(--accent-mint)] font-medium text-[var(--bg-graphite)]'
 								: 'text-[var(--ink-on-dark-muted)] hover:text-[var(--ink-on-dark)]'}"
 						>
 							{dict.footer.darkMode}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#142C28" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#8CE1BC" stroke-opacity="0.24" stroke-width="1.5" />
+  <line x1="12" y1="24" x2="12" y2="41" stroke="#8CE1BC" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="52" y1="24" x2="52" y2="41" stroke="#8CE1BC" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="32" y1="34" x2="32" y2="51" stroke="#8CE1BC" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" />
+  <polygon points="32,31 52,41 32,51 12,41" fill="#00685B" stroke="#8CE1BC" stroke-opacity="0.6" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="32,22.5 52,32.5 32,42.5 12,32.5" fill="#1B3833" stroke="#8CE1BC" stroke-width="1.75" stroke-linejoin="round" />
+  <polygon points="32,14 52,24 32,34 12,24" fill="#8CE1BC" stroke="#EDF2EE" stroke-opacity="0.35" stroke-width="1" stroke-linejoin="round" />
+  <polygon points="32,19 41.5,24 32,29 22.5,24" fill="#142C28" fill-opacity="0.24" />
+  <circle cx="32" cy="24" r="3" fill="#142C28" />
+  <circle cx="32" cy="24" r="1.6" fill="#CD955C" />
+</svg>

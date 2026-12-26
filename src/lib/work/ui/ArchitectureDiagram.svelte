@@ -108,9 +108,7 @@
 				const goingRight = target.cx >= source.cx;
 				const startX = goingRight ? source.x + NODE_W : source.x;
 				const startY = source.cy;
-				const endX = goingRight
-					? target.x - ARROW_OFFSET
-					: target.x + NODE_W + ARROW_OFFSET;
+				const endX = goingRight ? target.x - ARROW_OFFSET : target.x + NODE_W + ARROW_OFFSET;
 				const endY = target.cy;
 				const ctrlOffset = Math.max(24, Math.abs(endX - startX) * 0.45);
 				const c1x = goingRight ? startX + ctrlOffset : startX - ctrlOffset;
@@ -134,7 +132,10 @@
 	const labeledEdges = $derived(mappedEdges.filter((edge) => edge.label.length > 0));
 
 	const uid = $derived(
-		`arch-diagram-${nodes.map((n) => n.id).join('-').replace(/[^a-zA-Z0-9-]/g, '')}`
+		`arch-diagram-${nodes
+			.map((n) => n.id)
+			.join('-')
+			.replace(/[^a-zA-Z0-9-]/g, '')}`
 	);
 
 	function wrapLines(text: string, maxChars: number): string[] {
@@ -182,12 +183,7 @@
 			</desc>
 
 			<defs>
-				<pattern
-					id={`${uid}-grid`}
-					width="32"
-					height="32"
-					patternUnits="userSpaceOnUse"
-				>
+				<pattern id={`${uid}-grid`} width="32" height="32" patternUnits="userSpaceOnUse">
 					<path
 						d="M 32 0 L 0 0 0 32"
 						fill="none"
@@ -293,12 +289,7 @@
 							stroke="var(--border-strong)"
 							stroke-width="1"
 						/>
-						<text
-							x={edge.midX}
-							y={edge.midY + 3.5}
-							text-anchor="middle"
-							class="arch-edge-label"
-						>
+						<text x={edge.midX} y={edge.midY + 3.5} text-anchor="middle" class="arch-edge-label">
 							{edge.label}
 						</text>
 					</g>

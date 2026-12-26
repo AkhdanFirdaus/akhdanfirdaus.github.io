@@ -17,7 +17,10 @@ export interface ArchitectureController {
 	getState(): ArchitectureState;
 	select(layerId: string): ArchitectureState;
 	toggleExpanded(): ArchitectureState;
-	navigateByKey(currentIndex: number, key: string): {
+	navigateByKey(
+		currentIndex: number,
+		key: string
+	): {
 		state: ArchitectureState;
 		nextLayerId: LayerId | null;
 	};

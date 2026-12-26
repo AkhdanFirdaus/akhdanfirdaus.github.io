@@ -48,10 +48,7 @@ export interface SimulationState {
 	didFallbackScenario: boolean;
 }
 
-export function getActiveCondition(
-	scenario: LabScenario,
-	conditionId?: string
-): ScenarioCondition {
+export function getActiveCondition(scenario: LabScenario, conditionId?: string): ScenarioCondition {
 	return scenario.conditions.find((item) => item.id === conditionId) ?? scenario.conditions[0];
 }
 

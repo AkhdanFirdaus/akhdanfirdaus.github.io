@@ -126,7 +126,11 @@
 			{/if}
 		</div>
 
-		<ScenarioSelector {lang} activeScenarioId={simState.scenarioId} onSelect={handleSelectScenario} />
+		<ScenarioSelector
+			{lang}
+			activeScenarioId={simState.scenarioId}
+			onSelect={handleSelectScenario}
+		/>
 
 		<div class="space-y-1">
 			<h3 class="text-xl font-semibold tracking-tight text-[var(--ink-on-dark)]">
@@ -152,7 +156,8 @@
 				<div class="flex flex-wrap gap-2.5">
 					{#each scenario.conditions as cond (cond.id)}
 						<label
-							class="inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 text-sm transition-colors {cond.id === activeCondition.id
+							class="inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 text-sm transition-colors {cond.id ===
+							activeCondition.id
 								? cond.outcome === 'blocked'
 									? 'border-[var(--accent-coral)] bg-[var(--accent-coral-soft)] text-[var(--ink-on-dark)]'
 									: 'border-[var(--accent-mint)] bg-[var(--accent-mint-soft)] text-[var(--ink-on-dark)]'

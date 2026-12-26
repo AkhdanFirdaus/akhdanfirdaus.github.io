@@ -9,11 +9,7 @@
 	const profile = getPublicProfile();
 </script>
 
-<SeoHead
-	{lang}
-	title={dict.about.eyebrow}
-	description={profile.shortBio[lang]}
-/>
+<SeoHead {lang} title={dict.about.eyebrow} description={profile.shortBio[lang]} />
 
 <article class="surface-reading py-14 md:py-20">
 	<div class="container-page max-w-5xl space-y-14">
@@ -61,7 +57,7 @@
 			<div class="space-y-4">
 				{#each profile.experience as role (role.id)}
 					<div
-						class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 space-y-3"
+						class="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6"
 					>
 						<div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
 							<h3 class="text-lg font-semibold text-[var(--ink-primary)]">
@@ -80,7 +76,10 @@
 						<ul class="space-y-1.5 pt-1">
 							{#each role.highlights[lang] as bullet, i (i)}
 								<li class="flex gap-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-									<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-reading)]" aria-hidden="true"></span>
+									<span
+										class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-reading)]"
+										aria-hidden="true"
+									></span>
 									<span>{bullet}</span>
 								</li>
 							{/each}
@@ -94,7 +93,9 @@
 			<h2 id="about-research" class="font-mono-label text-[var(--accent-reading)]">
 				{dict.about.sections.research}
 			</h2>
-			<div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 md:p-8 space-y-4">
+			<div
+				class="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 md:p-8"
+			>
 				<div class="flex flex-wrap items-center gap-2.5">
 					<span
 						class="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--accent-reading-soft)] px-3 py-1 font-mono text-[11px] font-medium text-[var(--accent-reading)]"
@@ -114,7 +115,10 @@
 				<ul class="space-y-1.5">
 					{#each profile.researchSummary.focusAreas[lang] as area, i (i)}
 						<li class="flex gap-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-							<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-reading)]" aria-hidden="true"></span>
+							<span
+								class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-reading)]"
+								aria-hidden="true"
+							></span>
 							<span>{area}</span>
 						</li>
 					{/each}
@@ -129,7 +133,9 @@
 			</h2>
 			<div class="grid gap-4 md:grid-cols-3">
 				{#each profile.education as edu (edu.id)}
-					<div class="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 space-y-3">
+					<div
+						class="flex flex-col justify-between space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5"
+					>
 						<div class="space-y-2">
 							<p class="font-mono text-[11px] text-[var(--accent-reading)]">
 								{edu.period[lang]}
@@ -143,7 +149,9 @@
 							</p>
 						</div>
 						{#if edu.gpa}
-							<p class="border-t border-[var(--border-subtle)] pt-3 font-mono text-xs text-[var(--ink-secondary)]">
+							<p
+								class="border-t border-[var(--border-subtle)] pt-3 font-mono text-xs text-[var(--ink-secondary)]"
+							>
 								GPA: {edu.gpa}
 							</p>
 						{/if}
@@ -158,7 +166,9 @@
 			</h2>
 			<div class="grid gap-4 md:grid-cols-2">
 				{#each profile.organizations as org (org.id)}
-					<div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 space-y-1.5">
+					<div
+						class="space-y-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5"
+					>
 						<div class="flex items-baseline justify-between gap-2">
 							<h3 class="text-sm font-semibold text-[var(--ink-primary)]">
 								{org.role[lang]}

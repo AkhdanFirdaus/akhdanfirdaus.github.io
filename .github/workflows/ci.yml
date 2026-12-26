@@ -21,6 +21,12 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Lint
+        run: bun run lint
+
+      - name: Format check
+        run: bun run format:check
+
       - name: Type & Svelte check
         run: bun run check
 
@@ -29,6 +35,15 @@ jobs:
 
       - name: Build static site
         run: bun run build
+
+      - name: Report chunk sizes (gzipped)
+        run: |
+          echo "### Gzipped JS/CSS chunks (build/_app/immutable/chunks)"
+          find build/_app/immutable/chunks -type f \( -name '*.js' -o -name '*.css' \) | sort | while read -r file; do
+            raw=$(wc -c < "$file")
+            gz=$(gzip -9 -c "$file" | wc -c)
+            printf '%s  raw=%d B  gzip=%d B (%.1f KiB)\n' "$file" "$raw" "$gz" "$(awk "BEGIN { printf \"%.1f\", $gz / 1024 }")"
+          done
 
       - name: Install Playwright Chromium
         run: bunx playwright install --with-deps chromium
