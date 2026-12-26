@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -36,17 +36,5 @@ jobs:
       - name: Build static site
         run: bun run build
 
-      - name: Report chunk sizes (gzipped)
-        run: |
-          echo "### Gzipped JS/CSS chunks (build/_app/immutable/chunks)"
-          find build/_app/immutable/chunks -type f \( -name '*.js' -o -name '*.css' \) | sort | while read -r file; do
-            raw=$(wc -c < "$file")
-            gz=$(gzip -9 -c "$file" | wc -c)
-            printf '%s  raw=%d B  gzip=%d B (%.1f KiB)\n' "$file" "$raw" "$gz" "$(awk "BEGIN { printf \"%.1f\", $gz / 1024 }")"
-          done
-
-      - name: Install Playwright Chromium
-        run: bunx playwright install --with-deps chromium
-
-      - name: E2E smoke tests
-        run: bun run test:e2e
+      - name: Smoke test build output
+        run: bun run test:smoke

@@ -1,6 +1,6 @@
 # Akhdan Firdaus — Website Concept & Design Direction
 
-Dokumen draft konsep untuk website personal branding Akhdan Musyaffa Firdaus. Mengacu pada [Personal Branding - GitHub Inventory.md](Personal%20Branding%20-%20GitHub%20Inventory.md), wawancara, dan [hasil crosscheck resume](Resume%20Crosscheck.md). Revisi kedua pada 25 Desember 2026 menggabungkan temuan resume dengan tren desain web kreatif dan interaktif 2026 menuju 2027. Akhdan menyatakan ketertarikan pada kombinasi **Systems in Motion × Interactive Engineering Lab** dan meminta eksplorasi visual serta interaksi lebih detail. Bagian 11 mengembangkan pilihan tersebut menjadi experience blueprint. Rancangan final dan implementasi menunggu keputusan desain berikutnya.
+Dokumen draft konsep untuk website personal branding Akhdan Musyaffa Firdaus. Mengacu pada inventaris GitHub internal (`docs/internal/Personal Branding - GitHub Inventory.md`, gitignored), wawancara, dan hasil crosscheck resume (`docs/internal/Resume Crosscheck.md`, gitignored). Revisi kedua pada 25 Desember 2026 menggabungkan temuan resume dengan tren desain web kreatif dan interaktif 2026 menuju 2027. Akhdan menyatakan ketertarikan pada kombinasi **Systems in Motion × Interactive Engineering Lab** dan meminta eksplorasi visual serta interaksi lebih detail. Bagian 11 mengembangkan pilihan tersebut menjadi experience blueprint. Rancangan final dan implementasi menunggu keputusan desain berikutnya.
 
 ## 1. Konsep utama
 

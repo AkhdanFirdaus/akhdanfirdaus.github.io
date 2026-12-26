@@ -1,8 +1,8 @@
 # Project Decision Log & Conversation Record
 
 **Proyek:** Personal Branding & Portfolio Website — Akhdan Musyaffa Firdaus  
-**Periode pembahasan:** Sesi hingga 25 Desember 2026  
-**Titik masuk dokumentasi:** [README.md](README.md)
+**Periode pembahasan:** Sesi hingga 26 Desember 2026  
+**Titik masuk dokumentasi:** [README.md](../README.md)
 
 Dokumen ini merangkum seluruh pembahasan substantif dalam urutan percakapan, jawaban wawancara, hasil pemeriksaan sumber, perubahan arah, dan keputusan. Detail sumber, desain, dan rekomendasi teknis disimpan pada dokumen proyek yang ditautkan. Status keputusan membedakan data yang telah dikonfirmasi pengguna, pilihan kreatif yang disukai, rekomendasi desain/teknis, dan hal yang masih perlu ditetapkan.
 
@@ -26,7 +26,7 @@ Akhdan ingin membuat website portofolio sekaligus personal branding baru. Ia men
 
 Membuat inventaris awal yang mempertahankan referensi sumber dan menandai informasi historis. Hipotesis positioning pertama menggabungkan software engineering, leadership, cybersecurity, dan decentralized systems.
 
-Dokumen: [Personal Branding - GitHub Inventory.md](Personal%20Branding%20-%20GitHub%20Inventory.md), bagian 1–10.
+Dokumen: `docs/internal/Personal Branding - GitHub Inventory.md` (arsip lokal, gitignored), bagian 1–10.
 
 ### Tahap 2 — Memperbarui skillset melalui kontribusi GitHub dan wawancara
 
@@ -50,7 +50,7 @@ Akhdan meminta bantuan melengkapi data personal branding, mengajukan pertanyaan 
 | Jabatan dan tanggung jawab profesional saat ini | Masih aktif dengan peran yang sama di BTEKLabs. Karena perkembangan AI, Akhdan lebih fokus memperdalam arsitektur dan mengimplementasikan pembelajaran dari studi magister cybersecurity. Software engineering tetap dilakukan, dengan banyak eksekusi implementasi didelegasikan ke AI. |
 | Fokus yang ingin ditonjolkan ke depan | DevOps, platform engineering dan application security. |
 | Status Magister Informatika di ITB dan topik riset | Selesai Oktober 2026. Riset tesis mengenai pembuktian pola kolusi dalam mekanisme konsensus DPoS, dengan rencana memperdalam penelitian untuk publikasi. |
-| Pencapaian atau proyek yang dibanggakan | Proyek GHM yang mengintegrasikan IoT dengan monitoring real-time; hampir setiap proyek terbaru telah menggunakan workflow CI/CD; solusi automation untuk mempermudah workflow, dalam bentuk aplikasi maupun workflow lain. |
+| Pencapaian atau proyek yang dibanggakan | Proyek monitoring IoT yang mengintegrasikan perangkat dengan monitoring real-time; hampir setiap proyek terbaru telah menggunakan workflow CI/CD; solusi automation untuk mempermudah workflow, dalam bentuk aplikasi maupun workflow lain. |
 | Cakupan detail client/proyek pada website publik | Gunakan deskripsi industri dan hasil secara anonim. |
 
 **Keputusan dan output**
@@ -60,7 +60,7 @@ Akhdan meminta bantuan melengkapi data personal branding, mengajukan pertanyaan 
 - Ditetapkan tiga kandidat showcase utama: Real-Time IoT Monitoring, Automated Software Delivery, Workflow Automation Solutions.
 - Nama klien dan proyek organisasi diperlakukan sebagai referensi internal.
 
-Dokumen: [Personal Branding - GitHub Inventory.md](Personal%20Branding%20-%20GitHub%20Inventory.md), bagian 11–15.
+Dokumen: `docs/internal/Personal Branding - GitHub Inventory.md` (arsip lokal, gitignored), bagian 11–15.
 
 ### Tahap 3 — Wawancara lanjutan dan pendalaman filosofi engineering
 
@@ -81,7 +81,7 @@ Headline yang direkomendasikan berubah dari *Building secure, reliable, and auto
 
 Showcase automation dibuat lebih konkret dengan **Grassroots Competition Workflow Automation** sebagai studi kasus personal. Informasi kuantitatif proyek spesifik belum tersedia dalam tahap ini.
 
-Dokumen: [Personal Branding - GitHub Inventory.md](Personal%20Branding%20-%20GitHub%20Inventory.md), profil terkini dan bagian showcase/wawancara.
+Dokumen: `docs/internal/Personal Branding - GitHub Inventory.md` (arsip lokal, gitignored), profil terkini dan bagian showcase/wawancara.
 
 ### Tahap 4 — Konsep, struktur konten dan arah desain awal
 
@@ -106,7 +106,7 @@ Dokumen [Website Concept and Design Direction.md](Website%20Concept%20and%20Desi
 
 **Permintaan Akhdan**
 
-Sebelum menyepakati konsep, Akhdan menambahkan [Akhdan Musyaffa Firdaus-resume.pdf](Akhdan%20Musyaffa%20Firdaus-resume.pdf) serta meminta mencocokkan isi PDF dengan data personal branding sebelumnya.
+Sebelum menyepakati konsep, Akhdan menambahkan `docs/internal/Akhdan Musyaffa Firdaus-resume.pdf` (arsip lokal, gitignored) serta meminta mencocokkan isi PDF dengan data personal branding sebelumnya.
 
 Resume tiga halaman diperiksa. Dokumen tersebut memperjelas riwayat pekerjaan (mobile developer, full-stack developer, BTEKLabs dan internship), jabatan resmi COO, periode pendidikan, IPK, pengalaman proyek, organisasi, penghargaan, dan metrik engineering. Audit mencatat perbedaan tahun awal karier, periode akhir studi dan waktu kelulusan, title resmi, LinkedIn, serta status publikasi angka dampak.
 
@@ -126,12 +126,12 @@ Resume tiga halaman diperiksa. Dokumen tersebut memperjelas riwayat pekerjaan (m
 - Magister Informatika Cybersecurity ITB Agustus 2024–September 2026, lulus/wisuda Oktober 2026, IPK 3,49/4,00. Sarjana Teknik Informatika UIN Sunan Gunung Djati Bandung Agustus 2019–Agustus 2023, IPK 3,79/4,00; SMKN 1 Katapang RPL Juli 2016–Juli 2019.
 - Nama resmi jabatan Co-Founder & COO mendukung identitas founder serta kredibilitas teknis/bisnis; positioning publik tetap perlu disepakati.
 - Four BTEKLabs metrics di atas masuk sebagai bukti agregat terkonfirmasi, bukan angka untuk satu studi kasus yang berbeda. Angka lain dalam resume (latency, 70% pengolahan/verifikasi data, 20+ API dan response rate) perlu konteks pengukuran bila ditambahkan pada website.
-- Resume memperjelas stack IoT monitoring MQTT/Redis/InfluxDB, security/privacy, integrasi ERP, enterprise systems, real-time dashboard, dan automation. FASI menguatkan detail studi kasus kompetisi masyarakat.
+- Resume memperjelas stack IoT monitoring MQTT/Redis/InfluxDB, security/privacy, integrasi ERP, enterprise systems, real-time dashboard, dan automation. Pengalaman kompetisi komunitas menguatkan detail studi kasus otomasi alur kerja masyarakat.
 - Resume masih memiliki frasa historis yang menyatakan sedang menempuh Magister, padahal sudah lulus; CV publik perlu versi yang diperbarui.
 
 **Output**
 
-[Resume Crosscheck.md](Resume%20Crosscheck.md) dibuat. [Personal Branding - GitHub Inventory.md](Personal%20Branding%20-%20GitHub%20Inventory.md) dan dokumen konsep memperoleh koreksi fakta. Desain tetap berstatus draft.
+`docs/internal/Resume Crosscheck.md` (arsip lokal, gitignored) dibuat. `docs/internal/Personal Branding - GitHub Inventory.md` (arsip lokal, gitignored) dan dokumen konsep memperoleh koreksi fakta. Desain tetap berstatus draft.
 
 ### Tahap 6 — Evaluasi ulang tren website interaktif dan kreatif
 
@@ -211,7 +211,7 @@ Mendokumentasikan seluruh percakapan dan keputusan dalam Markdown yang sesuai.
 
 **Output**
 
-[README.md](README.md) dibuat sebagai entry point yang merangkum data akhir, positioning, website concept, teknologi, index dokumen, dan urutan implementasi. Decision log ini mengonsolidasikan pembahasan kronologis, jawaban wawancara, keputusan serta pekerjaan berikutnya. Dokumen domain spesifik sebelumnya tetap menjadi sumber detail.
+[README.md](../README.md) dibuat sebagai entry point yang merangkum data akhir, positioning, website concept, teknologi, index dokumen, dan urutan implementasi. Decision log ini mengonsolidasikan pembahasan kronologis, jawaban wawancara, keputusan serta pekerjaan berikutnya. Dokumen domain spesifik sebelumnya tetap menjadi sumber detail.
 
 ### Tahap 10 — Revisi stack mengikuti minat eksplorasi Svelte
 
@@ -230,7 +230,7 @@ Akhdan menyatakan dirinya terbuka terhadap eksplorasi stack baru dan saat ini le
 
 **Status dan output**
 
-Minat Akhdan pada Svelte dikonfirmasi langsung. SvelteKit + Threlte adalah rekomendasi Svelte-first terbaru untuk proof of concept, dengan Astro + Svelte sebagai alternatif yang tetap terbuka. Kompatibilitas aktual, size/rendering, dan performa perlu diuji. Tiga dokumen kerja utama — [README.md](README.md), [Website Concept and Design Direction.md](Website%20Concept%20and%20Design%20Direction.md), dan [Website Tech Stack and Architecture.md](Website%20Tech%20Stack%20and%20Architecture.md) — telah direvisi berdasarkan arah ini.
+Minat Akhdan pada Svelte dikonfirmasi langsung. SvelteKit + Threlte adalah rekomendasi Svelte-first terbaru untuk proof of concept, dengan Astro + Svelte sebagai alternatif yang tetap terbuka. Kompatibilitas aktual, size/rendering, dan performa perlu diuji. Tiga dokumen kerja utama — [README.md](../README.md), [Website Concept and Design Direction.md](Website%20Concept%20and%20Design%20Direction.md), dan [Website Tech Stack and Architecture.md](Website%20Tech%20Stack%20and%20Architecture.md) — telah direvisi berdasarkan arah ini.
 
 ### Tahap 11 — Konfirmasi final pra-implementasi
 
@@ -300,6 +300,18 @@ Audit pasca-Fase 3 menemukan tumpang tindih peran dan konten antara `/[lang]/exp
 - **Konsolidasi ke Unified Interactive Lab (`/[lang]/lab`):** Menghapus route `/[lang]/explore` dan folder `$lib/explore/`, lalu mengintegrasikan visualisasi 3D isometrik (Threlte 8 + GSAP + fallback 2D SVG) langsung ke dalam `/[lang]/lab` (`$lib/lab/ui/scene/`) dengan sinkronisasi 2-arah terhadap status simulasi (`idle` / `running` / `passed` / `blocked`) melalui *Security & Validation Gate*.
 - **Performa Homepage:** Homepage (`compact={true}`) tetap dibatasi maksimal 1 WebGL Canvas (Hero *Living Architecture* saja) demi performa LCP & mobile.
 - **Navigasi Header:** Kembali bersih 4 menu utama (`Work · Lab · About · Journal`) + tombol `Guide (⌘K)`.
+
+### Tahap 16 — Repo Hygiene, Lightweight Verification & CI/Dependabot Upgrade (26 Desember 2026)
+
+**Permintaan dan konteks**
+
+Penataan kebersihan repositori untuk memisahkan dokumentasi publik dan internal, memperbarui pipeline CI/CD ke Node 24 native, serta mengganti E2E Playwright/Chromium yang berat dengan verifikasi build statis yang ringan dan cepat.
+
+**Keputusan final yang dikonfirmasi**
+
+- **Upgrade GitHub Actions & Dependabot:** Pembaruan GitHub Actions ke Node 24 native (`checkout@v6`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`) serta penambahan `.github/dependabot.yml` untuk pemeliharaan dependensi otomatis.
+- **Verifikasi Ringan (*Lightweight Verification*):** Penghapusan Playwright/Chromium E2E yang berat dan penggantiannya dengan `scripts/verify-build.py` (verifikasi smoke build statis Python3 sub-detik melalui `bun run test:smoke`) bersama Vitest unit tests.
+- **Penataan & Privasi Dokumentasi:** Pemindahan dokumentasi arsitektur/desain/keputusan publik dari root ke `docs/`, dan pemindahan dokumen internal (`Akhdan Musyaffa Firdaus-resume.pdf`, `Personal Branding - GitHub Inventory.md`, `Resume Crosscheck.md`) ke `docs/internal/` (gitignored di lokal untuk privasi PDF resume dan inventaris klien internal), disertai sanitasi nama proyek/klien internal di dokumentasi publik.
 
 ## 2. Ringkasan keputusan dan status
 
@@ -376,11 +388,11 @@ Audit pasca-Fase 3 menemukan tumpang tindih peran dan konten antara `/[lang]/exp
 
 ## 5. Peta referensi dan artefak
 
-- [GitHub Inventory](Personal%20Branding%20-%20GitHub%20Inventory.md) — data profil, wawancara, audit GitHub serta bukti proyek.
-- [Resume Crosscheck](Resume%20Crosscheck.md) — verifikasi sumber resume dan keputusan data yang dikonfirmasi.
+- `docs/internal/Personal Branding - GitHub Inventory.md` *(arsip lokal, gitignored)* — data profil, wawancara, audit GitHub serta bukti proyek.
+- `docs/internal/Resume Crosscheck.md` *(arsip lokal, gitignored)* — verifikasi sumber resume dan keputusan data yang dikonfirmasi.
 - [Website Concept and Design Direction](Website%20Concept%20and%20Design%20Direction.md) — strategi, alternatif kreatif, UX journey, visual dan ruang lingkup MVP.
 - [Website Tech Stack and Architecture](Website%20Tech%20Stack%20and%20Architecture.md) — technical recommendation, decision rationale, performance, CI/CD.
-- [Resume sumber](Akhdan%20Musyaffa%20Firdaus-resume.pdf) — sumber profil November 2026.
+- `docs/internal/Akhdan Musyaffa Firdaus-resume.pdf` *(arsip lokal, gitignored)* — sumber profil November 2026.
 - Preview dalam percakapan: `akhdan-portfolio-concept.html` (konsep awal), `portfolio-creative-directions.html` (eksplorasi tiga alternatif), `systems-in-motion-experience.html` (prototype perjalanan A+B). Ketiganya merupakan preview konseptual, dengan prototype A+B sebagai referensi visual terkini.
 
 Pembaruan keputusan berikutnya sebaiknya dicatat pada bagian status dan dokumen terkait agar website yang diimplementasikan tetap konsisten dengan data Akhdan serta pilihan kreatif yang telah disepakati.

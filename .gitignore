@@ -7,9 +7,10 @@ build/
 dist/
 
 # Test results
-test-results/
-playwright-report/
 coverage/
+
+# Internal docs (keep local-only)
+docs/internal/
 
 # Environment
 .env

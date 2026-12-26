@@ -1,6 +1,6 @@
 {
 	"extends": "$app/tsconfig",
-	"include": ["src", "tests"],
+	"include": ["src"],
 	"exclude": ["src/service-worker", "node_modules", "build", ".svelte-kit"],
 	"compilerOptions": {
 		"paths": {

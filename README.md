@@ -130,7 +130,7 @@ Ide desain dan prototype CSS/2.5D merupakan eksplorasi. Asset WebGL, foto asli, 
 | State management | Svelte runes/context dan pure TypeScript state transitions |
 | Content | Markdown/mdsvex 1.x, validated content registry |
 | Toolchain | **Bun** (`bun.lock`), Vite 8, Node.js 24 LTS (fallback kompatibilitas) |
-| Testing dan quality checks | Vitest, Playwright, svelte-check/TypeScript, lint/format |
+| Testing dan quality checks | Vitest, lightweight static build smoke verification (`bun run test:smoke` / `scripts/verify-build.py`), svelte-check/TypeScript, lint/format |
 | CI/CD dan hosting | GitHub Actions dan GitHub Pages (rekomendasi MVP) |
 
 Rekomendasi ini diperbarui mengikuti minat Akhdan untuk mengeksplorasi Svelte. SvelteKit menjadi jalur utama proof of concept, sedangkan Astro + Svelte islands/Threlte menjadi alternatif content-first. Perbandingan, arsitektur teknis detail, versi kompatibel, dan kriteria validasi tersedia dalam dokumen tech stack. Versi patch setiap dependency, komposisi akhir scene, performa pada perangkat, dan deployment domain akan divalidasi saat proof of concept/implementasi.
@@ -139,12 +139,12 @@ Rekomendasi ini diperbarui mengikuti minat Akhdan untuk mengeksplorasi Svelte. S
 
 | Dokumen | Isi dan fungsi |
 | --- | --- |
-| [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md) | Rekap kronologis seluruh pembahasan, tiga putaran wawancara dan jawaban, keputusan terkonfirmasi, rekomendasi, serta hal yang masih terbuka. |
-| [Personal Branding - GitHub Inventory.md](Personal%20Branding%20-%20GitHub%20Inventory.md) | Data diri, bukti kontribusi GitHub pribadi dan organisasi, skillset, positioning, hasil wawancara, dan crosscheck resume. |
-| [Resume Crosscheck.md](Resume%20Crosscheck.md) | Rekonsiliasi resume dengan data wawancara dan GitHub, riwayat pekerjaan, pendidikan, metrik, proyek dan prestasi. |
-| [Website Concept and Design Direction.md](Website%20Concept%20and%20Design%20Direction.md) | Brand concept, arsitektur informasi, draft copy, evaluasi tren 2026, pilihan konsep, design tokens, visitor journey, dan experience blueprint terpilih. |
-| [Website Tech Stack and Architecture.md](Website%20Tech%20Stack%20and%20Architecture.md) | Rekomendasi framework dan graphics stack, architecture, struktur folder, hydration, performance budget, keamanan, testing, dan implementasi. |
-| [Resume sumber (PDF)](Akhdan%20Musyaffa%20Firdaus-resume.pdf) | Resume tiga halaman November 2026 yang menjadi salah satu sumber data profesional. |
+| [docs/PROJECT_DECISIONS.md](docs/PROJECT_DECISIONS.md) | Rekap kronologis seluruh pembahasan, tiga putaran wawancara dan jawaban, keputusan terkonfirmasi, rekomendasi, serta hal yang masih terbuka. |
+| `docs/internal/Personal Branding - GitHub Inventory.md` *(lokal, gitignored)* | Data diri, bukti kontribusi GitHub pribadi dan organisasi, skillset, positioning, hasil wawancara, dan crosscheck resume (disimpan lokal untuk privasi). |
+| `docs/internal/Resume Crosscheck.md` *(lokal, gitignored)* | Rekonsiliasi resume dengan data wawancara dan GitHub, riwayat pekerjaan, pendidikan, metrik, proyek dan prestasi (disimpan lokal untuk privasi). |
+| [docs/Website Concept and Design Direction.md](docs/Website%20Concept%20and%20Design%20Direction.md) | Brand concept, arsitektur informasi, draft copy, evaluasi tren 2026, pilihan konsep, design tokens, visitor journey, dan experience blueprint terpilih. |
+| [docs/Website Tech Stack and Architecture.md](docs/Website%20Tech%20Stack%20and%20Architecture.md) | Rekomendasi framework dan graphics stack, architecture, struktur folder, hydration, performance budget, keamanan, testing, dan implementasi. |
+| `docs/internal/Akhdan Musyaffa Firdaus-resume.pdf` *(lokal, gitignored)* | Resume tiga halaman November 2026 yang menjadi salah satu sumber data profesional (disimpan lokal untuk privasi). |
 
 Urutan rujukan saat ada perbedaan data adalah konfirmasi langsung Akhdan yang terakhir, hasil crosscheck resume, bukti kontribusi GitHub, dan profil historis. Untuk desain dan teknologi, catat perubahan keputusan pada decision log dan perbarui dokumen spesifik terkait.
 
